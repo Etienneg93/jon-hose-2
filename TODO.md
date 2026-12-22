@@ -31,7 +31,6 @@ Loops of 60 to 120 seconds, `.mp3`. The names are mapped in `src/audio.js`, in t
 
 ## Ideas I'd like from you
 - **Difficulty / new game+**: what should change besides health? Faster attacks, new attack patterns, gold versions of bosses?
-- **Laughing Beggo.** The gif isn't in the game yet. Where should he laugh at you?
 - One-liners for enemy introductions are in `src/golden.js`. Rewrite any of them.
 - More one-liners for bosses. All of them are in `src/cine.js`, easy to read and edit.
 - More secret conditions for unlocking allies. Current ones are in `src/allies.js` (`how` is the hint, `deed` is what the player sees).
