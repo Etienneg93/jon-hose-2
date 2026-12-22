@@ -25,5 +25,9 @@ export class FX {
   /** The most urgent telegraph the point is standing in: how close to going off, and the way out. */
   danger(p) { let b = null; for (const r of this.rings.L) { if (!r.bad || r.dead) continue; const dx = p.x - r.x, dz = p.z - r.z, d = Math.hypot(dx, dz); if (d > r.R + 0.35 || p.y > r.y + 5 || p.y < r.y - 2.2) continue; const k = r.t / r.dur; if (!b || k > b.k) b = { k, x: d > 0.1 ? dx / d : 1, z: d > 0.1 ? dz / d : 0 }; } return b; }
   shake(t) { this.tr = Math.min(1, this.tr + t); }
+  /** Something that keeps going: holds the shake at a level instead of piling it up. */
+  rumble(k) { this.tr = Math.max(this.tr, k); }
+  /** How far the camera is thrown, after the player's own setting. */
+  get jolt() { return this.tr ** 2 * (G.shakeK ?? 0.6); }
   step(dt) { this.water.step(dt); this.glow.step(dt); this.smoke.step(dt); this.rings.step(dt); this.tr = Math.max(0, this.tr - dt * 1.5); for (const d of this.dyn) d.t += dt; this.dyn = this.dyn.filter((d) => d.t < d.dur); for (let i = 0; i < 6; i++) { const d = this.dyn[i], s = NL - 1 - i; if (!d) { lightU.uPC.value[s].setRGB(0, 0, 0); continue; } lightU.uPL.value[s].set(...d.p, d.r); lightU.uPC.value[s].copy(d.c).multiplyScalar(d.k * (1 - d.t / d.dur) ** 1.5); } }
 }

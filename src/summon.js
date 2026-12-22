@@ -8,7 +8,7 @@ const ADJ = { beggo: 'DISCOUNT', slayer: 'BURNING', ass: 'CLAPPING', cloud: 'OVE
 export const duoName = (a, b) => PAIR[`${a}+${b}`] || PAIR[`${b}+${a}`] || `${ADJ[a]} ${NOUN[b]}`;
 const t1 = V(), t2 = V(), q1 = Q(), M4 = new THREE.Matrix4(), UP = V(0, 1, 0), live = () => G.enemies.filter((e) => !e.dead && !e.pal && e.state !== 'drop'), near = (R) => live().filter((e) => e.pos.distanceTo(G.player.pos) < R);
 /** Allies have a budget against bosses, so one call is a big hit and never the whole fight. */
-export const hb = (n) => { const B = G.boss; if (!B?.alive || B.state === 'enter') return; const d = Math.min(n, G.sumB || 0); if (d <= 0) return; G.sumB -= d; B.hit(d, 1); }; G.hb = hb;
+export const hb = (n) => { const B = G.boss; if (!B?.alive || B.state === 'enter') return; const d = Math.min(n * clamp(B.maxHp / 3000, 1, 3) * (B.hands ? 1.7 : 1), G.sumB || 0); if (d <= 0) return; G.sumB -= d; B.hit(d, 1); }; G.hb = hb;
 /** The half of a duo move each of them brings. */
 const FIN = {
   dict: (p, L) => { play('slam'); play('coin'); for (const e of L) { e.release?.('stun', 1); e.vel.y = -20; e.hurt(95, 'blast', 0, 0); G.score(6); } G.fx.ring({ x: p.x, y: p.y + 0.07, z: p.z }, 20, 0.7, 0xf0c04a, { w: 0.18 }); },
@@ -20,7 +20,7 @@ const FIN = {
 /** Long enough to see the thing they are known for. */
 const LONG = { beggo: 2.7, slayer: 2.9, ass: 3.9, cloud: 4, father: 2.2, mario: 4, catienne: 2.5, quake: 3.6, crackler: 2.8, weaver: 3.8, gary: 4.6, dict: 3.9 };
 /** Start the spotlight. mk(id) makes the ally and returns it. */
-export const begin = (ids, mk) => { const duo = ids.length > 1, first = !(G.met ||= {})[ids.join()]; G.met[ids.join()] = 1; const P = G.player, B = G.boss; G.sumB = B?.alive ? B.maxHp * (duo ? 0.115 : 0.07) : 0; G.sum = { ids, mk, t: 0, k: 0, D: Math.max(first ? 3.1 : 2, ...ids.map((id) => LONG[id] || 2)), a: [], duo, ang: rnd() < 0.5 ? 0.8 : -0.8, line: first && !duo ? pick(QUIPS[ids[0]] || ['...']) : null }; P.inv = Math.max(P.inv, G.sum.D + 0.8); document.body.dataset.sum = 1; play('gather'); play('hero'); for (const [r, c] of [[5, 0xffe2a0], [3, 0x9be8ff]]) G.fx.ring({ x: P.pos.x, y: P.pos.y + 0.06, z: P.pos.z }, r, 0.7, c, { w: 0.15 }); };
+export const begin = (ids, mk) => { const duo = ids.length > 1, first = !(G.met ||= {})[ids.join()]; G.met[ids.join()] = 1; const P = G.player, B = G.boss; G.sumB = B?.alive ? B.maxHp * (duo ? 0.2 : 0.12) : 0; G.sum = { ids, mk, t: 0, k: 0, D: Math.max(first ? 3.1 : 2, ...ids.map((id) => LONG[id] || 2)), a: [], duo, ang: rnd() < 0.5 ? 0.8 : -0.8, line: first && !duo ? pick(QUIPS[ids[0]] || ['...']) : null }; P.inv = Math.max(P.inv, G.sum.D + 0.8); document.body.dataset.sum = 1; play('gather'); play('hero'); for (const [r, c] of [[5, 0xffe2a0], [3, 0x9be8ff]]) G.fx.ring({ x: P.pos.x, y: P.pos.y + 0.06, z: P.pos.z }, r, 0.7, c, { w: 0.15 }); };
 /** The same spotlight for somebody who is already here and not on your side. */
 export const frame = (e, { D, shot, say }) => { SHOT.gold = shot; const P = G.player; G.sum = { gold: 1, ids: ['gold'], mk: () => ({ c: e.c }), say, t: 0, k: 0, D, a: [], e, ang: rnd() < 0.5 ? 0.5 : -0.5 }; P.inv = Math.max(P.inv, 2.5); document.body.dataset.sum = 1; play('gather'); };
 /** How fast the rest of the world runs. */
