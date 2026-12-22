@@ -58,11 +58,11 @@ export async function bakeFace(L, e, file, lm, { skin, fade, stub, W = 1024, H =
   const y0 = e - 0.22, y1 = e + 0.14, out = Buffer.alloc(W * H * 3), cz = -0.012; const s8 = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)); const sk = s8(skin), fd = s8(fade), st = s8(stub);
   for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) { const th = ((i + 0.5) / W - 0.5) * Math.PI * 2, y = y1 - (j + 0.5) / H * (y1 - y0), sx = Math.sin(th), cx = Math.cos(th); let a = 0, b = 0.16; for (let q = 0; q < 11; q++) { const m = (a + b) / 2; L.field(sx * m, y, cz + cx * m) < 0 ? a = m : b = m; } const X = sx * a, Z = cz + cx * a; const v = y - e;
     // portrait coordinates, with separate horizontal scale for the eye spacing
-    const u = lm.cx + X / lm.s, w = lm.ey - (v > 0 ? v / lm.s : v < -0.071 ? (lm.my - lm.ey) / 0.071 * 0.071 + (-(v + 0.071)) / (0.05 + 0) * (lm.cy - lm.my) : -v / 0.071 * (lm.my - lm.ey)) * (v > 0 ? 1 : -1);
+    const u = lm.cx + (lm.mirror ? lm.mirror * Math.abs(X) : X) / lm.s, w = lm.ey - (v > 0 ? v / lm.s : v < -0.071 ? (lm.my - lm.ey) / 0.071 * 0.071 + (-(v + 0.071)) / (0.05 + 0) * (lm.cy - lm.my) : -v / 0.071 * (lm.my - lm.ey)) * (v > 0 ? 1 : -1);
     const g = L.grad(X, y, Z); let k = sstep(0.18, 0.62, g[2]) * sstep(0.068, 0.052, Math.abs(X)) * sstep(-0.114, -0.098, v) * sstep(lm.hair + 0.016, lm.hair, v); let c = sk; const hr = lm.hair; // sides: skin, stubble shadow on the jaw, shaved fade under the hair
     const grain = (Math.sin(X * 2100 + y * 900) * Math.sin(Z * 1900 - y * 1700)) * 0.5 + 0.5; const jaw = sstep(-0.02, -0.075, v) * sstep(-0.135, -0.1, v) * sstep(-0.03, 0.02, Z); c = mix(c, st, jaw * lm.beard * (0.65 + 0.35 * grain)); const back = sstep(0.034, 0.012, Z + Math.max(0, -v) * 0.35) * sstep(-0.095, -0.06, v) + sstep(hr - 0.004, hr + 0.012, v); c = mix(c, fd, Math.min(1, back) * (0.8 + 0.2 * grain)); const neckSh = sstep(-0.12, -0.15, v); c = mix(c, c.map((q) => q * 0.86), neckSh);
     const p = px(u, w); // reject portrait background / black outline bleed
-    const blue = p[2] - p[0]; if (blue > 10) k = 0; c = mix(c, p, k); const o = (j * W + i) * 3; out[o] = c[0]; out[o + 1] = c[1]; out[o + 2] = c[2]; }
+    const blue = p[2] - p[0]; if (blue > 10) k = 0; k *= 1 - (lm.soft || 0); c = mix(c, p, k); const o = (j * W + i) * 3; out[o] = c[0]; out[o + 1] = c[1]; out[o + 2] = c[2]; }
   L.uv = (x, y, z) => [(Math.atan2(x, z - cz) / (Math.PI * 2) + 0.5), (y1 - y) / (y1 - y0)]; L.color = [1, 1, 1]; return sharp(out, { raw: { width: W, height: H, channels: 3 } }).png({ palette: true, colours: 200 }).toBuffer();
 }
 /** Shell cut out of another layer's surface: straps, belts, bands, trims. */

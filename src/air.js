@@ -1,5 +1,5 @@
 // Cloudline's residents and its weather.
-import * as THREE from 'three'; import { G, V, X, clamp, lerp, damp, sstep, rnd, pick, angDiff } from './util.js'; import { Enemy, DEF, tokens, laneMesh } from './enemies.js'; import { AirBeam } from './allies.js'; import { play, loop } from './audio.js';
+import * as THREE from 'three'; import { G, V, X, clamp, lerp, damp, sstep, rnd, pick, angDiff } from './util.js'; import { Enemy, DEF, tokens, laneMesh } from './enemies.js'; import { AirBeam } from './allies.js'; import { play, loop } from './audio.js'; import { Digger, Rubbler, Stalker } from './earth.js'; import { Spark, Coil } from './volt.js'; import { Pasta, Bait } from './loom.js';
 const t1 = V(), t2 = V();
 /** Gasbag: floats at hover height, leaves a cloud where you were, bursts when popped. Blast it and it becomes a balloon. */
 export class Gasbag extends Enemy {
@@ -42,5 +42,6 @@ export class Gust {
 }
 /** Random lanes at a set rhythm. n lanes at a time. */
 export function weather(dt) { const L = G.gusts; for (const g of [...L]) if (g.update(dt)) G.gusts = G.gusts.filter((q) => q !== g); loop('wind', G.gusts.some((g) => g.b && g.t < 4.8) ? (G.gusts.some((g) => g.in) ? 0.45 : 0.16) : 0, 1); if (G.windy && G.state === 'play') { G.windT = (G.windT ?? 2) - dt; if (G.windT <= 0) { G.windT = G.windy.every; for (let i = 0; i < G.windy.n; i++) G.gusts.push(new Gust(pick([0, Math.PI / 2, Math.PI, -Math.PI / 2]), i ? rnd(-17, 17) : clamp(rnd(-5, 5) + (Math.random() < 0.6 ? 0 : rnd(-14, 14)), -18, 18))); G.ui.tip('gust', 'Wind lanes shove everyone. Use them to clear the edge.', 4); } } for (const g of G.gas) g.update(dt); G.gas = G.gas.filter((g) => !g.dead); }
-export const makeEnemy = (k, x, z, elite) => k === 'gasbag' ? new Gasbag(x, z, elite) : k === 'bidet' ? new Bidet(x, z, elite) : tinted(new Enemy(k, x, z, elite));
+const KINDS = { gasbag: Gasbag, bidet: Bidet, digger: Digger, rubbler: Rubbler, stalker: Stalker, spark: Spark, coil: Coil, pasta: Pasta, bait: Bait };
+export const makeEnemy = G.makeEnemy = (k, x, z, elite) => KINDS[k] ? new KINDS[k](x, z, elite) : tinted(new Enemy(k, x, z, elite));
 const tinted = (e) => { if (e.kind === 'mummy') e.c.set('uTint', e.elite ? new THREE.Color(0.95, 0.62, 0.24) : new THREE.Color(0.6, 0.55, 0.47)); return e; };
