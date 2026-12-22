@@ -18,7 +18,7 @@ export function characterMat(map = null) {
       .replace('#include <opaque_fragment>', `vec3 V0=normalize(vViewPosition);float nv=min(1.0,abs(dot(V0,normal))+0.05);vec3 upV=(viewMatrix*vec4(0.,1.,0.,0.)).xyz;float up=clamp(dot(normal,upV)*0.6+0.5,0.,1.);
         float rim=pow(1.-nv,3.0)*up;vec3 LL=localLights(vWP,normalize(vWN),0.35);outgoingLight+=diffuseColor.rgb*(LL+vec3(.17,.18,.23))+(uRim*uRimK*0.55+LL*0.9)*rim*(0.25+diffuseColor.rgb*1.5);
         float dr=smoothstep(0.86,0.99,sin(vWP.y*46.-uTime*9.+sin(vWP.x*60.)*2.+sin(vWP.z*53.)*2.));outgoingLight+=vec3(.35,.6,.8)*dr*smoothstep(.25,.7,uWet)*0.3;
-        outgoingLight+=vColor.rgb*vMat.z*uGlow;outgoingLight+=vec3(1.7,1.0,.18)*uGold*rim*1.8;outgoingLight+=vec3(1.4,.45,.08)*uHeat*(rim*1.5+.12);outgoingLight=mix(outgoingLight,vec3(1.0,1.2,1.4),min(uFlash,1.)*.8);outgoingLight=clamp(outgoingLight,vec3(0.),vec3(7.));
+        outgoingLight+=vColor.rgb*vMat.z*uGlow;outgoingLight+=(uGold>0.?vec3(1.7,1.0,.18)*uGold:vec3(.95,.22,1.9)*-uGold)*rim*1.8;if(uGold<0.)outgoingLight+=vec3(.16,.03,.34)*-uGold;if(uGold>0.){float gl=dot(outgoingLight,vec3(.3,.59,.11));outgoingLight=mix(outgoingLight,vec3(1.5,.93,.2)*(gl*1.15+.025),.62*min(uGold,1.));}outgoingLight+=vec3(1.4,.45,.08)*uHeat*(rim*1.5+.12);outgoingLight=mix(outgoingLight,vec3(1.0,1.2,1.4),min(uFlash,1.)*.8);outgoingLight=clamp(outgoingLight,vec3(0.),vec3(7.));
         #include <opaque_fragment>`)
       .replace('#include <lights_physical_pars_fragment>', THREE.ShaderChunk.lights_physical_pars_fragment.replace('float dotNL = saturate( dot( geometryNormal, directLight.direction ) );', 'float dotNL = smoothstep(-0.3,0.85,dot( geometryNormal, directLight.direction ));').replace('reflectedLight.directSpecular += irradiance *', 'reflectedLight.directSpecular += saturate( dot( geometryNormal, directLight.direction ) ) * directLight.color *').replace('vec3 irradiance = dotNL * directLight.color;', 'vec3 irradiance = dotNL * directLight.color * mix(vec3(1.3,0.8,0.72),vec3(1.0),smoothstep(0.1,0.6,dotNL));')); };
   m.customProgramCacheKey = () => 'char' + !!map; return m;
@@ -36,7 +36,7 @@ export function cityMat() {
         else if(k<2.5){vec2 q=vU;vec3 w=c;float cur=step(q.x,.24+.1*h2(vec2(sd,1.)))+step(.78-.1*h2(vec2(sd,2.)),q.x);w*=mix(1.,.55,min(1.,cur)*step(.35,h2(vec2(sd,3.))));w*=.55+.6*smoothstep(0.,.9,q.y);float sil=smoothstep(.16,.13,abs(q.x-.35-.3*h2(vec2(sd,5.))))*step(q.y,.42)*step(.8,h2(vec2(sd,6.)));w*=1.-sil*.8;float fl=step(.97,h2(vec2(sd,7.)))*step(.5,sin(uTime*13.+sin(uTime*7.)*3.));gE=w*(.92-fl*.6);c=vec3(.02);gR=.2;}
         else if(k<3.5){float cr=smoothstep(.49,.5,n2(wv*1.3+7.))*smoothstep(.53,.51,n2(wv*1.3+7.));c*=(.75+g*.45)*(1.-cr*.35);}
         else if(k<4.5){c*=.8+g*.4;gR=.42;}
-        else if(k<5.5){gE=c*(2.6+.25*sin(uTime*40.+sd*30.)*step(.8,fract(sd*7.)));c*=.1;}
+        else if(k<5.5){gE=c/max(1.,max(c.r,max(c.g,c.b)))*(1.02+.12*sin(uTime*40.+sd*30.)*step(.8,fract(sd*7.)));c*=.1;}
         else if(k<6.5){c*=.6+.5*vU.y;gR=.08;gE=vec3(.02,.05,.09)*vU.y;}
         else{float r=sin(wv.x*16.);c*=(.72+.28*r)*(.8+g*.4);gR=.5;}
         if(k<1.5||k>2.5)c*=mix(.42,1.,smoothstep(-.2,2.6,vWP.y));diffuseColor.rgb=c;`).replace('#include <roughnessmap_fragment>', 'float roughnessFactor=gR;')

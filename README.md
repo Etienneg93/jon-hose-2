@@ -9,12 +9,17 @@ It needs a server because browsers block ES modules and models over `file://`.
 |---|---|---|
 | Move / aim | WASD / mouse | Sticks |
 | Spray | Left mouse | RT |
-| Blast (recoil launches you) | Right mouse or F | LB / LT |
+| Blast (recoil launches you) | Right mouse or F | LT |
 | Jump, hold to hover | Space | A |
-| Dive from the air | E or C | X |
+| Dive from the air | E or C | X or LB |
 | Boost (dodge) | Shift | B / RB |
 | Call your ally | Q | Y |
+| Skip the tutorial | T | View / Share |
 | Pause / mute music | Esc or P / M | Start |
+
+Controller buttons can be changed under Controls, on the start screen or while paused. Prompts follow whatever you last touched, with Xbox, PlayStation or Switch names.
+
+**Steam Deck, desktop mode:** Steam turns the controls into a keyboard and mouse there, so the browser sees no controller. Hold the Menu button (☰) for a few seconds to switch to gamepad. If the browser still doesn't see it and came from Discover, run `flatpak --user override --filesystem=/run/udev:ro org.mozilla.firefox` (or `com.google.Chrome`) once and restart it. Without any of that the game also accepts what the Deck sends: A jump, L1 dive, R1 boost, R2 spray, L2 blast, View ally.
 
 ## Where things are
 - `src/player.js`: Jon. Every movement number is in `TUNE` at the top.
@@ -35,6 +40,12 @@ It needs a server because browsers block ES modules and models over `file://`.
 - `src/loom.js`: Copypasta and Clickbait.
 - `src/champion.js`: platinum champions (winged, bubbled, stormy, volatile) and marionettes. In a wave list, `*` is gold, `!` is platinum and `~` hangs on strings.
 - `src/extras.js`: Hósi Slimak and his snail, Burrito Jon, the DJ, the Chief of AI.
+- `src/cast.js`: Garbage Ass, Jónus, the Potato, Gægju-Snorri, Evil Hósi, the Chairman, Gobblivion. Models in `sculpt/cast.mjs`.
+- `src/show.js`: the quiz in Act 5. Questions and answers are at the top.
+- `src/golden.js`: the introduction the first time each enemy turns up, and the longer one for its golden version. All the one-liners are in `HI` and `WHO`.
+- `src/moments.js`: each boss's trick at half health, the one rescue per boss, and what the Memeweaver does to hydrants.
+- `src/proc.js`: icons and effects that show an ability is ready or a benediction just fired.
+- `src/pad.js`, `src/input.js`: controller menus, remapping, pads the browser doesn't recognise.
 - `src/summon.js`: the slow motion, spotlight, first-call lines and duo finishers when an ally arrives.
 - `src/stages.js`: the districts for Acts 4 to 6, and the theatre around the Loom (`theatre`, painted backdrops in `SETS`).
 - `src/allies.js`: everyone you can call, what they do and how each one unlocks (spoilers). Unlocks are kept in the browser's local storage.
@@ -50,10 +61,10 @@ It needs a server because browsers block ES modules and models over `file://`.
   The scripts read portraits from the first game's `sprites/` folder; clone it next to this folder or set `JH1_SPRITES`.
 
 ## Hose and blast
-Spray soaks enemies. A blast hits soaked enemies for up to 90% more and uses the soak up. Hose kills drop 18 water early on and less in later acts. The first two kills of a blast drop a little and the rest drop none. Champions drop more. Hydrants hold 130 and refill slowly. Mummies shrug off a blast until they are wet. Gold elites ignore the knockback until they are soaked. Aiming straight down and hitting nobody costs less, so blast jumps stay cheap.
+Spray soaks enemies. A blast hits soaked enemies for up to 90% more and uses the soak up. Hose kills drop 18 water early on and less in later acts. The first two kills of a blast drop a little and the rest drop none. Champions drop more. Washing sludge off the street is optional: 10%, 25% and 45% each pay a bonus. Hydrants hold 130 and refill slowly. Mummies shrug off a blast until they are wet. Gold elites ignore the knockback until they are soaked. Aiming straight down and hitting nobody costs less, so blast jumps stay cheap.
 
 ## Save data
-Progress is saved on arrival at each act and shows up as Continue on the title screen. Unlocked allies are kept separately. Both live in the browser's local storage.
+Progress is saved on arrival at each act and shows up as Continue on the title screen. Unlocked allies, unlocked acts, enemies already introduced and controller buttons are kept separately. All of it lives in the browser's local storage.
 
 ## Rules this build follows
 - Teaching (Koichi Hayashida, Super Mario 3D World): introduce an idea, develop it, twist it, then finish with it. Each act does this with one idea, and its boss is the exam.
