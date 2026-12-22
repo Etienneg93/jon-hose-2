@@ -38,6 +38,7 @@ Controller buttons can be changed under Controls, on the start screen or while p
 - `src/earth.js`: Diggers, Rubblers, Stalkers, barricades and flying rubble.
 - `src/volt.js`: lightning, live floor, charge, Sparkplugs and Coils.
 - `src/loom.js`: Copypasta and Clickbait.
+- `src/cine.js`: boss scenes. Act 3 opens with a man in a hoodie walking his dog, which is Ass Man in disguise (`stranger.glb`).
 - `src/champion.js`: platinum champions (winged, bubbled, stormy, volatile) and marionettes. In a wave list, `*` is gold, `!` is platinum and `~` hangs on strings.
 - `src/extras.js`: Hósi Slimak and his snail, Burrito Jon, the DJ, the Chief of AI.
 - `src/cast.js`: Garbage Ass, Jónus, the Potato, Evil Hósi, the Chinman, Gobblivion. Models in `sculpt/cast.mjs`.

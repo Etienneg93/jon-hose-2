@@ -28,7 +28,7 @@ export class Ride {
   cam(dt, pos, look, fov, k, vz = 0) { const C = G.camera, e = G.cam.eye; if (this.first) { this.first = 0; e.copy(pos); this.look.copy(look); } else { e.z -= vz * dt; this.look.z -= vz * dt; const q = 1 - Math.exp(-k * 0.35 * dt); e.lerp(pos, q); this.look.lerp(look, q); } const s = G.fx.tr ** 2 * 0.12; C.position.copy(e); C.position.x += Math.sin(G.rt * 23) * (0.008 + s); C.position.y += Math.sin(G.rt * 29) * (0.01 + s); C.lookAt(this.look); if (Math.abs(C.fov - fov) > 0.05) { C.fov = fov; C.updateProjectionMatrix(); } C.updateMatrixWorld(); G.cam.dir.copy(this.look).sub(e).normalize(); }
 }
 /** Bertha owes you a favour: steam under the truck, straight up, through the weather, down onto somebody's plaza. */
-const UP = [[2.7, 'jon', 'This is not on the map.'], [5.6, 'guy', 'Nice day for it. Go on, Mario.'], [7.2, 'mario', 'BARK BARK']];
+const UP = [[2.7, 'jon', 'This is not on the map.'], [8.2, 'jon', 'Nice plaza. Be a shame if it got wet.']];
 export class Launch extends Ride {
   constructor(mood, skipHop) { super(mood, false); this.p = 'load'; this.lines = UP; this.T0 = 0; if (skipHop) this.t = 1.2; this.tl = 0; }
   update(dt) {
