@@ -33,12 +33,11 @@ Controller buttons can be changed under Controls, on the start screen or while p
 - `src/weaver.js`: The Memeweaver, his hands, the captions and the possessed council.
 - `src/travel.js`: the skydive to Act 4, the throw to Act 5, the pull to Act 6 and the ending.
 - `src/garden.js`: Jon's plants and the Neighbor. `src/neighbor.js`: the Neighbor as a regular enemy.
-- `src/cine.js`: every boss entrance and exit, line by line, the scene where an ally joins you, and Beggo renting out his truck (`rental`).
+- `src/cine.js`: every boss entrance and exit, line by line, the scene where an ally joins you, and Beggo renting out his truck (`rental`). Act 3 opens with Ass Man in disguise, walking Mario (`stranger.glb`).
 - `TODO.md`: music, portraits, icons and ideas still wanted.
 - `src/earth.js`: Diggers, Rubblers, Stalkers, barricades and flying rubble.
 - `src/volt.js`: lightning, live floor, charge, Sparkplugs and Coils.
 - `src/loom.js`: Copypasta and Clickbait.
-- `src/cine.js`: boss scenes. Act 3 opens with a man in a hoodie walking his dog, which is Ass Man in disguise (`stranger.glb`).
 - `src/champion.js`: platinum champions (winged, bubbled, stormy, volatile) and marionettes. In a wave list, `*` is gold, `!` is platinum and `~` hangs on strings.
 - `src/extras.js`: Hósi Slimak and his snail, Burrito Jon, the DJ, the Chief of AI.
 - `src/cast.js`: Garbage Ass, Jónus, the Potato, Evil Hósi, the Chinman, Gobblivion. Models in `sculpt/cast.mjs`.
