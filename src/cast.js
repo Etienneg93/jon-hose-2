@@ -1,4 +1,4 @@
-// The rest of the cast: Garbage Ass, Jónus, Potato Bjarki, Gægju-Snorri, Evil Hósi, Hósi hökuformaður and one very keen fan.
+// The rest of the cast: Garbage Ass, Jónus, Potato Bjarki, Evil Hósi, the Chinman and one very keen fan.
 import * as THREE from 'three'; import { G, V, X, clamp, lerp, damp, sstep, rnd, pick, angDiff } from './util.js'; import { Enemy, Shot, laneMesh, hpBar } from './enemies.js'; import { Gas, KIND } from './air.js'; import { spawnChar } from './assets.js'; import { play } from './audio.js';
 const t1 = V(), t2 = V(), Y = V(0, 1, 0);
 /** Anything on two or four stubby legs that is not a person. o: body bone, how far it waddles, extra pose. */
@@ -39,23 +39,6 @@ export class Tater extends Critter {
   burst() { const p = this.pos; for (let i = 0; i < 26; i++) G.fx.water.add(p.x, p.y + 0.6, p.z, rnd(-5, 5), rnd(1, 7), rnd(-5, 5), rnd(0.05, 0.12), 0, rnd(0.6, 1.2), ...pick([[0.95, 0.82, 0.45], [0.85, 0.65, 0.28], [0.35, 0.22, 0.1]]), 1, 16, 0.4, 1, 0); super.burst(); }
   pose(dt, b) { const ch = this.state === 'charge'; b.body.rotation.set(0, 0, this.state === 'wind' ? Math.sin(this.t * 40) * 0.06 : 0); if (ch) { b.legL.rotation.x = b.legR.rotation.x = -1.3; } b.body.scale.y = 1 + Math.sin(G.t * 5 + this.side) * 0.018; }
 }
-// ---------- Gægju-Snorri ----------
-const N = 78; let hist = [], ghosts = [];
-class Lag {
-  constructor(src, dmg) { this.src = src; this.dmg = dmg; this.t = 0; this.c = spawnChar('jon'); this.c.set('uTint', new THREE.Color(2.2, 0.75, 0.12)); this.c.set('uHeat', 0.45); G.scene.add(this.c.root); ghosts.push(this); }
-  update(dt) { this.t += dt; const P = G.player, f = hist[Math.max(0, hist.length - N)]; if (this.t > 6 || !f || P.dead) return this.end(); const b = this.c.bones, r = this.c.root; r.position.copy(f.p); r.quaternion.copy(f.q); let i = 0; for (const n in b) { const q = f.b[i++]; if (q) b[n].quaternion.copy(q); } r.visible = this.t < 0.6 ? Math.floor(this.t * 16) % 2 === 0 : rnd() > 0.05; r.position.x += rnd() < 0.06 ? rnd(-0.25, 0.25) : 0; if (rnd() < 0.4) G.fx.glow.add(f.p.x + rnd(-0.3, 0.3), f.p.y + rnd(0.2, 1.8), f.p.z + rnd(-0.3, 0.3), 0, rnd(0.4, 1.4), 0, 0.06, 0, 0.5, 1.6, 0.6, 0.1, 0.8); if (this.t > 0.9 && f.p.distanceTo(P.pos) < 0.85 && P.inv <= 0) { if (P.hurt(this.dmg, f.p, 7)) { G.popup('LAG', P.pos, '#ff9a3c'); play('glitch'); G.fry = 0.4; G.stun0 = 0.35; this.end(); } } }
-  end() { if (this.dead) return; this.dead = 1; G.scene.remove(this.c.root); for (const m of this.c.mats) m.dispose(); }
-}
-export class Peep extends Critter {
-  constructor(x, z, elite) { super('peep', x, z, elite); this.reach = 9; this.WT = { stare: 1.0 }; this.open = 0; this.op = 0; this.knock = 0; this.bar ||= hpBar(this); }
-  think(d, dy, go) { if (d < 30 && !this.open) { if (ghosts.length < 2) go('ranged', 'stare', 'gather'); } if (d < 2.6 && Math.abs(dy) < 1.8 && this.state === 'move') go('melee', 'punch', 'creak'); }
-  unleash(a) { if (a !== 'stare') return; this.set('throw'); play('glitch'); const e = this.c.bones.eye.getWorldPosition(V()); G.bolt?.(e, V(G.player.pos.x, G.player.pos.y + 1.2, G.player.pos.z), 0.25, 0.9, [2, 0.8, 0.15]); G.popup('BUFFERING', G.player.pos, '#ff9a3c'); ghosts.push(new Lag(this, this.dmg)); ghosts = ghosts.filter((g, i, A) => A.indexOf(g) === i); return true; }
-  hurt(d, src, dx, dz) { if (this.dead) return; super.hurt(this.open > 0 ? d * 1.8 : d * 0.22, src, dx, dz); }
-  spray(d, dx, dy, dz, s) { super.spray(d, dx, dy, dz, s); if (!this.open && !this.dead) { if (rnd() < 0.12) play('clank', 0.4); G.ui.tip('peep', 'Gægju-Snorri is behind the door. Blast it to knock.', 4.5); } }
-  blasted(d, dx, dz, k) { if (this.dead) return; if (this.open <= 0) { play('clank'); play('thwack'); G.stop = Math.max(G.stop, 0.06); this.sq.v = -4; if (d > 14 || k > 18) { this.open = 4.2; this.release('stun', 1.4); this.t = -1.9; play('creak'); G.popup(pick(['KNOCK KNOCK', 'HVER ER ÞAR?', 'WHO IS IT?', 'I GAVE AT THE OFFICE']), this.pos, '#ffb45a'); G.score(15); } return; } super.blasted(d, dx, dz, k); }
-  update(dt) { super.update(dt); if (this.gone) return; if (this.open > 0) { this.open = Math.max(0, this.open - dt); if (!this.open) { play('clank'); play('creak', 0.5); } } this.op = damp(this.op, this.open > 0 ? 1 : 0, 9, dt); if (this.state === 'wind' && this.atk === 'stare') { const e = this.c.bones.eye.getWorldPosition(t1); if (rnd() < 0.7) G.fx.glow.add(e.x + rnd(-0.6, 0.6), e.y + rnd(-0.6, 0.6), e.z + rnd(-0.6, 0.6), 0, 0, 0, 0.07, 0, 0.25, 2, 0.8, 0.1, 1); } }
-  pose(dt, b) { b.door.rotation.y = -2.0 * this.op; const s = this.state === 'wind' && this.atk === 'stare' ? 1 + 0.5 * sstep(0, 0.9, this.t) : 1; b.eye.scale.set(1, 1, s * 1.0); b.fig.position.z += 0; b.fig.rotation.set(0, Math.sin(G.t * 3) * 0.2, this.op * Math.sin(G.t * 14) * 0.08); b.body.rotation.z = Math.sin(this.ph) * 0.05; }
-}
 // ---------- Evil Hósi ----------
 const JET = 13.5, jetG = new THREE.CylinderGeometry(0.2, 0.06, 1, 10, 1, true).translate(0, 0.5, 0), jetM = new THREE.MeshBasicMaterial({ color: new THREE.Color(0.55, 0.85, 1.05), transparent: true, opacity: 0.4, depthWrite: false, side: THREE.DoubleSide, fog: false }), warnM = new THREE.MeshBasicMaterial({ color: new THREE.Color(1.1, 0.16, 0.1), transparent: true, opacity: 0.3, depthWrite: false, side: THREE.DoubleSide, fog: false });
 export class Hosi extends Enemy {
@@ -71,7 +54,7 @@ export class Hosi extends Enemy {
   remove() { super.remove(); for (const m of this.J) G.scene.remove(m); }
   anim(dt, air) { super.anim(dt, air); const b = this.c.bones, st = this.state, R = this.rig; if (b.hair) { const w = st === 'crown' ? 1 : st === 'wind' ? 0.6 : 0.2; b.hair.rotation.set(Math.sin(G.t * 7) * 0.07 * w, st === 'crown' ? this.a % 6.283 : Math.sin(G.t * 3) * 0.12, Math.cos(G.t * 6) * 0.07 * w); b.hair.scale.setScalar(1 + (st === 'wind' ? 0.12 * Math.sin(this.t * 30) : 0)); } const gz = st === 'wind' && this.atk === 'gaze'; if (gz) this.c.set('uGlow', 0.6 + this.t); if (gz || st === 'crown') { R.hand.L.set(0.55, st === 'crown' ? 1.35 : 1.0, 0.25); R.hand.R.set(-0.55, st === 'crown' ? 1.35 : 1.0, 0.25); R.headQ.setFromAxisAngle(X, gz ? 0.22 : -0.1); R.solve(); } }
 }
-// ---------- Hósi hökuformaður ----------
+// ---------- the Chinman ----------
 export class Chin extends Enemy {
   constructor(x, z, elite) { super('chin', x, z, elite); this.reach = 2.2; this.WT = { croak: 1.15 }; this.puff = 0; }
   think(d, dy, go) { if (d < 9 && Math.abs(dy) < 8) { if (d < 2.4 && Math.abs(dy) < 1.7 && rnd() < 0.5) go('melee', 'punch', 'wind'); else if (go('melee', 'croak', 'croak')) this.warn = G.fx.ring({ x: this.pos.x, y: this.pos.y + 0.05, z: this.pos.z }, 9.5, 1.15, 0xff5a1c, { fill: 1, r0: 9.5, lin: 1, w: 0.06, bad: 1 }); } }
@@ -96,8 +79,7 @@ export class Fan extends Enemy {
   anim(dt, air) { super.anim(dt, air); if (this.state !== 'move') return; const R = this.rig, w = Math.sin(G.t * 11 + this.side); R.hand.L.set(0.42 + w * 0.12, 1.78, 0.1); R.hand.R.set(-0.45, 1.45 + w * 0.12, 0.2); R.hip.y += Math.abs(w) * 0.05; R.solve(); if (this.c.bones.pom) this.c.bones.pom.rotation.z = w * 0.3; }
 }
 // ---------- shared ----------
-/** Remembers where you were, for anyone who wants to show you. */
-export const castStep = (dt) => { const P = G.player; if (!P) return; if (G.stun0 > 0 && (G.stun0 -= dt) <= 0) G.fry = 0; if (ghosts.length || G.enemies.some((e) => e.kind === 'peep')) { const f = hist.length > N + 2 ? hist.shift() : { p: V(), q: new THREE.Quaternion(), b: [] }; f.p.copy(P.c.root.position); f.q.copy(P.c.root.quaternion); let i = 0; for (const n in P.c.bones) (f.b[i] ||= new THREE.Quaternion(), f.b[i++]).copy(P.c.bones[n].quaternion); hist.push(f); } else if (hist.length) hist = []; for (const g of ghosts) g.update(dt); ghosts = ghosts.filter((g) => !g.dead); };
-export const castClear = () => { for (const g of ghosts) g.end(); ghosts = []; hist = []; if (G.stun0 > 0) G.fry = 0; G.stun0 = 0; };
-Object.assign(KIND, { trash: Trash, jonus: Jonus, tater: Tater, peep: Peep, hosi: Hosi, chin: Chin, fan: Fan });
+export const castStep = (dt) => { const P = G.player; if (!P) return; if (G.stun0 > 0 && (G.stun0 -= dt) <= 0) G.fry = 0;  };
+export const castClear = () => { if (G.stun0 > 0) G.fry = 0; G.stun0 = 0; };
+Object.assign(KIND, { trash: Trash, jonus: Jonus, tater: Tater, hosi: Hosi, chin: Chin, fan: Fan });
 void lerp; void laneMesh; void angDiff;

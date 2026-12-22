@@ -31,7 +31,6 @@ Loops of 60 to 120 seconds, `.mp3`. The names are mapped in `src/audio.js`, in t
 
 ## Ideas I'd like from you
 - **Difficulty / new game+**: what should change besides health? Faster attacks, new attack patterns, gold versions of bosses?
-- **Names.** I went with *Gægju-Snorri* (the peephole), *The Chairman* (Hósi hökuformaður) and *Gobbi the Dictator*. Better ones welcome.
 - **Laughing Beggo.** The gif isn't in the game yet. Where should he laugh at you?
 - One-liners for enemy introductions are in `src/golden.js`. Rewrite any of them.
 - More one-liners for bosses. All of them are in `src/cine.js`, easy to read and edit.

@@ -40,7 +40,7 @@ Controller buttons can be changed under Controls, on the start screen or while p
 - `src/loom.js`: Copypasta and Clickbait.
 - `src/champion.js`: platinum champions (winged, bubbled, stormy, volatile) and marionettes. In a wave list, `*` is gold, `!` is platinum and `~` hangs on strings.
 - `src/extras.js`: Hósi Slimak and his snail, Burrito Jon, the DJ, the Chief of AI.
-- `src/cast.js`: Garbage Ass, Jónus, the Potato, Gægju-Snorri, Evil Hósi, the Chairman, Gobblivion. Models in `sculpt/cast.mjs`.
+- `src/cast.js`: Garbage Ass, Jónus, the Potato, Evil Hósi, the Chinman, Gobblivion. Models in `sculpt/cast.mjs`.
 - `src/show.js`: the quiz in Act 5. Questions and answers are at the top.
 - `src/golden.js`: the introduction the first time each enemy turns up, and the longer one for its golden version. All the one-liners are in `HI` and `WHO`.
 - `src/moments.js`: each boss's trick at half health, the one rescue per boss, and what the Memeweaver does to hydrants.
