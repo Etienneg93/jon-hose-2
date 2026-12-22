@@ -30,7 +30,7 @@ export const WAVES = [
   { act: 5, n: 'LOOSE WIRES', s: 'Sparkplugs. Wet floor is live floor', tk: 3, g: [['spark', 'spark', 'spark', 'mook'], ['spark', 'spark', 'spark', 'spark', 'mook', 'mook', 'mook']] },
   { act: 5, n: 'LIVE WIRE', s: 'Hose the coil. Take the lightning', tk: 3, play: livewire, g: [['spark', 'spark', 'mook', 'mook', 'mook', 'mook'], ['coil', 'spark', 'spark', 'mook', 'mook', 'mook', 'charger']] },
   { act: 5, n: 'POWER CUT', s: 'Carry the current out to four transformers', tk: 3, play: relight, mix: ['mook', 'spark', 'mook', 'stalker', 'spark', 'mook', 'fuse', 'coil'], cap: 6 },
-  { act: 5, n: 'SHORT CIRCUIT', s: 'Soak a Coil until it shorts', tk: 4, g: [['coil', 'coil', 'spark', 'spark', 'spark'], ['coil', 'bulwark', 'bulwark', 'spark', 'spark', 'mook', 'mook', 'mook'], ['coil*', 'coil', 'charger', 'spark', 'spark', 'spark', 'rubbler']] },
+  { act: 5, n: 'SHORT CIRCUIT', s: 'Soak a Coil until it shorts', tk: 3, g: [['coil', 'coil', 'spark', 'spark', 'spark'], ['coil', 'bulwark', 'bulwark', 'spark', 'spark', 'mook', 'mook', 'mook'], ['coil*', 'coil', 'charger', 'spark', 'spark', 'spark', 'rubbler']] },
   { act: 5, n: 'OVERLOAD', s: 'The grid is trying to spit you out', tk: 4, play: overload, hold: 50, mix: ['spark', 'mook', 'spark', 'coil', 'mook', 'stalker', 'fuse', 'spark', 'charger', 'digger'], cap: 8 },
   { act: 5, boss: Crackler, n: 'THE CRACKLER' },
   { act: 6, n: 'COPYPASTA', s: 'It copies itself. Overcook it first', tk: 3, g: [['pasta', 'pasta'], ['pasta', 'pasta', 'pasta', 'toad', 'toad']] },

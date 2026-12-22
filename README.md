@@ -1,6 +1,6 @@
 # Jon Hose 2 (playtest build)
 
-Third-person 3D action in three acts: Hosetown, the Boiler District and Cloudline. The hose is the weapon and the movement, both from one tank.
+Third-person 3D action in six acts: Hosetown, the Boiler District, Cloudline, Rubble Row, the Grid and the Loom. The hose is the weapon and the movement, both from one tank.
 
 **Run it:** any static web server in this folder (`npx serve`, or push it to GitHub Pages). No build step. Three.js loads from jsDelivr.
 It needs a server because browsers block ES modules and models over `file://`.
@@ -20,26 +20,38 @@ It needs a server because browsers block ES modules and models over `file://`.
 - `src/player.js`: Jon. Every movement number is in `TUNE` at the top.
 - `src/enemies.js`: stats in `DEF`, attack tokens in `tokens`.
 - `src/boss.js`: The Cloud. Attack order per phase is in `PLAN`.
-- `src/build.js`: every benediction, its ranks, the four paths and their bonuses.
+- `src/acts.js`: the whole run. `WAVES`, dialogue, health scaling, and the waves with their own rules (garden, convoy, aftershocks, power cut, tough crowd).
+- `src/build.js`: every benediction, its ranks, the five paths and their bonuses. The Council path only turns up from Act 4.
 - `src/ride.js`: the truck ride to Act 2 (`Ride`) and the launch to Act 3 (`Launch`).
 - `src/slayer.js`: The Slayer, his pool balls and the eight ball. Same `PLAN` layout.
-- `src/assman.js`: Ass Man, on the throne and off it. Same `PLAN` layout.
+- `src/assman.js`, `src/quake.js`, `src/crackler.js`: Ass Man, The Quakewalker, The Crackler. Same `PLAN` layout.
+- `src/weaver.js`: The Memeweaver, his hands, the captions and the possessed council.
+- `src/travel.js`: the skydive to Act 4, the throw to Act 5, the pull to Act 6 and the ending.
+- `src/garden.js`: Jon's plants and the Neighbor.
+- `src/earth.js`: Diggers, Rubblers, Stalkers, barricades and flying rubble.
+- `src/volt.js`: lightning, live floor, charge, Sparkplugs and Coils.
+- `src/loom.js`: Copypasta, Clickbait, strings and the audience.
+- `src/stages.js`: the districts for Acts 4 to 6.
 - `src/allies.js`: everyone you can call, what they do and how each one unlocks (spoilers). Unlocks are kept in the browser's local storage.
 - `src/air.js`: Gasbags, Bidet Turrets, gas clouds and wind lanes.
 - `src/blaze.js`: the spreading fire. `rate` is roughly metres per second.
 - `src/hazards.js`: steam vents and slag. `src/burner.js`: the burning car and boilers that feed a fire.
 - `src/marks.js`: waypoint and hydrant markers. `src/ui.js`: HUD, including the dodge indicator (`sense`).
-- `src/main.js`: stages for every act (`WAVES`: groups, `blaze` or `hold`, `wind`, `*` for an elite), the benediction sequence and its timings (`blessing`), story lines, camera, post effects.
-- `src/world.js`: all three districts (`hosetown`, `boiler`, `cloudline`, `W.load(stage)`), `W.edge` for the drop in Act 3, collision, washable street, wet reflections.
+- `src/main.js`: the director that plays `WAVES`, save and continue, the benediction sequence and its timings (`blessing`), camera, post effects.
+- `src/world.js`: the first three districts (`hosetown`, `boiler`, `cloudline`, `W.load(stage)`), `W.edge` for the drop in Act 3, collision, washable street, wet reflections.
 - `src/rig.js`: procedural animation. `src/look.js`: shading.
 - `assets/*.glb`: skinned models. Bind pose has identity rotations, so they open in Blender or Godot.
-- `sculpt/`: the source for every model. `npm i`, then `node sculpt/jon.mjs` or `node sculpt/goons.mjs mook`.
+- `sculpt/`: the source for every model. `npm i`, then `node sculpt/jon.mjs`, `node sculpt/goons.mjs mook`, `node sculpt/council.mjs quake` or `node sculpt/earth.mjs digger`.
   The scripts read portraits from the first game's `sprites/` folder; clone it next to this folder or set `JH1_SPRITES`.
 
 ## Hose and blast
 Spray soaks enemies. A blast hits soaked enemies for up to 90% more and uses the soak up. Hose kills drop 18 water. The first two kills of a blast drop about 5 each and the rest drop none. Hydrants hold 130 and refill slowly. Mummies shrug off a blast until they are wet. Gold elites ignore the knockback until they are soaked. Aiming straight down and hitting nobody costs less, so blast jumps stay cheap.
 
+## Save data
+Progress is saved on arrival at each act and shows up as Continue on the title screen. Unlocked allies are kept separately. Both live in the browser's local storage.
+
 ## Rules this build follows
+- Teaching (Koichi Hayashida, Super Mario 3D World): introduce an idea, develop it, twist it, then finish with it. Each act does this with one idea, and its boss is the exam.
 - Forgiveness (Maddy Thorson, Celeste): coyote time, jump buffering, softer gravity at the jump's peak.
 - Camera (John Nesky, 50 Game Camera Mistakes): it never turns against the player, and it pulls back in the air to show the landing.
 - Shake (Squirrel Eiserloh): impacts add trauma, shake is trauma squared.

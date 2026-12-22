@@ -10,7 +10,7 @@ export const ALLIES = {
   cloud: { name: 'The Cloud', cry: '99.9% UPTIME', does: 'Lightning strikes eight enemies while the rain fills your tank.', how: 'Hosetown’s weather respects a clean record.', secret: 1 },
   father: { name: 'Father Jon', cry: 'RISE, CHILD', does: 'Heals you, and raises you once if you fall in the next 25 seconds.', how: 'He is counting your visits.', secret: 1 },
   mario: { name: 'Mario', cry: 'BARK BARK BARK', does: 'Herds everyone into one soaked, slippery pile.', how: 'He likes a clean street.', secret: 1 },
-  neighbor: { name: 'The Neighbor', cry: 'TURN IT UP', does: 'Drops the bass. Three quakes throw everything into the air.', how: 'He respects a good arm. Send three back.', secret: 1 },
+  neighbor: { name: 'The Neighbor', cry: 'TURN IT UP', does: 'Drops the bass. Three quakes throw everything into the air.', how: 'He respects a good arm. Send two back.', secret: 1 },
   gary: { name: 'Gary', cry: 'GARY IS HUNGRY', does: 'Comes up through the floor and eats your strongest enemy whole.', how: 'Keep every plant in the garden safe.', secret: 1 } };
 const get = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } }, put = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } };
 export const roster = { open: new Set(['beggo', ...get('jh2allies', [])]), pick: get('jh2ally', 'beggo'), visits: get('jh2visits', 0) }; if (!roster.open.has(roster.pick) || !ALLIES[roster.pick]) roster.pick = 'beggo';
