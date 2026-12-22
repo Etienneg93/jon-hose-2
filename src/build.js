@@ -1,0 +1,45 @@
+// Benedictions as builds. Four paths, small ranks, and a reward for committing to one. Every number lives here.
+import { G, rnd, pick } from './util.js';
+export const PATHS = {
+  blast: { name: 'Blast', col: '#ff8a3c', el: 1, per: 'blasts cost 5% less and hit 5% harder', t3: ['Chambered', 'Blast reloads 25% faster'], t5: ['Judgment', 'Every third blast is free and hits 60% harder'] },
+  hose: { name: 'Hose', col: '#45cdfa', el: 0, per: 'spray hits 5% harder', t3: ['Riptide', 'Spray builds up twice as high on one target'], t5: ['Deluge', 'Drenched enemies burst when the hose finishes them'] },
+  air: { name: 'Air', col: '#cfe9ff', el: 3, per: 'hover costs 5% less', t3: ['Updraft', 'Kills made in the air give back 8 water'], t5: ['Thunderhead', 'Dives hit a second time, wider'] },
+  body: { name: 'Body', col: '#e0a040', el: 2, per: '+6 max HP', t3: ['Second Wind', 'Survive one killing blow per wave'], t5: ['Communion', 'Every kill heals 2 HP'] } };
+export const UPS = [
+  { id: 'sermon', path: 'blast', max: 3, icon: 10, name: 'Pressure Sermon', v: [15, 30, 45], d: (v) => `Blast hits ${v}% harder and reaches farther` },
+  { id: 'sponge', path: 'blast', max: 3, icon: 13, name: 'Loaded Sponge', v: [10, 18, 25], d: (v) => `Blast costs ${v}% less water` },
+  { id: 'slide', path: 'blast', max: 2, icon: 11, name: 'Landslide', v: [30, 60], d: (v) => `Blast cone is wider and throws enemies ${v}% farther` },
+  { id: 'valve', path: 'blast', max: 2, icon: 12, name: 'Backdraft Valve', v: [8, 14], d: (v) => `A blast that kills gives back ${v} water, once per blast` },
+  { id: 'lance', path: 'blast', max: 2, icon: 19, name: 'Hydro Lance', v: [22, 36], d: (v) => `Blast also fires a piercing lance for ${v}` },
+  { id: 'nozzle', path: 'hose', max: 3, icon: 8, name: 'Anointed Nozzle', v: [12, 24, 36], d: (v) => `Spray hits ${v}% harder` },
+  { id: 'split', path: 'hose', max: 2, icon: 0, name: 'Split Stream', v: [30, 50], d: (v) => `Spray arcs to a nearby enemy for ${v}% damage` },
+  { id: 'scald', path: 'hose', max: 2, icon: 1, name: 'Scalding Faith', v: [8, 14], d: (v) => `Sprayed enemies are scalded for ${v} a second` },
+  { id: 'tank', path: 'hose', max: 3, icon: 7, name: 'Overflow', v: [20, 40, 60], d: (v) => `+${v} max water` },
+  { id: 'spigot', path: 'hose', max: 2, icon: 17, name: 'Big Spigot', v: [40, 80], d: (v) => `Hose kills drop ${v}% more water, and it flies to you from farther` },
+  { id: 'tailwind', path: 'air', max: 2, icon: 3, name: 'Tailwind Tithe', v: [20, 35], d: (v) => `Hovering uses ${v}% less water` },
+  { id: 'gale', path: 'air', max: 2, icon: 2, name: 'Gale Stride', v: [20, 40], d: (v) => `Boost costs ${v}% less and goes farther` },
+  { id: 'storm', path: 'air', max: 2, icon: 15, name: 'Eye of the Storm', v: [15, 25], d: (v) => `In the air: deal ${v}% more, take ${v}% less` },
+  { id: 'shock', path: 'air', max: 3, icon: 14, name: 'Aftershock', v: [35, 70, 105], d: (v) => `Dives hit ${v}% harder and wider. Any hard landing slams too` },
+  { id: 'slip', path: 'air', max: 2, icon: 16, name: 'Slipstream', v: [15, 28], d: (v) => `Boost through enemies to drench them and hit for ${v}` },
+  { id: 'bedrock', path: 'body', max: 3, icon: 5, name: 'Bedrock Vigor', v: [25, 50, 75], d: (v) => `+${v} max HP` },
+  { id: 'absolve', path: 'body', max: 2, icon: 6, name: 'Absolution', v: [20, 35], d: (v) => `Clearing a wave heals ${v} HP` },
+  { id: 'boots', path: 'body', max: 2, icon: 18, name: 'Rubber Boots', v: [10, 18], d: (v) => `Take ${v}% less damage. Slag can’t burn you` },
+  { id: 'wake', path: 'body', max: 2, icon: 4, name: 'Baptismal Wake', v: [18, 32], d: (v) => `Boosting sends out a wave that hits for ${v}` },
+  { id: 'backdraft', path: 'body', max: 2, icon: 20, name: 'Backdraft', v: [20, 36], d: (v) => `Boosting leaves an explosion behind you for ${v}` } ];
+const BY = Object.fromEntries(UPS.map((u) => [u.id, u])), ROMAN = ['', 'I', 'II', 'III'];
+/** Turn owned ranks into the numbers the rest of the game reads (P.m). */
+export function recalc(P) {
+  const u = P.up, n = P.path = { blast: 0, hose: 0, air: 0, body: 0 }; for (const id in u) n[BY[id].path] += u[id]; const v = (id) => u[id] ? BY[id].v[u[id] - 1] : 0, c = (p) => Math.min(6, n[p]); const oh = P.maxHp, ow = P.maxWater;
+  P.m = { blast: 1 + v('sermon') / 100 + c('blast') * 0.05, cost: (1 - v('sponge') / 100) * (1 - c('blast') * 0.05), cd: n.blast >= 3 ? 0.75 : 1, reach: 1 + (u.sermon || 0) * 0.08, cone: [0.76, 0.62, 0.48][u.slide || 0], fling: 1 + v('slide') / 100, valve: v('valve'), lance: v('lance'), judge: n.blast >= 5,
+    spray: 1 + v('nozzle') / 100 + c('hose') * 0.05, focus: n.hose >= 3 ? 0.7 : 0.35, split: v('split') / 100, scald: v('scald'), drops: 1 + v('spigot') / 100, pull: [4.6, 9, 30][u.spigot || 0], deluge: n.hose >= 5,
+    hover: (1 - v('tailwind') / 100) * (1 - c('air') * 0.05), boost: 1 - v('gale') / 100, boostT: 1 + (u.gale || 0) * 0.14, storm: v('storm') / 100, shock: v('shock') / 100, slip: v('slip'), updraft: n.air >= 3 ? 8 : 0, thunder: n.air >= 5,
+    absolve: v('absolve'), armor: 1 - v('boots') / 100, wake: v('wake'), backdraft: v('backdraft'), wind: n.body >= 3, commune: n.body >= 5 ? 2 : 0 };
+  P.maxHp = 100 + v('bedrock') + c('body') * 6; P.maxWater = 100 + v('tank'); if (oh && P.maxHp > oh) P.hp += P.maxHp - oh; if (ow && P.maxWater > ow) P.water += P.maxWater - ow; }
+export const grant = (P, id) => { P.up[id] = (P.up[id] || 0) + 1; recalc(P); };
+/** What the card for the next rank says, including what it does for the path. */
+export const card = (P, u) => { const r = (P.up[u.id] || 0) + 1, p = PATHS[u.path], n = P.path[u.path] + 1, hit = n === 3 ? p.t3 : n === 5 ? p.t5 : null, next = n < 3 ? [3, p.t3] : n < 5 ? [5, p.t5] : null; return { id: u.id, icon: u.icon, col: p.col, el: p.el, path: p.name, n, name: u.name + (u.max > 1 ? ' ' + ROMAN[r] : ''), desc: u.d(u.v[r - 1]), hot: !!hit, foot: hit ? `Unlocks <b>${hit[0]}</b>. ${hit[1]}` : next ? `${p.name} ${n} of ${next[0]} to <b>${next[1][0]}</b>` : `Also ${p.per}` }; };
+/** Three cards: one always feeds the path you are building, and never three from the same path. */
+export function offer(P, k = 3) { const pool = UPS.filter((u) => (P.up[u.id] || 0) < u.max), out = [], cnt = {}; const top = Object.entries(P.path).sort((a, b) => b[1] - a[1])[0]; const take = (L) => { L = L.filter((u) => !out.includes(u) && (cnt[u.path] || 0) < 2); if (!L.length) return; const w = L.flatMap((u) => P.up[u.id] ? [u, u] : [u]), u = pick(w); out.push(u); cnt[u.path] = (cnt[u.path] || 0) + 1; }; if (top[1]) take(pool.filter((u) => u.path === top[0])); if (top[1] >= 2) { const s = Object.entries(P.path).sort((a, b) => b[1] - a[1])[1]; if (s[1] && rnd() < 0.5) take(pool.filter((u) => u.path === s[0])); } for (let i = 0; i < 9 && out.length < k; i++) take(pool); return out.sort(() => rnd() - 0.5).map((u) => card(P, u)); }
+/** A sensible head start: one focused path plus some variety. */
+export function gift(P, n) { const main = pick(Object.keys(PATHS)); for (let i = 0; i < n; i++) { const L = UPS.filter((u) => (P.up[u.id] || 0) < u.max && (i < n / 2 ? u.path === main : u.path !== main)); grant(P, pick(L).id); } }
+export const summary = (P) => ({ paths: Object.entries(PATHS).map(([k, p]) => ({ ...p, n: P.path[k], per: p.per })), ups: UPS.filter((u) => P.up[u.id]).map((u) => ({ ...u, r: P.up[u.id], col: PATHS[u.path].col, text: u.d(u.v[P.up[u.id] - 1]), rn: ROMAN[P.up[u.id]] })) });

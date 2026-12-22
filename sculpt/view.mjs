@@ -1,0 +1,5 @@
+// node sculpt/view.mjs out.jpg w h '[[yaw,y,dist,dy,fov],...]' a.glb b.glb ...
+import { chromium } from '/opt/npm-tools/node_modules/playwright/index.mjs'; import fs from 'fs'; import { buildSync } from 'esbuild';
+const [out, w, h, v, ...f] = process.argv.slice(2); const js = buildSync({ entryPoints: ['sculpt/viewer.js'], bundle: true, write: false }).outputFiles[0].text;
+const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }); const p = await b.newPage(); p.on('console', (m) => m.type() === 'error' && console.log(m.text().slice(0, 900))); p.on('pageerror', (e) => console.log(String(e).slice(0, 500)));
+const V = JSON.parse(v); await p.setViewportSize({ width: w * V.length, height: h * f.length }); await p.setContent('<body></body>'); await p.addScriptTag({ content: js }); await p.evaluate(([a, V, w, h]) => window.show(a, V, w, h), [f.map((x) => fs.readFileSync(x).toString('base64')), V, +w, +h]); await p.screenshot({ path: out, type: 'jpeg', quality: 88 }); await b.close();

@@ -1,0 +1,9 @@
+// Something Jon has to put out while everyone else objects.
+import { G, V, rnd, clamp } from './util.js'; import { spawnProp } from './assets.js'; import { play } from './audio.js';
+export class Burner {
+  constructor(x, z) { const p = V(x, 0, z); G.world.push(p, 1.2, 2, 0); Object.assign(this, { x: p.x, z: p.z, heat: 1, dry: 0, t: rnd(9), out: 0 }); this.m = spawnProp('burner'); this.m.scale.setScalar(1.5); this.m.position.set(this.x, 0, this.z); this.m.rotation.y = rnd(6); this.box = { x: this.x, z: this.z, r: 0.72, y0: 0, y1: 1.85 }; G.world.cyls.push(this.box); G.scene.add(this.m); G.fx.dust(p, 10, 4); play('boom'); }
+  test(x, y, z) { return !this.out && y < 3.3 && (x - this.x) ** 2 + (z - this.z) ** 2 < (y > 1.8 ? 0.9 : 0.95); }
+  wet(k) { if (this.out) return; this.heat -= k; this.dry = 0; if (rnd() < 0.3) { G.fx.mist({ x: this.x, y: 2, z: this.z }, 1, 0.8, 0.25); if (rnd() < 0.15) play('sizzle'); } if (this.heat <= 0) { this.out = 1; this.heat = 0; play('douse'); play('full'); G.fx.mist({ x: this.x, y: 1.8, z: this.z }, 26, 1.2, 0.35); G.fx.ring({ x: this.x, y: 0.07, z: this.z }, 5, 0.6, 0x9be8ff, { w: 0.2 }); G.popup('OUT!', this, '#9be8ff'); G.score(20); G.addAlly(12); this.m.material.userData.u.uGlow.value = 0.05; this.onOut?.(); } }
+  update(dt) { this.t += dt; this.dry += dt; if (this.out) { if (rnd() < dt * 4) G.fx.smoke.add(this.x, 1.9, this.z, 0, 1.4, 0, 0.3, 0.7, 1.4, 0.7, 0.75, 0.8, 0.16); return; } if (this.dry > 4) this.heat = Math.min(1, this.heat + dt * 0.025); const h = 0.35 + this.heat * 0.65; if (rnd() < dt * 75) G.fx.flame(this.x, 1.75, this.z, 1.9 * h); if (rnd() < dt * 9) G.fx.light(this.x, 2.6, this.z, 11, 0xff7a24, 1.5 * h, 0.24); if (rnd() < dt * 5) G.fx.glow.add(this.x, 2.2, this.z, rnd(-1, 1), rnd(3, 6), rnd(-1, 1), 0.05, 0, 1.2, 2, 0.8, 0.2, 1, 2); }
+  remove() { G.scene.remove(this.m); this.m.material.dispose(); G.world.cyls = G.world.cyls.filter((c) => c !== this.box); }
+}

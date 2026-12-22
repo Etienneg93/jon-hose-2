@@ -1,0 +1,7 @@
+import * as THREE from 'three'; import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'; 
+const R = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.05; document.body.style.margin = 0; document.body.append(R.domElement);
+window.show = async (b64s, views, w, h, bg = 0x39424f) => { R.setSize(w * views.length, h * b64s.length); R.autoClear = false; R.setScissorTest(true);
+  for (let r = 0; r < b64s.length; r++) { const g = await new GLTFLoader().parseAsync(Uint8Array.from(atob(b64s[r]), (c) => c.charCodeAt(0)).buffer, ''); g.scene.traverse((o) => { if (o.isMesh) {  o.frustumCulled = false; } });
+    const S = new THREE.Scene(); S.background = new THREE.Color(bg); S.add(g.scene); S.add(new THREE.HemisphereLight(0x9ab4d8, 0x4a3a34, 1.5)); const k = new THREE.DirectionalLight(0xfff0dd, 3); k.position.set(2, 3, 3); S.add(k); const f = new THREE.DirectionalLight(0x77aaff, 1.1); f.position.set(-3, 1, -2); S.add(f);
+    views.forEach(([yaw, y, d, dy = 0, fov = 28], c) => { const cam = new THREE.PerspectiveCamera(fov, w / h, 0.05, 50); const a = yaw * Math.PI / 180; cam.position.set(Math.sin(a) * d, y + dy, Math.cos(a) * d); cam.lookAt(0, y, 0); const X = c * w, Y = (b64s.length - 1 - r) * h; R.setViewport(X, Y, w, h); R.setScissor(X, Y, w, h); R.clear(); R.render(S, cam); }); }
+  return 1; };
