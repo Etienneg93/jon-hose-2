@@ -1,0 +1,68 @@
+/* The pause screen is the pump panel on the side of the truck: red enamel, a steel face, and one glass riser per path. */
+#pause{--u:clamp(36px,10vh,88px);--cream:#f6e7c8;--steel:#23282e;background:#0a0709b8;padding:0;gap:0;overflow:auto;align-items:center;justify-content:safe center}
+#pause>.pn{position:relative;display:grid;grid-template-columns:232px minmax(0,1fr);width:min(1400px,97vw);min-height:min(760px,95vh);margin:auto;border-radius:20px;background:radial-gradient(120% 90% at 18% 0,#ff7a5c38,#0000 46%),linear-gradient(178deg,#cf2a21,#a31912 52%,#7c0f0c);box-shadow:inset 0 2px 0 #ffb39c70,inset 0 -5px 10px #3a0404a0,0 26px 60px #000c}
+#pause .pn::before{content:'';position:absolute;inset:9px;border:2px solid #f6e7c880;border-radius:13px;pointer-events:none}
+#pr{display:flex!important;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;padding:30px 0 26px 30px;flex-wrap:nowrap}
+#pr[style*="none"]{visibility:hidden}
+#pr h2{font-size:42px;text-align:left;color:var(--cream);margin:0 0 18px;text-shadow:0 3px 0 #5a0906;animation:none}
+#pr button{position:relative;background:none;border:0;box-shadow:none;border-radius:0;color:#f6e7c8c8;font:400 21px/1 "Bowlby One",Impact,sans-serif;text-align:left;padding:10px 0 11px 0;cursor:pointer;transition:color .12s,transform .12s}
+#pr button:hover,#pr button:focus-visible,#pr button.on{color:#fff}
+#pr button:hover,#pr button:focus-visible{transform:translateX(5px);outline:none;filter:none}
+#pr button.on::after{content:'';position:absolute;right:-1px;top:50%;width:22px;height:30px;transform:translateY(-50%);background:var(--steel);clip-path:polygon(100% 0,100% 100%,0 50%)}
+#pr button.lo{font:600 18px/1.1 "Barlow Condensed",sans-serif;padding:7px 0;color:#f6e7c8b0}#pr button.lo:hover,#pr button.lo:focus-visible{color:#fff}
+#pr #res{color:#ffd66e;font-size:26px}#pr .sp{flex:1;min-height:14px}
+#pause .fc{position:relative;margin:22px 22px 22px 0;border-radius:12px;padding:20px 26px 18px;min-width:0;color:#e9edf2;background:repeating-linear-gradient(90deg,#ffffff06 0 1px,#0000 1px 4px),repeating-linear-gradient(90deg,#0000000d 0 2px,#0000 2px 7px),linear-gradient(176deg,#3a424b,#262c33 38%,#1d2228);box-shadow:inset 0 4px 14px #000a,inset 0 0 0 2px #11151a,0 1px 0 #ff9c8866}
+#pause .fc::before{content:'';position:absolute;inset:0;pointer-events:none;border-radius:12px;background:radial-gradient(circle at 40% 35%,#cfd6dd,#7b858f 45%,#2a3037 60%,#0000 64%) 8px 8px/13px 13px no-repeat,radial-gradient(circle at 40% 35%,#cfd6dd,#7b858f 45%,#2a3037 60%,#0000 64%) calc(100% - 8px) 8px/13px 13px no-repeat,radial-gradient(circle at 40% 35%,#cfd6dd,#7b858f 45%,#2a3037 60%,#0000 64%) 8px calc(100% - 8px)/13px 13px no-repeat,radial-gradient(circle at 40% 35%,#cfd6dd,#7b858f 45%,#2a3037 60%,#0000 64%) calc(100% - 8px) calc(100% - 8px)/13px 13px no-repeat}
+#pause [data-pv][hidden]{display:none}
+#pause .fc h3{font:400 24px/1 "Bowlby One",Impact,sans-serif;color:var(--cream);margin:2px 0 18px}
+/* --- the risers --- */
+#bs{display:flex;gap:0;justify-content:stretch;position:relative;width:auto;padding:0 0 30px}
+#bs::after{content:'';position:absolute;left:-26px;right:-26px;bottom:9px;height:20px;background:linear-gradient(#5d6771,#c9d1d8 26%,#8b959f 48%,#3b434b 88%,#23292f);box-shadow:0 5px 9px #0009;z-index:0}
+.rs{--n:0;position:relative;flex:1 1 0;min-width:0;padding-left:50px}
+.rs .tb{position:absolute;left:8px;bottom:-8px;width:30px;height:calc(var(--u)*6 + 14px);border-radius:7px 7px 3px 3px;overflow:hidden;background:#0b1016;box-shadow:inset 0 0 0 2px #9fb0bf55,inset 0 0 12px #000;z-index:1}
+.rs .lq{position:absolute;left:3px;right:3px;bottom:0;height:calc(var(--u)*var(--n) + 12px);max-height:100%;background:linear-gradient(90deg,#0005,#0000 30%,#ffffff40 55%,#0000 72%,#0005),linear-gradient(color-mix(in srgb,var(--c) 78%,#fff),var(--c) 20%,color-mix(in srgb,var(--c) 62%,#000));transform-origin:50% 100%;border-radius:3px 3px 0 0}
+.rs .lq::before{content:'';position:absolute;left:0;right:0;top:-3px;height:7px;border-radius:50%;background:color-mix(in srgb,var(--c) 55%,#fff)}
+.rs .lq::after{content:'';position:absolute;inset:4px 0 0;background:radial-gradient(circle,#ffffffb0 1.4px,#0000 2.2px) 4px 0/13px 31px,radial-gradient(circle,#ffffff80 1px,#0000 1.8px) 9px 14px/17px 43px;animation:bbl 3.4s linear infinite;opacity:.75}
+@keyframes bbl{to{background-position:4px -31px,9px -29px}}
+.rs .tb::after{content:'';position:absolute;inset:3px auto 3px 6px;width:5px;border-radius:4px;background:linear-gradient(#ffffffa0,#ffffff30)}
+.rs[data-n="0"] .lq{height:4px;opacity:.4}
+.rs .cl{position:absolute;left:3px;width:40px;height:12px;bottom:calc(var(--u)*var(--at) - 6px);border-radius:3px;background:linear-gradient(#6a747e,#d3dae0 30%,#8f99a2 55%,#3c444c);box-shadow:0 2px 4px #000a;z-index:2}
+.rs .vw{position:absolute;left:23px;bottom:calc(var(--u)*var(--at));width:42px;height:42px;margin:0 0 -21px -21px;z-index:3;fill:none;stroke:#6b747d;stroke-width:5;filter:drop-shadow(0 3px 3px #000b);transform:rotate(18deg)}
+.rs .vw circle:last-child{fill:#3c444c;stroke-width:3}
+.rs .got .vw{stroke:var(--brass);transform:rotate(200deg)}.rs .got .vw circle:last-child{fill:#8d5b12}
+.rs .ml{position:absolute;left:52px;right:10px;bottom:calc(var(--u)*var(--at) - 11px);font-size:16px;line-height:1.16;color:#98a3ae;text-shadow:0 1px 2px #0009}
+.rs .ml b{display:block;font:700 20px/1.15 "Barlow Condensed",sans-serif;color:#b9c2ca}
+.rs .m5 .ml{bottom:auto;top:calc(var(--u)*-6 - 8px)}
+.rs .got .ml{color:#e9edf2}.rs .got .ml b{color:var(--brass)}
+.rs .bn_{position:relative;z-index:4;pointer-events:none;height:calc(var(--u)*6 + 14px);display:flex;flex-direction:column;justify-content:flex-end;gap:8px;padding:0 6px 12px 2px;z-index:2}
+.rs .cd{pointer-events:auto;display:flex;flex-wrap:wrap;gap:11px 12px}
+.rs .cd button{position:relative;width:44px;height:44px;padding:0;border:0;border-radius:50%;cursor:pointer;background:radial-gradient(circle at 38% 30%,#fff6dd,#e8d3a4 60%,#a98a4e);box-shadow:0 0 0 3px var(--c),0 3px 6px #000b;transition:transform .12s}
+.rs .cd button i{display:block;width:34px;height:34px;margin:5px;background:url(../assets/icons.png) 0 0/884px 34px;image-rendering:pixelated}
+.rs .cd button u{position:absolute;right:-4px;bottom:-4px;min-width:19px;padding:0 4px;border-radius:9px;background:#14181d;color:#fff;font:700 13px/18px "Barlow Condensed",sans-serif;text-decoration:none;text-align:center}
+.rs .cd button:hover,.rs .cd button:focus-visible,.rs .cd button.on{transform:scale(1.16);outline:none;z-index:2}
+.rs .hd{display:flex;align-items:center;gap:9px;height:56px;margin-left:-50px}
+.rs .hd svg{width:52px;height:52px;flex:none}.rs .hd b{font:400 21px/1 "Bowlby One",Impact,sans-serif;color:var(--c)}.rs[data-n="0"] .hd b{color:#8b959f}
+.rs .hd span{display:block;font:600 14px/1.15 "Barlow Condensed",sans-serif;color:#b9c2ca;margin-top:3px}
+.rs .hd .nd{transform:rotate(calc(-120deg + var(--n)*40deg));transform-origin:26px 26px}
+#pl{position:relative;display:flex;align-items:center;gap:16px;min-height:62px;margin-top:2px;padding:8px 20px;border-radius:5px;color:#2b1a05;background:linear-gradient(100deg,#ffffff4d,#0000 24%,#ffffff2e 58%,#0000 74%),linear-gradient(#e0ae4f,#b98425);box-shadow:inset 0 1px 0 #ffe7ae,inset 0 -2px 0 #7d5411,0 3px 8px #0009;font-size:18px;line-height:1.2}
+#pl b{font:400 19px/1.1 "Bowlby One",Impact,sans-serif;flex:none;text-shadow:0 1px 0 #ffe1a080}
+/* first look: the water comes up, and the valves it passes swing open */
+.rs.in .lq{animation:rise .95s cubic-bezier(.2,.75,.25,1) calc(var(--i)*90ms) backwards}.rs.in .got .vw{animation:turn .6s cubic-bezier(.3,1.5,.5,1) calc(var(--i)*90ms + var(--at)*120ms) backwards}.rs.in .nd{animation:nd .9s cubic-bezier(.3,1.5,.5,1) calc(var(--i)*90ms) backwards}
+@keyframes rise{from{height:0}}@keyframes turn{from{stroke:#6b747d;transform:rotate(18deg)}}@keyframes nd{from{transform:rotate(-120deg)}}
+/* --- the other panels --- */
+#pause .fc .keys{max-width:none;font-size:19px;gap:0;grid-template-columns:290px max-content}#pause .fc .keys.two{grid-template-columns:290px 190px max-content}
+#pause .fc .keys>*{padding:7px 0;border-bottom:1px solid #ffffff17;min-height:39px;display:flex;align-items:center;gap:6px;max-width:none}#pause .fc .keys>span{color:#dfe5ea}#pause .fc .keys .bn{display:block;border:0;color:#b9c2ca;margin:10px 0 0!important}
+#pause .fc kbd{background:linear-gradient(#fdf6e4,#d9c79d);color:#2b1a05;box-shadow:0 2px 0 #7c6738}
+#pause .fc .pick{width:auto;max-width:980px}#pause .fc .pick>div{gap:30px 20px}#pause .fc .pick button{position:relative;width:104px;height:104px;border-radius:50%;border:0;padding:0;overflow:visible;background:linear-gradient(150deg,#cfd6dd,#6f7a85 50%,#a9b3bd);box-shadow:0 4px 8px #000a;margin-bottom:22px}#pause .fc .pick button i{position:absolute;inset:7px;width:auto;height:auto;border-radius:50%;background-size:cover;display:grid;place-items:center;font:400 34px "Bowlby One",Impact;font-style:normal}#pause .fc .pick button::after{content:attr(aria-label);position:absolute;top:calc(100% + 5px);left:50%;transform:translateX(-50%);width:124px;text-align:center;font:600 15px/1.05 "Barlow Condensed",sans-serif;color:#b9c2ca}#pause .fc .pick button.on{background:linear-gradient(150deg,#ffe9b0,#c98f2a 50%,#ffd98a);box-shadow:0 0 0 3px #1d2228,0 0 0 6px var(--brass),0 5px 10px #000c}#pause .fc .pick button.on::after{color:var(--brass)}#pause .fc .pick button.lk{background:#3a424b;opacity:1}#pause .fc .pick button.lk i{background:#171b20;color:#6f7a85}#pause .fc .pick button:hover,#pause .fc .pick button:focus-visible{transform:translateY(-3px);outline:none}#pause .fc .pick p{font-size:20px!important;min-height:3.4em;color:#dfe5ea}#pause .fc .pick p b{color:var(--cream);font-weight:700}
+.pn #set{font-size:20px;gap:18px 26px;grid-template-columns:max-content minmax(160px,460px)}
+#cf{position:absolute;inset:0;z-index:5;justify-content:center;background:#140405e0;border-radius:20px}#cf p{font-size:23px;max-width:30em;text-align:center;color:#fff}
+/* sliders are a length of pipe with a handwheel on it, here and on the title screen */
+#set input[type=range]{-webkit-appearance:none;appearance:none;height:36px;background:none;cursor:pointer;margin:0}
+#set input[type=range]::-webkit-slider-runnable-track{height:12px;border-radius:6px;background:linear-gradient(#59636d,#cdd5dc 28%,#8f99a3 52%,#2f363d)}
+#set input[type=range]::-moz-range-track{height:12px;border-radius:6px;background:linear-gradient(#59636d,#cdd5dc 28%,#8f99a3 52%,#2f363d)}
+#set input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;margin-top:-11px;border:5px solid var(--brass);border-radius:50%;background:radial-gradient(circle,#7a4c0c 0 4px,#0000 5px),conic-gradient(from 35deg,var(--brass) 0 18deg,#0000 0 120deg,var(--brass) 0 138deg,#0000 0 240deg,var(--brass) 0 258deg,#0000 0),#5a1a10;box-shadow:0 3px 5px #000a}
+#set input[type=range]::-moz-range-thumb{width:24px;height:24px;border:5px solid var(--brass);border-radius:50%;background:radial-gradient(circle,#7a4c0c 0 4px,#0000 5px),#5a1a10;box-shadow:0 3px 5px #000a}
+#set input[type=checkbox]{accent-color:var(--brass)}.pn #set select{background:#14181d;border-color:#7b858f}
+@media (max-width:1180px){.rs .ml{font-size:14px;line-height:1.12}.rs .ml b{font-size:16px}.rs{padding-left:46px}#pause>.pn{grid-template-columns:190px minmax(0,1fr)}#pr{padding-left:24px}#pr h2{font-size:32px}#pr button{font-size:18px}#pr button.on::after{width:16px}}
+@media (max-width:900px){#pause>.pn{display:block;min-height:0}#pr{padding:20px 24px 4px;flex-direction:row;flex-wrap:wrap;gap:2px 18px}#pr h2,#pr .sp,#pr button.on::after{display:none}#pr button.on{color:#ffd66e}#pause .fc{margin:10px 14px 16px;padding:16px;overflow-x:auto}#bs{min-width:860px}}
+@media (prefers-reduced-motion:reduce){.rs.in *,.rs .lq::after{animation:none!important}}

@@ -26,7 +26,7 @@ Controller buttons can be changed under Controls, on the start screen or while p
 - `src/enemies.js`: stats in `DEF`, attack tokens in `tokens`.
 - `src/boss.js`: The Cloud. Attack order per phase is in `PLAN`.
 - `src/acts.js`: the whole run. `WAVES`, dialogue, health scaling, and the waves with their own rules (garden, water main, aftershocks, power cut).
-- `src/build.js`: every benediction, its ranks, the five paths and their bonuses. The Council path only turns up from Act 4.
+- `src/build.js`: every benediction, its ranks, the five paths and their bonuses. Each Council card is a boss's trick and joins the pool once that boss is beaten (`from`, `boss`).
 - `src/ride.js`: the truck ride to Act 2 (`Ride`) and the launch to Act 3 (`Launch`).
 - `src/slayer.js`: The Slayer, his pool balls and the eight ball. Same `PLAN` layout.
 - `src/assman.js`, `src/quake.js`, `src/crackler.js`: Ass Man, The Quakewalker, The Crackler. Same `PLAN` layout.
@@ -41,6 +41,8 @@ Controller buttons can be changed under Controls, on the start screen or while p
 - `src/champion.js`: platinum champions (winged, bubbled, stormy, volatile) and marionettes. In a wave list, `*` is gold, `!` is platinum and `~` hangs on strings.
 - `src/extras.js`: Hósi Slimak and his snail, Burrito Jon, the DJ, the Chief of AI.
 - `src/cast.js`: Garbage Ass, Jónus, the Potato, Evil Hósi, the Chinman, Gobblivion. Models in `sculpt/cast.mjs`.
+- `src/panel.js`, `src/pause.css`: the pause screen, a pump panel with one riser per path.
+- `src/dummy.js`: the tutorial's target dummy, which teaches soak, blast, dive and dash. `src/thread.js`: the Group Thread card.
 - `src/show.js`: the quiz in Act 5. Questions and answers are at the top.
 - `src/golden.js`: the introduction the first time each enemy turns up, and the longer one for its golden version. All the one-liners are in `HI` and `WHO`.
 - `src/moments.js`: each boss's trick at half health, the one rescue per boss, and what the Memeweaver does to hydrants.
