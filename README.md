@@ -20,7 +20,7 @@ It needs a server because browsers block ES modules and models over `file://`.
 - `src/player.js`: Jon. Every movement number is in `TUNE` at the top.
 - `src/enemies.js`: stats in `DEF`, attack tokens in `tokens`.
 - `src/boss.js`: The Cloud. Attack order per phase is in `PLAN`.
-- `src/acts.js`: the whole run. `WAVES`, dialogue, health scaling, and the waves with their own rules (garden, convoy, aftershocks, power cut, tough crowd).
+- `src/acts.js`: the whole run. `WAVES`, dialogue, health scaling, and the waves with their own rules (garden, water main, aftershocks, power cut).
 - `src/build.js`: every benediction, its ranks, the five paths and their bonuses. The Council path only turns up from Act 4.
 - `src/ride.js`: the truck ride to Act 2 (`Ride`) and the launch to Act 3 (`Launch`).
 - `src/slayer.js`: The Slayer, his pool balls and the eight ball. Same `PLAN` layout.
@@ -28,12 +28,15 @@ It needs a server because browsers block ES modules and models over `file://`.
 - `src/weaver.js`: The Memeweaver, his hands, the captions and the possessed council.
 - `src/travel.js`: the skydive to Act 4, the throw to Act 5, the pull to Act 6 and the ending.
 - `src/garden.js`: Jon's plants and the Neighbor. `src/neighbor.js`: the Neighbor as a regular enemy.
-- `src/cine.js`: every boss entrance and exit, line by line, and the scene where an ally joins you.
+- `src/cine.js`: every boss entrance and exit, line by line, the scene where an ally joins you, and Beggo renting out his truck (`rental`).
 - `TODO.md`: music, portraits, icons and ideas still wanted.
 - `src/earth.js`: Diggers, Rubblers, Stalkers, barricades and flying rubble.
 - `src/volt.js`: lightning, live floor, charge, Sparkplugs and Coils.
-- `src/loom.js`: Copypasta, Clickbait, strings and the audience.
-- `src/stages.js`: the districts for Acts 4 to 6.
+- `src/loom.js`: Copypasta and Clickbait.
+- `src/champion.js`: platinum champions (winged, bubbled, stormy, volatile) and marionettes. In a wave list, `*` is gold, `!` is platinum and `~` hangs on strings.
+- `src/extras.js`: Hósi Slimak and his snail, Burrito Jon, the DJ, the Chief of AI.
+- `src/summon.js`: the slow motion, spotlight, first-call lines and duo finishers when an ally arrives.
+- `src/stages.js`: the districts for Acts 4 to 6, and the theatre around the Loom (`theatre`, painted backdrops in `SETS`).
 - `src/allies.js`: everyone you can call, what they do and how each one unlocks (spoilers). Unlocks are kept in the browser's local storage.
 - `src/air.js`: Gasbags, Bidet Turrets, gas clouds and wind lanes.
 - `src/blaze.js`: the spreading fire. `rate` is roughly metres per second.
@@ -47,7 +50,7 @@ It needs a server because browsers block ES modules and models over `file://`.
   The scripts read portraits from the first game's `sprites/` folder; clone it next to this folder or set `JH1_SPRITES`.
 
 ## Hose and blast
-Spray soaks enemies. A blast hits soaked enemies for up to 90% more and uses the soak up. Hose kills drop 18 water. The first two kills of a blast drop about 5 each and the rest drop none. Hydrants hold 130 and refill slowly. Mummies shrug off a blast until they are wet. Gold elites ignore the knockback until they are soaked. Aiming straight down and hitting nobody costs less, so blast jumps stay cheap.
+Spray soaks enemies. A blast hits soaked enemies for up to 90% more and uses the soak up. Hose kills drop 18 water early on and less in later acts. The first two kills of a blast drop a little and the rest drop none. Champions drop more. Hydrants hold 130 and refill slowly. Mummies shrug off a blast until they are wet. Gold elites ignore the knockback until they are soaked. Aiming straight down and hitting nobody costs less, so blast jumps stay cheap.
 
 ## Save data
 Progress is saved on arrival at each act and shows up as Continue on the title screen. Unlocked allies are kept separately. Both live in the browser's local storage.
