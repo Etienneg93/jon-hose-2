@@ -5,7 +5,7 @@ const PLAN = [['packets', 'bolts', 'packets', 'slam'], ['wave', 'bolts', 'spawn'
 /** THE CLOUD. Switch of Doom -> Firewall -> Gateway Krusher 9000 -> somebody migrated it. */
 export class Cloud {
   constructor() {
-    this.name = 'THE CLOUD'; this.c = spawnChar('cloud'); this.c.root.scale.setScalar(S); G.scene.add(this.c.root); this.pos = V(0, 48, -14); this.vel = V(); Object.assign(this, { hp: 2700, maxHp: 2700, alive: true, yaw: 0, state: 'enter', t: 0, k: 0, fired: 0, phase: 1, flash: 0, n: 0, st: 0, msg: 'BOOTING...', msgT: 3 }); this.core = V(); this.bob = new Spring(0, 1.4, 0.35); this.tilt = new Spring(0, 1.6, 0.4); this.arms = [new Spring(0, 1.5, 0.35), new Spring(0, 1.5, 0.35)];
+    this.name = 'THE CLOUD'; this.c = spawnChar('cloud'); this.c.root.scale.setScalar(S); G.scene.add(this.c.root); this.pos = V(0, 48, -14); this.vel = V(); Object.assign(this, { hp: 3000, maxHp: 3000, alive: true, yaw: 0, state: 'enter', t: 0, k: 0, fired: 0, phase: 1, flash: 0, n: 0, st: 0, msg: 'BOOTING...', msgT: 3 }); this.core = V(); this.bob = new Spring(0, 1.4, 0.35); this.tilt = new Spring(0, 1.6, 0.4); this.arms = [new Spring(0, 1.5, 0.35), new Spring(0, 1.5, 0.35)];
     const cv = this.cv = document.createElement('canvas'); cv.width = 384; cv.height = 216; this.tx = new THREE.CanvasTexture(cv); this.tx.colorSpace = THREE.SRGBColorSpace; const m = new THREE.Mesh(new THREE.PlaneGeometry(1.74, 0.98), new THREE.MeshBasicMaterial({ map: this.tx, toneMapped: false, color: new THREE.Color(1.5, 1.5, 1.6) })); m.position.set(0, 0.1, 1.045); this.c.bones.root.add(m); this.face = {}; loadImg('assets/gkface.png').then((i) => { if (i) this.face = i; });
   }
   /** The monitor: Gateway Krusher's face, status messages, and a very familiar blue screen. */

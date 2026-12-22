@@ -5,6 +5,8 @@ export const NL = 16;
 export const lightU = { uPL: { value: Array.from({ length: NL }, () => new THREE.Vector4(0, -99, 0, 1)) }, uPC: { value: Array.from({ length: NL }, () => new THREE.Color(0, 0, 0)) }, uTime: { value: 0 } };
 export const lightGLSL = `uniform vec4 uPL[${NL}];uniform vec3 uPC[${NL}];
 vec3 localLights(vec3 p,vec3 n,float wrap){vec3 s=vec3(0.);for(int i=0;i<${NL};i++){vec3 d=uPL[i].xyz-p;float r=uPL[i].w,l=length(d);if(l>r)continue;float a=1.-l/r;s+=uPC[i]*a*a*max(0.,(dot(n,d/l)+wrap)/(1.+wrap));}return s;}`;
+/** 0 at night, 1 in daylight: additive effects need something darker behind them once the background is bright. */
+export const dayU = { value: 0 };
 export const lookU = { uRim: { value: new THREE.Color(0.32, 0.62, 1.0) }, uRimK: { value: 1.15 } };
 const wp = (s) => { s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec3 aMat;varying vec3 vMat;varying vec3 vWP;varying vec3 vWN;').replace('#include <fog_vertex>', '#include <fog_vertex>\nvMat=aMat;vWP=(modelMatrix*vec4(transformed,1.)).xyz;vWN=normalize(mat3(modelMatrix)*objectNormal);'); };
 export function characterMat(map = null) {

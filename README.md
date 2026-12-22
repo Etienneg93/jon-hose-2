@@ -1,6 +1,6 @@
 # Jon Hose 2 (playtest build)
 
-Third-person 3D action in two acts: Hosetown and the Boiler District. The hose is the weapon and the movement, both from one tank.
+Third-person 3D action in three acts: Hosetown, the Boiler District and Cloudline. The hose is the weapon and the movement, both from one tank.
 
 **Run it:** any static web server in this folder (`npx serve`, or push it to GitHub Pages). No build step. Three.js loads from jsDelivr.
 It needs a server because browsers block ES modules and models over `file://`.
@@ -13,7 +13,7 @@ It needs a server because browsers block ES modules and models over `file://`.
 | Jump, hold to hover | Space | A |
 | Dive from the air | E or C | X |
 | Boost (dodge) | Shift | B / RB |
-| Call Ass Man | Q | Y |
+| Call your ally | Q | Y |
 | Pause / mute music | Esc or P / M | Start |
 
 ## Where things are
@@ -21,19 +21,23 @@ It needs a server because browsers block ES modules and models over `file://`.
 - `src/enemies.js`: stats in `DEF`, attack tokens in `tokens`.
 - `src/boss.js`: The Cloud. Attack order per phase is in `PLAN`.
 - `src/build.js`: every benediction, its ranks, the four paths and their bonuses.
-- `src/ride.js`: the truck ride between the acts.
-- `src/slayer.js`: The Slayer and his pool balls. Same `PLAN` layout.
-- `src/hazards.js`: steam vents and slag. `src/burner.js`: the fires you put out.
-- `src/marks.js`: waypoint, hydrant and Ass Man markers. `src/ui.js`: HUD, including the dodge indicator (`sense`).
-- `src/main.js`: stages for both acts (`WAVES`: groups, `burn` or `hold`, `*` for an elite), the benediction sequence and its timings (`blessing`), story lines, camera, post effects.
-- `src/world.js`: both districts (`hosetown`, `boiler`, `W.load(act)`), collision, washable street, wet reflections.
+- `src/ride.js`: the truck ride to Act 2 (`Ride`) and the launch to Act 3 (`Launch`).
+- `src/slayer.js`: The Slayer, his pool balls and the eight ball. Same `PLAN` layout.
+- `src/assman.js`: Ass Man, on the throne and off it. Same `PLAN` layout.
+- `src/allies.js`: everyone you can call, what they do and how each one unlocks (spoilers). Unlocks are kept in the browser's local storage.
+- `src/air.js`: Gasbags, Bidet Turrets, gas clouds and wind lanes.
+- `src/blaze.js`: the spreading fire. `rate` is roughly metres per second.
+- `src/hazards.js`: steam vents and slag. `src/burner.js`: the burning car and boilers that feed a fire.
+- `src/marks.js`: waypoint and hydrant markers. `src/ui.js`: HUD, including the dodge indicator (`sense`).
+- `src/main.js`: stages for every act (`WAVES`: groups, `blaze` or `hold`, `wind`, `*` for an elite), the benediction sequence and its timings (`blessing`), story lines, camera, post effects.
+- `src/world.js`: all three districts (`hosetown`, `boiler`, `cloudline`, `W.load(stage)`), `W.edge` for the drop in Act 3, collision, washable street, wet reflections.
 - `src/rig.js`: procedural animation. `src/look.js`: shading.
 - `assets/*.glb`: skinned models. Bind pose has identity rotations, so they open in Blender or Godot.
 - `sculpt/`: the source for every model. `npm i`, then `node sculpt/jon.mjs` or `node sculpt/goons.mjs mook`.
   The scripts read portraits from the first game's `sprites/` folder; clone it next to this folder or set `JH1_SPRITES`.
 
 ## Hose and blast
-Spray soaks enemies. A blast hits soaked enemies for up to 90% more and uses the soak up. Hose kills drop 18 water, blast kills drop 7. Gold elites ignore the knockback until they are soaked. Aiming straight down and hitting nobody costs less, so blast jumps stay cheap.
+Spray soaks enemies. A blast hits soaked enemies for up to 90% more and uses the soak up. Hose kills drop 18 water. The first two kills of a blast drop about 5 each and the rest drop none. Hydrants hold 130 and refill slowly. Mummies shrug off a blast until they are wet. Gold elites ignore the knockback until they are soaked. Aiming straight down and hitting nobody costs less, so blast jumps stay cheap.
 
 ## Rules this build follows
 - Forgiveness (Maddy Thorson, Celeste): coyote time, jump buffering, softer gravity at the jump's peak.

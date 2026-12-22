@@ -1,15 +1,15 @@
 // Benedictions as builds. Four paths, small ranks, and a reward for committing to one. Every number lives here.
 import { G, rnd, pick } from './util.js';
 export const PATHS = {
-  blast: { name: 'Blast', col: '#ff8a3c', el: 1, per: 'blasts cost 5% less and hit 5% harder', t3: ['Chambered', 'Blast reloads 25% faster'], t5: ['Judgment', 'Every third blast is free and hits 60% harder'] },
+  blast: { name: 'Blast', col: '#ff8a3c', el: 1, per: 'blasts cost 3% less and hit 5% harder', t3: ['Chambered', 'Blast reloads 15% faster'], t5: ['Judgment', 'Every third blast hits 80% harder'] },
   hose: { name: 'Hose', col: '#45cdfa', el: 0, per: 'spray hits 5% harder', t3: ['Riptide', 'Spray builds up twice as high on one target'], t5: ['Deluge', 'Drenched enemies burst when the hose finishes them'] },
-  air: { name: 'Air', col: '#cfe9ff', el: 3, per: 'hover costs 5% less', t3: ['Updraft', 'Kills made in the air give back 8 water'], t5: ['Thunderhead', 'Dives hit a second time, wider'] },
+  air: { name: 'Air', col: '#cfe9ff', el: 3, per: 'hover costs 5% less', t3: ['Updraft', 'Kills made in the air give back 8 water'], t5: ['Thunderhead', 'Dives strike again with lightning, wider'] },
   body: { name: 'Body', col: '#e0a040', el: 2, per: '+6 max HP', t3: ['Second Wind', 'Survive one killing blow per wave'], t5: ['Communion', 'Every kill heals 2 HP'] } };
 export const UPS = [
-  { id: 'sermon', path: 'blast', max: 3, icon: 10, name: 'Pressure Sermon', v: [15, 30, 45], d: (v) => `Blast hits ${v}% harder and reaches farther` },
-  { id: 'sponge', path: 'blast', max: 3, icon: 13, name: 'Loaded Sponge', v: [10, 18, 25], d: (v) => `Blast costs ${v}% less water` },
+  { id: 'sermon', path: 'blast', max: 3, icon: 10, name: 'Pressure Sermon', v: [12, 24, 36], d: (v) => `Blast hits ${v}% harder and reaches farther` },
+  { id: 'sponge', path: 'blast', max: 3, icon: 13, name: 'Loaded Sponge', v: [8, 14, 20], d: (v) => `Blast costs ${v}% less water` },
   { id: 'slide', path: 'blast', max: 2, icon: 11, name: 'Landslide', v: [30, 60], d: (v) => `Blast cone is wider and throws enemies ${v}% farther` },
-  { id: 'valve', path: 'blast', max: 2, icon: 12, name: 'Backdraft Valve', v: [8, 14], d: (v) => `A blast that kills gives back ${v} water, once per blast` },
+  { id: 'valve', path: 'blast', max: 2, icon: 12, name: 'Backdraft Valve', v: [5, 9], d: (v) => `A blast that kills gives back ${v} water, once per blast` },
   { id: 'lance', path: 'blast', max: 2, icon: 19, name: 'Hydro Lance', v: [22, 36], d: (v) => `Blast also fires a piercing lance for ${v}` },
   { id: 'nozzle', path: 'hose', max: 3, icon: 8, name: 'Anointed Nozzle', v: [12, 24, 36], d: (v) => `Spray hits ${v}% harder` },
   { id: 'split', path: 'hose', max: 2, icon: 0, name: 'Split Stream', v: [30, 50], d: (v) => `Spray arcs to a nearby enemy for ${v}% damage` },
@@ -30,7 +30,7 @@ const BY = Object.fromEntries(UPS.map((u) => [u.id, u])), ROMAN = ['', 'I', 'II'
 /** Turn owned ranks into the numbers the rest of the game reads (P.m). */
 export function recalc(P) {
   const u = P.up, n = P.path = { blast: 0, hose: 0, air: 0, body: 0 }; for (const id in u) n[BY[id].path] += u[id]; const v = (id) => u[id] ? BY[id].v[u[id] - 1] : 0, c = (p) => Math.min(6, n[p]); const oh = P.maxHp, ow = P.maxWater;
-  P.m = { blast: 1 + v('sermon') / 100 + c('blast') * 0.05, cost: (1 - v('sponge') / 100) * (1 - c('blast') * 0.05), cd: n.blast >= 3 ? 0.75 : 1, reach: 1 + (u.sermon || 0) * 0.08, cone: [0.76, 0.62, 0.48][u.slide || 0], fling: 1 + v('slide') / 100, valve: v('valve'), lance: v('lance'), judge: n.blast >= 5,
+  P.m = { blast: 1 + v('sermon') / 100 + c('blast') * 0.05, cost: (1 - v('sponge') / 100) * (1 - c('blast') * 0.03), cd: n.blast >= 3 ? 0.85 : 1, reach: 1 + (u.sermon || 0) * 0.08, cone: [0.76, 0.62, 0.48][u.slide || 0], fling: 1 + v('slide') / 100, valve: v('valve'), lance: v('lance'), judge: n.blast >= 5,
     spray: 1 + v('nozzle') / 100 + c('hose') * 0.05, focus: n.hose >= 3 ? 0.7 : 0.35, split: v('split') / 100, scald: v('scald'), drops: 1 + v('spigot') / 100, pull: [4.6, 9, 30][u.spigot || 0], deluge: n.hose >= 5,
     hover: (1 - v('tailwind') / 100) * (1 - c('air') * 0.05), boost: 1 - v('gale') / 100, boostT: 1 + (u.gale || 0) * 0.14, storm: v('storm') / 100, shock: v('shock') / 100, slip: v('slip'), updraft: n.air >= 3 ? 8 : 0, thunder: n.air >= 5,
     absolve: v('absolve'), armor: 1 - v('boots') / 100, wake: v('wake'), backdraft: v('backdraft'), wind: n.body >= 3, commune: n.body >= 5 ? 2 : 0 };
