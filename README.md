@@ -27,7 +27,9 @@ It needs a server because browsers block ES modules and models over `file://`.
 - `src/assman.js`, `src/quake.js`, `src/crackler.js`: Ass Man, The Quakewalker, The Crackler. Same `PLAN` layout.
 - `src/weaver.js`: The Memeweaver, his hands, the captions and the possessed council.
 - `src/travel.js`: the skydive to Act 4, the throw to Act 5, the pull to Act 6 and the ending.
-- `src/garden.js`: Jon's plants and the Neighbor.
+- `src/garden.js`: Jon's plants and the Neighbor. `src/neighbor.js`: the Neighbor as a regular enemy.
+- `src/cine.js`: every boss entrance and exit, line by line, and the scene where an ally joins you.
+- `TODO.md`: music, portraits, icons and ideas still wanted.
 - `src/earth.js`: Diggers, Rubblers, Stalkers, barricades and flying rubble.
 - `src/volt.js`: lightning, live floor, charge, Sparkplugs and Coils.
 - `src/loom.js`: Copypasta, Clickbait, strings and the audience.
