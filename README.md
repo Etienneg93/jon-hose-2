@@ -12,14 +12,14 @@ It needs a server because browsers block ES modules and models over `file://`.
 | Blast (recoil launches you) | Right mouse or F | LT |
 | Jump, hold to hover | Space | A |
 | Dive from the air | E or C | X or LB |
-| Boost (dodge) | Shift | B / RB |
+| Dash (dodge) | Shift | B / RB |
 | Call your ally | Q | Y |
 | Skip the tutorial | T | View / Share |
 | Pause / mute music | Esc or P / M | Start |
 
 Controller buttons can be changed under Controls, on the start screen or while paused. Prompts follow whatever you last touched, with Xbox, PlayStation or Switch names.
 
-**Steam Deck, desktop mode:** Steam turns the controls into a keyboard and mouse there, so the browser sees no controller. Hold the Menu button (☰) for a few seconds to switch to gamepad. If the browser still doesn't see it and came from Discover, run `flatpak --user override --filesystem=/run/udev:ro org.mozilla.firefox` (or `com.google.Chrome`) once and restart it. Without any of that the game also accepts what the Deck sends: A jump, L1 dive, R1 boost, R2 spray, L2 blast, View ally.
+**Steam Deck, desktop mode:** Steam turns the controls into a keyboard and mouse there, so the browser sees no controller. Hold the Menu button (☰) for a few seconds to switch to gamepad. If the browser still doesn't see it and came from Discover, run `flatpak --user override --filesystem=/run/udev:ro org.mozilla.firefox` (or `com.google.Chrome`) once and restart it. Without any of that the game also accepts what the Deck sends: A jump, L1 dive, R1 dash, R2 spray, L2 blast, View ally.
 
 ## Where things are
 - `src/player.js`: Jon. Every movement number is in `TUNE` at the top.
@@ -46,6 +46,7 @@ Controller buttons can be changed under Controls, on the start screen or while p
 - `src/moments.js`: each boss's trick at half health, the one rescue per boss, and what the Memeweaver does to hydrants.
 - `src/proc.js`: icons and effects that show an ability is ready or a benediction just fired.
 - `src/pad.js`, `src/input.js`: controller menus, remapping, pads the browser doesn't recognise.
+- `src/shot.js`: finds a clear camera angle once per shot, for summons, introductions and cutscenes.
 - `src/summon.js`: the slow motion, spotlight, first-call lines and duo finishers when an ally arrives.
 - `src/stages.js`: the districts for Acts 4 to 6, and the theatre around the Loom (`theatre`, painted backdrops in `SETS`).
 - `src/allies.js`: everyone you can call, what they do and how each one unlocks (spoilers). Unlocks are kept in the browser's local storage.

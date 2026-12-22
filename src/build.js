@@ -18,20 +18,20 @@ export const UPS = [
   { id: 'tank', path: 'hose', max: 3, icon: 7, name: 'Overflow', v: [20, 40, 60], d: (v) => `+${v} max water` },
   { id: 'spigot', path: 'hose', max: 2, icon: 17, name: 'Big Spigot', v: [40, 80], d: (v) => `Hose kills drop ${v}% more water, and it flies to you from farther` },
   { id: 'tailwind', path: 'air', max: 2, icon: 3, name: 'Tailwind Tithe', v: [25, 42], d: (v) => `Hovering uses ${v}% less water` },
-  { id: 'gale', path: 'air', max: 2, icon: 2, name: 'Gale Stride', v: [20, 40], d: (v) => `Boost costs ${v}% less and goes farther` },
+  { id: 'gale', path: 'air', max: 2, icon: 2, name: 'Gale Stride', v: [20, 40], d: (v) => `Dash costs ${v}% less and goes farther` },
   { id: 'storm', path: 'air', max: 2, icon: 15, name: 'Eye of the Storm', v: [15, 25], d: (v) => `In the air: deal ${v}% more, take ${v}% less` },
   { id: 'shock', path: 'air', max: 3, icon: 14, name: 'Aftershock', v: [35, 70, 105], d: (v) => `Dives hit ${v}% harder and wider. Any hard landing slams too` },
-  { id: 'slip', path: 'air', max: 2, icon: 16, name: 'Slipstream', v: [28, 48], d: (v) => `Boost through enemies to drench them and hit for ${v}` },
+  { id: 'slip', path: 'air', max: 2, icon: 16, name: 'Slipstream', v: [28, 48], d: (v) => `Dash through enemies to drench them and hit for ${v}` },
   { id: 'bedrock', path: 'body', max: 3, icon: 5, name: 'Bedrock Vigor', v: [25, 50, 75], d: (v) => `+${v} max HP` },
   { id: 'absolve', path: 'body', max: 2, icon: 6, name: 'Absolution', v: [30, 50], d: (v) => `Clearing a wave heals ${v} HP` },
   { id: 'boots', path: 'body', max: 2, icon: 18, name: 'Rubber Boots', v: [12, 20], d: (v) => `Take ${v}% less damage. Slag, slime and live floor can’t touch you` },
-  { id: 'wake', path: 'body', max: 2, icon: 4, name: 'Baptismal Wake', v: [32, 56], d: (v) => `Boosting sends out a wave that hits for ${v}` },
-  { id: 'backdraft', path: 'body', max: 2, icon: 20, name: 'Backdraft', v: [34, 58], d: (v) => `Boosting leaves an explosion behind you for ${v}` },
+  { id: 'wake', path: 'body', max: 2, icon: 4, name: 'Baptismal Wake', v: [32, 56], d: (v) => `Dashing sends out a wave that hits for ${v}` },
+  { id: 'backdraft', path: 'body', max: 2, icon: 20, name: 'Backdraft', v: [34, 58], d: (v) => `Dashing leaves an explosion behind you for ${v}` },
   // the Council's own tricks, from Act 4 on
-  { id: 'step', path: 'council', max: 2, icon: 21, name: 'Loaded Step', v: [60, 100], d: (v) => `Boosting plants a footprint. It erupts a second later for ${v} and throws them into the air` },
+  { id: 'step', path: 'council', max: 2, icon: 21, name: 'Loaded Step', v: [60, 100], d: (v) => `Dashing plants a footprint. It erupts a second later for ${v} and throws them into the air` },
   { id: 'rack', path: 'council', max: 2, icon: 22, name: 'Rack ’Em', v: [55, 90], d: (v) => `Every third blast breaks an eight ball. It hunts one enemy down for ${v}` },
   { id: 'static', path: 'council', max: 2, icon: 23, name: 'Static Cling', v: [34, 58], d: (v) => `Hosing a drenched enemy arcs to two others for ${v}, once a second` },
-  { id: 'clap', path: 'council', max: 2, icon: 24, name: 'Clap Back', v: [60, 110], d: (v) => `Boost through an attack and the air claps back for ${v}` },
+  { id: 'clap', path: 'council', max: 2, icon: 24, name: 'Clap Back', v: [60, 110], d: (v) => `Dash through an attack and the air claps back for ${v}` },
   { id: 'paste', path: 'council', max: 1, icon: 25, name: 'Copy, Paste', v: [2], d: () => 'Gold and platinum enemies drop everything twice' } ];
 const BY = Object.fromEntries(UPS.map((u) => [u.id, u])), ROMAN = ['', 'I', 'II', 'III'];
 /** Turn owned ranks into the numbers the rest of the game reads (P.m). */
