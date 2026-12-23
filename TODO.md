@@ -66,7 +66,7 @@ Measured with a fixed crowd of five for 20 seconds, everything maxed. Damage a s
 - **Watch for tomorrow:** Douse the Flames. The bot took by far the most damage there. It is bad at fire, so I left it alone, but see if people struggle.
 
 ## Music
-Seven new tracks are waiting on the `music` branch, off the live game: Acts 3 to 6, the Crackler, the Memeweaver and the curtain call. Hear them in place at https://etienneg93.github.io/jon-hose-2/?music and say which stay. Without them, those places still play the four originals at other speeds.
+The seven tracks I made didn't make the cut (Dec 23). Etienne may bring tracks from Suno later: drop MP3s into `assets/` and say which act or boss each is for. Until then Acts 3 to 6 play the four originals at other speeds.
 
 ## Portraits (288 x 288, pixel style like Jon and Father Jon)
 - **Beggo, the Crackler, the Memeweaver, Catienne, Bjarki, Gobbi, the Dictator, Gary and the Cloud** are pixel art at 96 x 96, enlarged three times, with a mouth-open frame each. Redraw any of them if you want to: `p_name0.jpg` is mouth closed, `p_name1.jpg` is open.
