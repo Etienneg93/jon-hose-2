@@ -43,7 +43,7 @@ Controller buttons can be changed under Controls, on the start screen or while p
 - `src/cast.js`: Garbage Ass, Jónus, the Potato, Evil Hósi, the Chinman, Gobblivion. Models in `sculpt/cast.mjs`.
 - `src/panel.js`, `src/pause.css`: the pause screen, a pump panel with one riser per path.
 - `src/dummy.js`: the tutorial's target dummy, which teaches soak, blast, dive and dash. `src/thread.js`: the Group Thread card.
-- `src/show.js`: the quiz in Act 5. Questions and answers are at the top.
+- `src/show.js`: the quiz in Act 5. Nothing spawns while it's on. Questions and answers are at the top.
 - `src/golden.js`: the introduction the first time each enemy turns up, and the longer one for its golden version. All the one-liners are in `HI` and `WHO`.
 - `src/moments.js`: each boss's trick at half health, the one rescue per boss, and what the Memeweaver does to hydrants.
 - `src/proc.js`: icons and effects that show an ability is ready or a benediction just fired.

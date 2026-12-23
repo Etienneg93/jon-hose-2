@@ -32,7 +32,7 @@ export const WAVES = [
   { act: 5, n: 'LOOSE WIRES', s: 'An electrician was called. He left.', tk: 3, g: [['spark', 'spark', 'spark', 'spark'], ['spark*', 'spark', 'spark', 'coil', 'coil']] },
   { act: 5, n: 'LIVE WIRE', s: 'Hose the coil. Take the lightning', tk: 3, play: livewire, g: [['spark', 'spark', 'spark*', 'spark'], ['coil*', 'spark', 'spark', 'burrito*', 'spark']] },
   { act: 5, n: 'POWER CUT', s: 'Carry the current out to four transformers', tk: 3, play: relight, mix: ['spark', 'stalker', 'spark*', 'spark', 'burrito', 'coil', 'stalker*'], cap: 5 },
-  { act: 5, n: 'TÍMASKRÁNINGARHALLÆRIÐ', s: 'The power’s back. So is live television', tk: 2, play: quiz, mix: ['spark', 'chin', 'spark', 'fan', 'trash', 'spark*', 'burrito', 'coil'], cap: 3 },
+  { act: 5, n: 'TÍMASKRÁNINGARHALLÆRIÐ', s: 'The power’s back. So is live television', tk: 2, play: quiz },
   { act: 5, n: 'TURNING UP THE MOLEX', s: 'No requests', tk: 3, g: [['dj', 'spark', 'spark', 'spark', 'spark'], ['dj', 'bulwark*', 'bulwark*', 'spark', 'spark'], ['dj*', 'coil*', 'coil!']] },
   { act: 5, n: 'OVERLOAD', s: 'The grid is trying to spit you out', tk: 4, play: overload, hold: 50, mix: ['spark*', 'coil', 'stalker*', 'spark', 'hosi', 'jonus', 'spark', 'charger!', 'coil*'], cap: 6 },
   { act: 5, boss: Crackler, n: 'THE CRACKLER' },
