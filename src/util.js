@@ -9,3 +9,5 @@ export class Spring { constructor(x = 0, f = 6, z = 0.6) { this.x = x; this.v = 
 export const Q = () => new THREE.Quaternion(); export const X = V(1, 0, 0), Y = V(0, 1, 0), Z = V(0, 0, 1);
 /** Load an image through fetch so canvases and textures work under a strict content policy. */
 export const loadImg = async (u) => { let src = u; try { src = URL.createObjectURL(await (await fetch(u)).blob()); } catch (e) { } return new Promise((r) => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = src; }); };
+/** Height for a warning on the floor. The Grid's rubber mats stand 18 cm proud, and a warning under a mat is no warning. */
+export const onMat = (y) => G.world?.pads?.length ? Math.max(y, 0.2) : y;
