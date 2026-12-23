@@ -8,7 +8,7 @@ export const WAVES = [
   { act: 1, n: 'CLOGGED', s: 'Something’s in the pipes', g: [['mook', 'mook', 'toad', 'mook'], ['toad', 'toad', 'mook', 'mook']] },
   { act: 1, n: 'RUSH HOUR', s: 'Mind the traffic', tk: 3, g: [['charger', 'mook', 'mook', 'mook'], ['charger', 'charger', 'jonus', 'mook', 'mook', 'toad']] },
   { act: 1, n: 'GREEN THUMB', s: 'Water Jon’s plants. Mind the neighbor', play: garden, rest: 1 },
-  { act: 1, n: 'ARSON', s: 'The car was like that when he got here', tk: 2, after: 1, blaze: [[15, -17, 'car'], [-17, -10, 'car'], [17, 12, 'car']], rate: 0.38, mix: ['mook', 'mook', 'pyro', 'mook', 'toad'], cap: 4 },
+  { act: 1, n: 'ARSON', s: 'The car was like that when he got here', tk: 2, blaze: [[15, -17, 'car']], rate: 0.38, mix: ['mook', 'mook', 'pyro', 'mook', 'toad'], cap: 4 },
   { act: 1, n: 'FULL CYCLE', s: 'The gold one is trouble. So is the man with the snail', tk: 3, g: [['charger', 'pyro', 'slimak', 'mook', 'mook'], ['toad', 'toad', 'pyro', 'mook*', 'mook', 'mook'], ['neighbor', 'charger', 'charger', 'pyro', 'pyro', 'mook', 'mook']] },
   { act: 1, boss: Cloud, n: 'THE CLOUD' },
   { act: 2, n: 'BOILER ROOM', s: 'Bring your own door', tk: 3, g: [['bulwark', 'mook', 'mook', 'mook'], ['bulwark', 'bulwark', 'fan', 'mook', 'mook', 'pyro']] },
