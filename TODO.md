@@ -44,13 +44,7 @@ Things the game would be better with, that I can't make properly myself. Nothing
 - The Dummy, Quakewalker and DJ Molex do big damage *and* hold. Take about a quarter off the damage of each.
 - Ass Man is weakest for what he is. He should clear the area around Jon: knock everyone away and wipe every projectile.
 
-**7. A signature move for every enemy.** The jump attack, the plain punch, the ground slam and the straight charge are each shared by several enemies. Proposal, worst offenders first:
-- *Rubbler:* no more slam ring (that stays with the Coil). He stamps up a wall of rubble that blocks your way until you blast it.
-- *Potato:* no more straight charge (that stays with the Charger). He bounces off walls like a pinball.
-- *Stalker:* no more plain punch. He grabs you from behind and you shake him off with a dash.
-- *Sparkplug:* no more jump. He links to the nearest Sparkplug and the wire between them is the danger.
-- *Burrito:* keeps the roll, loses the jump, and leaves a trail of salsa you slip on.
-- *Garbage Ass:* no more jump. He sits on your hydrant until you blast him off it.
+**7. Signature moves.** Built on 23 December for six enemies: the Rubbler's wall, the Potato's mortar, the Stalker's smoke and knife, the Sparkplugs' web, the Burrito's tortilla and Garbage Ass on your hydrant. All in `src/signature.js`. Still sharing moves with somebody: the Thug and the Bulwark (plain punch and bash). Next in line if you like these.
 
 ## What the numbers said (23 December)
 Measured with a fixed crowd of five for 20 seconds, everything maxed. Damage a second, before and after:

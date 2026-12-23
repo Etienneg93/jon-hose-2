@@ -1,5 +1,6 @@
 // The rest of the group chat: a man with a snail, a burrito, a DJ and the Chief of AI.
 import * as THREE from 'three'; import { G, V, X, clamp, lerp, damp, sstep, rnd, pick, angDiff } from './util.js'; import { Enemy, DEF, laneMesh, hpBar } from './enemies.js'; import { spawnChar } from './assets.js'; import { Rig } from './rig.js'; import { play, tempo } from './audio.js';
+import { Tortilla } from './signature.js';
 const q1 = new THREE.Quaternion(), eu = new THREE.Euler(), t1 = V(), t2 = V(), M4 = new THREE.Matrix4(), ZERO = new THREE.Matrix4().makeScale(0, 0, 0);
 // ---------- slime ----------
 const MAX = 90; let inst = null, L = []; G.slime = L;
@@ -41,9 +42,10 @@ export class Slimak extends Enemy {
 }
 // ---------- Burrito Jon ----------
 export class Burrito extends Enemy {
-  constructor(x, z, elite) { super('burrito', x, z, elite); this.reach = 8; this.WT = { roll: 0.8 }; this.hopT = 0; this.lie = 0; this.sp0 = 0; }
-  think(d, dy, go) { if (dy > 2.2 && d < 15 && G.player.aloft > 0.4) { go('melee', 'pounce', 'wind'); return; } if (d < 17 && d > 2 && Math.abs(dy) < 2.2 && go('melee', 'roll', 'charge')) { this.lane = laneMesh(2.1, 20); G.scene.add(this.lane); } }
-  unleash(a) { if (a !== 'roll') return; this.set('rolling'); this.hitDone = 0; this.a0 = this.yaw; play('boost'); play('paper'); return true; }
+  constructor(x, z, elite) { super('burrito', x, z, elite); this.reach = 8; this.WT = { roll: 0.8, wrap: 0.6 }; this.wT = G.t + rnd(1, 3); this.hopT = 0; this.lie = 0; this.sp0 = 0; }
+  /** Signature: a tortilla on the floor that shuts on whoever stands on it. Then he rolls over the parcel. */
+  think(d, dy, go) { const P = G.player, up = dy > 2.2 && P.aloft > 0.4; if (G.t > this.wT && !(P.tangle > 0) && d < 19 && (d > 3 || up)) { if (go('ranged', 'wrap', 'paper')) this.wT = G.t + (this.elite ? 5.5 : 7); return; } if (d < 17 && d > 2 && Math.abs(dy) < 2.2 && go('melee', 'roll', 'charge')) { this.lane = laneMesh(2.1, 20); G.scene.add(this.lane); } }
+  unleash(a, d) { if (a === 'wrap') { const P = G.player, p = this.pos, o = V(p.x + Math.sin(this.yaw) * 0.5, p.y + 1.3 * this.sc, p.z + Math.cos(this.yaw) * 0.5), up = P.aloft > 0.4 && P.pos.y - p.y > 1.8, n = this.champ ? 4 : this.elite ? 3 : 1; this.set('throw'); this.sq.v = 5; play('throw'); for (let i = 0; i < n; i++) { const tm = clamp(d / 16, 0.5, 1.1) + i * 0.12, k = i ? 1 : 0, g = i * 2.1 + this.yaw, x = P.pos.x + P.vel.x * tm * 0.7 + Math.sin(g) * 3.4 * k, z = P.pos.z + P.vel.z * tm * 0.7 + Math.cos(g) * 3.4 * k, y = up ? P.pos.y + 0.9 : G.world.floor(x, z, P.pos.y + 0.6); if (y > -5) G.shots.push(new Tortilla(o, V(x, y, z), tm, this, up && !i)); } G.ui.tip('wrap', 'The tortilla shuts on whoever stands on it. Step off, or blast it back.', 4.5); return true; } if (a !== 'roll') return; this.set('rolling'); this.hitDone = 0; this.a0 = this.yaw; play('boost'); play('paper'); return true; }
   spray(...a) { super.spray(...a); if (!this.dead && this.soak > 0.6 && !this.soggy) { this.soggy = 1; this.jolt('stun', 1, this.elite ? 0.8 : -1.4); G.popup('SOGGY', this.pos, '#f0dfb4'); G.score(10); G.addAlly(4); play('spit'); } }
   hurt(d, ...a) { super.hurt(this.soggy ? d * 1.7 : d, ...a); }
   update(dt) { const P = G.player, p = this.pos; super.update(dt); if (this.gone) return; G.ui.tip('burrito', 'A burrito can’t take water. Soak it and it falls apart.', 4.5); const w = this.state === 'wind' && this.atk === 'roll' || this.state === 'rolling'; this.lie = damp(this.lie, w ? 1 : 0, w ? 9 : 6, dt);
