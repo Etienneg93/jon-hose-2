@@ -150,7 +150,7 @@ const OUT = {
 const WHITE = new THREE.Color(1.15, 1.1, 1.15);
 export const bossIn = (act, B) => IN[act](B, setJon(act)), bossOut = (act, B) => OUT[act](B, setJon(act));
 // ---------- somebody joins you ----------
-const LOOK = { slayer: ['#ff7a30', '#5a1408'], ass: ['#ffc23a', '#1f3f9a'], cloud: ['#7fe9ff', '#1a2a5a'], father: ['#d98f2a', '#5a2a08'], mario: ['#e2702a', '#4a1a10'], neighbor: ['#45cdfa', '#4a1f6a'], quake: ['#ffa04a', '#4a2a18'], crackler: ['#6fc3ff', '#0f2050'], weaver: ['#c58aff', '#2a0a3a'], catienne: ['#f0a24a', '#3a2c5a'], gary: ['#7be06a', '#5a3a10'], beggo: ['#f0b341', '#3a2416'] }, HI = 600; export const KIND = { ass: 'assman' };
+export const LOOK = { slayer: ['#ff7a30', '#5a1408'], ass: ['#ffc23a', '#1f3f9a'], cloud: ['#7fe9ff', '#1a2a5a'], father: ['#d98f2a', '#5a2a08'], mario: ['#e2702a', '#4a1a10'], neighbor: ['#45cdfa', '#4a1f6a'], quake: ['#ffa04a', '#4a2a18'], crackler: ['#6fc3ff', '#0f2050'], weaver: ['#c58aff', '#2a0a3a'], catienne: ['#f0a24a', '#3a2c5a'], gary: ['#7be06a', '#5a3a10'], beggo: ['#f0b341', '#3a2416'] }, HI = 600; export const KIND = { ass: 'assman' };
 export const POSES = { slayer: { L: [0.5, 1.1, 0.25], R: [-0.24, 1.12, 0.3] }, ass: { ...hips, lean: -0.08, hp: -0.1 }, father: { L: [0.55, 1.6, 0.25], R: [-0.55, 1.6, 0.25], hp: -0.2 }, neighbor: { L: [0.42, 0.95, 0.3], R: [-0.3, 1.62, 0.1], lean: -0.05 }, quake: { ...cross }, crackler: { R: [-0.22, 1.72, 0.02], L: [0.5, 1.0, 0.1], hr: -0.6 }, weaver: { L: [0.6, 1.5, 0.35], R: [-0.6, 1.5, 0.35], hp: 0.1 } };
 /** One ally, one stage, one spotlight. Waits for the player to choose. */
 export class Reveal extends Cine {
