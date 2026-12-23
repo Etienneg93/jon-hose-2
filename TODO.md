@@ -2,19 +2,40 @@
 
 Things the game would be better with, that I can't make properly myself. Nothing here blocks playing. Drop files into `assets/` and tell me, or wire them up where noted.
 
-## Music (the biggest gap)
-There are four tracks for the whole game. Acts 3 to 6 and the last two bosses reuse them at other speeds.
+## Decide next (big changes, nothing built yet)
 
-| Where | Playing now | Wanted |
+**1. Benedictions: fewer and heavier.** A full run hands out about 36 of the 56 ranks in the game, so by Act 5 everybody owns nearly everything and the choice stops mattering.
+- *A, my pick:* one after every second wave plus one per boss, about 20 a run. The waves in between pay suds and heal a little.
+- *B:* same number as now, but cap a run at 3 paths. The other two close when you commit.
+- *C:* leave the count, make rank II and III change how a card behaves instead of adding a percentage.
+
+**2. Beggo's shop.** Goes well with 1A, because suds do nothing today except score. He opens the side of the truck between acts: three shelves, one of each. Suggested stock: raise a card you own by a rank, swap a card, a full tank and heal, half an ally badge, one sealed mystery box. No new benedictions on sale, so it cannot add to the bloat.
+
+**3. Duo moves of their own.** All 120 pairs work, but only 26 have a name of their own and every pair ends in the two standard finishers. Six to start with: Crackler + Cloud, Mario + Catienne, Jónus + Beggo, DJ + Quakewalker, Dummy + Slayer, Bjarki + Gobbi the Dictator.
+
+**4. More allies.** Models that are ready and would only need a move and an unlock: the Neighbor, Garbage Ass, the Mummy, the Chief of AI, Gobbi the host, Evil Hósi, the Chinman, Potato Bjarki, Brenda, Kevin. Pick the ones you want.
+
+**5. New game plus.** Still open: what should change besides health?
+
+## What the numbers said (23 December)
+Measured with a fixed crowd of five for 20 seconds, everything maxed. Damage a second, before and after:
+
+| Build | Before | Now |
 |---|---|---|
-| Act 3, Cloudline | `main.mp3`, same as Act 1 | Airy, heavenly, slightly smug |
-| Act 4, Rubble Row | `truck.mp3` slowed down | Dusty road, heavy drums |
-| Act 5, The Grid | `main.mp3` sped up | Electro or synth |
-| Act 6, The Loom | `church.mp3` sped up | Theatre or circus, a bit wrong |
-| The Crackler, The Memeweaver | `rush.mp3` sped up | One boss track each |
-| Ending | Act 6 music | A curtain call |
+| All blast upgrades (10 ranks) | 418 | 418 |
+| Baptismal Wake alone (2 ranks) | 462 | 192 |
+| Backdraft alone (2 ranks) | 278 | 122 |
+| All dash upgrades | 786 | 314 |
+| All hose upgrades (one target at a time) | 175 | 179 |
 
-Loops of 60 to 120 seconds, `.mp3`. The names are mapped in `src/audio.js`, in the list that starts with `['title', 'church']`.
+- The dash upgrades fired on every dash, three times a second. Now each answers once a second.
+- Anointed Nozzle, Eye of the Storm and Backdraft Valve were the weakest cards and got more. Scalding Faith got a little less.
+- The golden Neighbor took a bot five minutes, because she spends half the fight underground. She has 38% less health.
+- Only one enemy at a time may attack you from outside the picture.
+- **Watch for tomorrow:** Douse the Flames. The bot took by far the most damage there. It is bad at fire, so I left it alone, but see if people struggle.
+
+## Music
+Seven new tracks are waiting on the `music` branch, off the live game: Acts 3 to 6, the Crackler, the Memeweaver and the curtain call. Hear them in place at https://etienneg93.github.io/jon-hose-2/?music and say which stay. Without them, those places still play the four originals at other speeds.
 
 ## Portraits (288 x 288, pixel style like Jon and Father Jon)
 - **Beggo, the Crackler, the Memeweaver, Catienne, Bjarki, Gobbi, the Dictator, Gary and the Cloud** are pixel art at 96 x 96, enlarged three times, with a mouth-open frame each. Redraw any of them if you want to: `p_name0.jpg` is mouth closed, `p_name1.jpg` is open.
@@ -31,6 +52,3 @@ Loops of 60 to 120 seconds, `.mp3`. The names are mapped in `src/audio.js`, in t
 - One-liners for enemy introductions are in `src/golden.js`. Rewrite any of them.
 - More one-liners for bosses. All of them are in `src/cine.js`, easy to read and edit.
 - More secret conditions for unlocking allies. Current ones are in `src/allies.js` (`how` is the hint, `deed` is what the player sees).
-
-## Revamp list (mine to do, when you say go)
-- **The wet effect.** Soaked characters go dark and glossy with stripes running down them, which reads as plastic, not wet. Wanted: cloth that darkens in patches from where the water hit, drips off elbows and hems, a wet sheen that dries off over a few seconds.
