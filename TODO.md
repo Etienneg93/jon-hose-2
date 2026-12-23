@@ -67,6 +67,7 @@ Measured with a fixed crowd of five for 20 seconds, everything maxed. Damage a s
 - Anointed Nozzle, Eye of the Storm and Backdraft Valve were the weakest cards and got more. Scalding Faith got a little less.
 - The golden Neighbor took a bot five minutes, because she spends half the fight underground. She has 38% less health.
 - Only one enemy at a time may attack you from outside the picture.
+- Bosses against the same bot that cannot die, seconds to beat and damage taken a second: Slayer 189 s and 2.8, Ass Man 120 s and 2.4, Quakewalker 254 s and 2.1 (now 311 s and 3.0), Crackler 359 s and 2.7 (now 469 s and 3.9). The bot does not know to run with the Crackler's walls, so people should do better there.
 - **Watch for tomorrow:** Douse the Flames. The bot took by far the most damage there. It is bad at fire, so I left it alone, but see if people struggle.
 
 ## Music
