@@ -17,10 +17,8 @@ There are four tracks for the whole game. Acts 3 to 6 and the last two bosses re
 Loops of 60 to 120 seconds, `.mp3`. The names are mapped in `src/audio.js`, in the list that starts with `['title', 'church']`.
 
 ## Portraits (288 x 288, pixel style like Jon and Father Jon)
-- **Gary** is a screenshot of the 3D model.
-- **The Crackler, Beggo, The Memeweaver** are cut from your posters. They don't have a second frame with the mouth open, so they nod instead of talking.
+- **Beggo, the Crackler, the Memeweaver, Catienne, Bjarki, Gobbi, the Dictator and Gary** are now pixel art at 96 x 96, enlarged three times, with a mouth-open frame each. Redraw any of them if you want to: `p_name0.jpg` is mouth closed, `p_name1.jpg` is open.
 - **The Cloud** uses GK's face from the first game.
-- Two frames each if you can: mouth closed (`p_name0.jpg`) and open (`p_name1.jpg`).
 
 ## Icons (96 x 96, transparent)
 - The five Council upgrades from Act 4 on are shapes I drew in code. They are the last five icons in `assets/icons.png` (slots 21 to 25).
