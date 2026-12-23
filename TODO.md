@@ -12,20 +12,20 @@ Things the game would be better with, that I can't make properly myself. Nothing
 **2. Beggo's shop.** Goes well with 1A, because suds do nothing today except score. He opens the side of the truck between acts: three shelves, one of each. Suggested stock: raise a card you own by a rank, swap a card, a full tank and heal, half an ally badge, one sealed mystery box. No new benedictions on sale, so it cannot add to the bloat.
 
 **3. Duo moves, by role instead of by pair.** 120 hand-made duos is too much. Give every ally one of five roles, and let the pair of roles decide the finisher. That is 10 finishers that cover nearly every pair, and two allies with the same role double their own move:
-- *Nuke* (Slayer, the Dummy, Jónus, Gary, Ass Man), *Quake* (Quakewalker, the DJ), *Hold* (Cloud, Memeweaver, Mario, Bjarki), *Spark* (Crackler, Gobbi the Dictator), *Care* (Beggo, Father Jon, Catienne).
+- *Nuke* (Slayer, the Dummy, Jónus, Gary, Ass Man), *Quake* (Quakewalker, DJ Molex), *Hold* (Cloud, Memeweaver, Mario, Bjarki), *Spark* (Crackler, Gobbi the Dictator), *Care* (Beggo, Father Jon, Catienne).
 - Examples: Hold + Nuke gathers them up and then drops it. Hold + Spark chains through everyone held. Care + anything leaves its effect on your hose for 8 seconds. Start with three and see if they feel good.
 
 **4. More allies.** Models that are ready and would only need a move and an unlock: the Neighbor, Garbage Ass, the Mummy, the Chief of AI, Gobbi the host, Evil Hósi, the Chinman, Potato Bjarki, Brenda, Kevin. Pick the ones you want.
 
 **5. New game plus.** Still open: what should change besides health?
 
-**6. Allies: one niche each.** Measured once each on the same crowd of eight, 600 health apiece (4800 is everybody dead). "Held" adds up the seconds all eight could not act.
+**6. Allies: one niche each.** *(On hold, Etienne, 23 December.)* Measured once each on the same crowd of eight, 600 health apiece (4800 is everybody dead). "Held" adds up the seconds all eight could not act.
 
 | Ally | Damage | Held | Lasts | Also |
 |---|---|---|---|---|
 | The Dummy | 4800 | 43 | 8.0 s | |
 | Quakewalker | 4220 | 24 | 7.2 s | |
-| DJ | 3984 | 41 | 6.2 s | |
+| DJ Molex | 3984 | 41 | 6.2 s | |
 | Bjarki the Showman | 3080 | 45 | 6.8 s | |
 | Slayer | 2936 | 17 | 6.9 s | |
 | Jónus | 2460 | 10 | 4.1 s | |
@@ -41,7 +41,7 @@ Things the game would be better with, that I can't make properly myself. Nothing
 | Father Jon | 530 | 14 | 6.5 s | heals most |
 
 - Cloud and the Crackler do the same damage, but Cloud holds the crowd almost three times as long. Proposal: Cloud keeps the crowd, the Crackler becomes the boss and gold killer: one target, and every crack makes it take more damage.
-- The Dummy, Quakewalker and DJ do big damage *and* hold. Take about a quarter off the damage of each.
+- The Dummy, Quakewalker and DJ Molex do big damage *and* hold. Take about a quarter off the damage of each.
 - Ass Man is weakest for what he is. He should clear the area around Jon: knock everyone away and wipe every projectile.
 
 **7. A signature move for every enemy.** The jump attack, the plain punch, the ground slam and the straight charge are each shared by several enemies. Proposal, worst offenders first:

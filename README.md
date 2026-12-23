@@ -53,7 +53,7 @@ Controller buttons can be changed under Controls, on the start screen or while p
 - `src/sidekick.js`: the picked ally who stands behind Jon on the menu once you've played before.
 - `src/council.js`: the Council chamber, where a beaten boss hands over his benediction, and all five do once the Memeweaver falls.
 - `src/actmenu.js`: act select on the start screen.
-- `src/recruits.js`: the second wave of allies: Bjarki the Showman, Jónus, the DJ and the Dummy.
+- `src/recruits.js`: the second wave of allies: Bjarki the Showman, Jónus, DJ Molex and the Dummy.
 - `sculpt/facekit.mjs`: heads and painted faces for everybody without a portrait to work from. `sculpt/showmen.mjs`: the two hosts and their jackets. Run `node sculpt/slim.mjs assets/*.glb` after any bake.
 
 Addresses for testing: `?yard` opens every ally in the practice yard, `?music` plays the new tracks from the `music` branch.

@@ -22,7 +22,7 @@ export class Gas {
 /** Bidet Turret: bolted down, polite warning, then a jet that will happily push you off a cloud. */
 export class Bidet extends Enemy {
   constructor(x, z, elite) { super('bidet', x, z, elite); this.beam = new AirBeam(); this.beam.m[0].material.uniforms.c.value.setRGB(0.35, 1.0, 1.5); this.beam.m[1].material.uniforms.c.value.setRGB(1.0, 1.8, 2.2); this.cd = rnd(0.6, 1.6); this.lidA = 0; }
-  blasted(d, dx, dz, k) { if (this.dead) return; this.hurt(d, 'blast', dx, dz); if (this.dead) return; play('clank'); if (k >= 10 && (!this.elite || this.soak > 0.7 || k >= 20) && this.state !== 'drop') { this.release('stun', 1); G.popup('PLUGGED', this.pos, '#8fe4ff'); } }
+  blasted(d, dx, dz, k) { if (this.dead) return; this.hurt(d, 'blast', dx, dz); if (this.dead) return; play('clank'); if (k >= 10 && this.state !== 'drop') { if (!this.elite) { this.release('stun', 1); G.popup('PLUGGED', this.pos, '#8fe4ff'); } else if (this.soak > 0.7 && !this.busy && !(this.poise > G.t)) { this.poise = G.t + (this.champ ? 9 : 5.5); this.release('stun', 1); this.t = 0.8; G.popup('PLUGGED', this.pos, '#8fe4ff'); } else this.shrugOff(); } }
   remove() { super.remove(); this.beam.remove(); }
   update(dt) { this.t += dt; const P = G.player, p = this.pos, W = G.world, st = this.state, dx = P.pos.x - p.x, dz = P.pos.z - p.z, d = Math.hypot(dx, dz) || 0.01, look = Math.atan2(dx, dz); this.flash = Math.max(0, this.flash - dt * 2.6); this.soak = Math.max(0, this.soak - dt * 0.14); this.cd -= dt; let on = 0, turn = 3;
     if (st === 'drop') { this.vel.y -= 40 * dt; p.y += this.vel.y * dt; if (p.y <= 0) { p.y = 0; this.vel.y = 0; this.set('move'); play('slam'); G.fx.dust(p, 14, 6); G.fx.shake(0.2); this.box = { x: p.x, z: p.z, r: 0.62, y0: 0, y1: 1.3 }; } }
