@@ -1,4 +1,4 @@
-import * as THREE from 'three'; import { G, V, clamp, lerp, damp, rnd, pick, angDiff, Spring, loadImg } from './util.js'; import { spawnChar } from './assets.js'; import { play } from './audio.js'; import { Shot, Enemy } from './enemies.js';
+import { cloudFace } from './cloudface.js'; import * as THREE from 'three'; import { G, V, clamp, lerp, damp, rnd, pick, angDiff, Spring, loadImg } from './util.js'; import { spawnChar } from './assets.js'; import { play } from './audio.js'; import { Shot, Enemy } from './enemies.js';
 const t1 = V(), t2 = V(), UP = V(0, 1, 0), S = 1.75;
 const PLAN = [['packets', 'bolts', 'packets', 'slam'], ['wave', 'bolts', 'spawn', 'packets', 'slam'], ['slam', 'storm', 'packets', 'slam', 'wave', 'spawn']];
 
@@ -6,14 +6,14 @@ const PLAN = [['packets', 'bolts', 'packets', 'slam'], ['wave', 'bolts', 'spawn'
 export class Cloud {
   constructor() {
     this.name = 'THE CLOUD'; this.c = spawnChar('cloud'); this.c.root.scale.setScalar(S); G.scene.add(this.c.root); this.pos = V(0, 48, -14); this.vel = V(); Object.assign(this, { hp: 3000, maxHp: 3000, alive: true, yaw: 0, state: 'enter', t: 0, k: 0, fired: 0, phase: 1, flash: 0, n: 0, st: 0, msg: 'BOOTING...', msgT: 3 }); this.core = V(); this.bob = new Spring(0, 1.4, 0.35); this.tilt = new Spring(0, 1.6, 0.4); this.arms = [new Spring(0, 1.5, 0.35), new Spring(0, 1.5, 0.35)];
-    const cv = this.cv = document.createElement('canvas'); cv.width = 384; cv.height = 216; this.tx = new THREE.CanvasTexture(cv); this.tx.colorSpace = THREE.SRGBColorSpace; const m = new THREE.Mesh(new THREE.PlaneGeometry(1.74, 0.98), new THREE.MeshBasicMaterial({ map: this.tx, toneMapped: false, color: new THREE.Color(1.5, 1.5, 1.6) })); m.position.set(0, 0.1, 1.045); this.c.bones.root.add(m); this.face = {}; loadImg('assets/gkface.png').then((i) => { if (i) this.face = i; });
+    const cv = this.cv = document.createElement('canvas'); cv.width = 384; cv.height = 216; this.tx = new THREE.CanvasTexture(cv); this.tx.colorSpace = THREE.SRGBColorSpace; const m = new THREE.Mesh(new THREE.PlaneGeometry(1.74, 0.98), new THREE.MeshBasicMaterial({ map: this.tx, toneMapped: false, color: new THREE.Color(1.5, 1.5, 1.6) })); m.position.set(0, 0.1, 1.045); this.c.bones.root.add(m); 
   }
   /** The monitor: Gateway Krusher's face, status messages, and a very familiar blue screen. */
   screen(dt) {
     this.msgT -= dt; if ((this.st -= dt) > 0) return; this.st = 0.06; const x = this.cv.getContext('2d'), w = 384, h = 216, down = this.state === 'down'; x.fillStyle = down ? '#0a22b8' : this.phase > 1 ? '#3a0a12' : '#07203a'; x.fillRect(0, 0, w, h);
     if (down) { x.fillStyle = '#fff'; x.font = 'bold 74px monospace'; x.fillText(':(', 26, 84); x.font = '19px monospace'; ['Your cloud ran into a hose', 'and needs to restart.'].forEach((s, i) => x.fillText(s, 26, 128 + i * 24)); x.fillText(Math.min(99, Math.floor(this.t / this.downT * 100)) + '% complete', 26, 188); }
     else if (this.msgT > 0) { x.fillStyle = '#7fe9ff'; x.font = 'bold 34px monospace'; x.textAlign = 'center'; const L = this.msg.split('|'); L.forEach((l, i) => x.fillText(l, w / 2, h / 2 + 12 + (i - (L.length - 1) / 2) * 42)); x.textAlign = 'left'; }
-    else if (this.face.complete && this.face.width) { x.imageSmoothingEnabled = false; const j = this.flash > 0.1 ? rnd(-12, 12) : 0, fh = h * (1 + Math.sin(G.t * 3) * 0.02), fw = this.face.width / this.face.height * fh; x.drawImage(this.face, w / 2 - fw / 2 + j, h / 2 - fh / 2, fw, fh); const px = clamp((G.player.pos.x - this.pos.x) * 0.6, -9, 9); x.fillStyle = this.phase > 1 ? '#ff2a1a' : '#ff7a3a'; for (const q of [-1, 1]) x.fillRect(w / 2 + q * fw * 0.21 - 9 + px + j, h / 2 - fh * 0.19, 18, 12); }
+    else cloudFace(x, w, h, { mad: this.phase > 1 ? 1 : 0, look: clamp((G.player.pos.x - this.pos.x) / 9, -1, 1), lookY: clamp((this.pos.y - G.player.pos.y) / 9, -1, 1), open: this.flash > 0.1 ? 0.9 : ['roar', 'spawn', 'storm'].includes(this.state) ? 0.55 + Math.sin(G.t * 17) * 0.4 : 0.08 + Math.max(0, Math.sin(G.t * 1.3)) * 0.1, jit: this.flash > 0.1 ? rnd(-14, 14) : 0, t: G.t });
     x.fillStyle = 'rgba(0,0,0,.28)'; for (let y = (G.t * 40) % 6; y < h; y += 6) x.fillRect(0, y, w, 2); if (this.flash > 0.05) { x.fillStyle = 'rgba(120,230,255,.25)'; x.fillRect(0, rnd(h), w, rnd(8, 30)); } this.tx.needsUpdate = true;
   }
   say(m, t = 1.6) { this.msg = m; this.msgT = t; } set(s) { this.state = s; this.t = this.k = this.fired = 0; }

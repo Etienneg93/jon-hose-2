@@ -46,6 +46,9 @@ Controller buttons can be changed under Controls, on the start screen or while p
 - `src/show.js`: the quiz in Act 5. Nothing spawns while it's on. Questions and answers are at the top.
 - `src/golden.js`: the introduction the first time each enemy turns up, and the longer one for its golden version. All the one-liners are in `HI` and `WHO`.
 - `src/moments.js`: each boss's trick at half health, the one rescue per boss, and what the Memeweaver does to hydrants.
+- `src/roll.js`: the Mummies' thrown toilet rolls and the paper streamers they leave.
+- `src/puppets.js`: the moves the Memeweaver's captured bosses perform while they hang on his threads.
+- `src/cloudface.js`: the pixel face on the Cloud's monitor, shared by the boss, the ally and the portraits.
 - `src/proc.js`: icons and effects that show an ability is ready or a benediction just fired.
 - `src/pad.js`, `src/input.js`: controller menus, remapping, pads the browser doesn't recognise.
 - `src/shot.js`: finds a clear camera angle once per shot, for summons, introductions and cutscenes.

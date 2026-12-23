@@ -17,8 +17,7 @@ There are four tracks for the whole game. Acts 3 to 6 and the last two bosses re
 Loops of 60 to 120 seconds, `.mp3`. The names are mapped in `src/audio.js`, in the list that starts with `['title', 'church']`.
 
 ## Portraits (288 x 288, pixel style like Jon and Father Jon)
-- **Beggo, the Crackler, the Memeweaver, Catienne, Bjarki, Gobbi, the Dictator and Gary** are now pixel art at 96 x 96, enlarged three times, with a mouth-open frame each. Redraw any of them if you want to: `p_name0.jpg` is mouth closed, `p_name1.jpg` is open.
-- **The Cloud** uses GK's face from the first game.
+- **Beggo, the Crackler, the Memeweaver, Catienne, Bjarki, Gobbi, the Dictator, Gary and the Cloud** are pixel art at 96 x 96, enlarged three times, with a mouth-open frame each. Redraw any of them if you want to: `p_name0.jpg` is mouth closed, `p_name1.jpg` is open.
 
 ## Icons (96 x 96, transparent)
 - The five Council upgrades from Act 4 on are shapes I drew in code. They are the last five icons in `assets/icons.png` (slots 21 to 25).
@@ -32,3 +31,6 @@ Loops of 60 to 120 seconds, `.mp3`. The names are mapped in `src/audio.js`, in t
 - One-liners for enemy introductions are in `src/golden.js`. Rewrite any of them.
 - More one-liners for bosses. All of them are in `src/cine.js`, easy to read and edit.
 - More secret conditions for unlocking allies. Current ones are in `src/allies.js` (`how` is the hint, `deed` is what the player sees).
+
+## Revamp list (mine to do, when you say go)
+- **The wet effect.** Soaked characters go dark and glossy with stripes running down them, which reads as plastic, not wet. Wanted: cloth that darkens in patches from where the water hit, drips off elbows and hems, a wet sheen that dries off over a few seconds.
