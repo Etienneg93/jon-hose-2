@@ -32,7 +32,7 @@ export const UPS = [
   { id: 'rack', path: 'council', from: 3, boss: 'slayer', max: 2, icon: 22, name: 'Rack ’Em', v: [55, 90], d: (v) => `Every third blast breaks an eight ball. It hunts one enemy down for ${v}` },
   { id: 'static', path: 'council', from: 6, boss: 'crackler', max: 2, icon: 23, name: 'Static Cling', v: [34, 58], d: (v) => `Hosing a drenched enemy arcs to two others for ${v}, once a second` },
   { id: 'clap', path: 'council', from: 4, boss: 'ass', max: 2, icon: 24, name: 'Clap Back', v: [60, 110], d: (v) => `Dash through an attack and the air claps back for ${v}` },
-  { id: 'thread', path: 'council', from: 6, boss: 'weaver', max: 2, icon: 25, name: 'Group Thread', v: [40, 65], d: (v) => `A blast that catches a crowd strings it together for 5 seconds. What hurts one hurts the rest for ${v}%` } ];
+  { id: 'thread', path: 'council', from: 7, boss: 'weaver', max: 2, icon: 25, name: 'Group Thread', v: [40, 65], d: (v) => `Every third blast that catches a crowd strings it together for 5 seconds. What hurts one hurts the rest for ${v}%` } ];
 /** Has this trick been earned by act a? */
 /** You beat the whole council: their tricks are yours from the first benediction. */
 const beaten = () => !!G.roster?.open.has('weaver'); const may = (u, a) => !u.from || beaten() || a >= u.from || a >= 3 && !!G.roster?.open.has(u.boss);
