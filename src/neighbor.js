@@ -2,7 +2,7 @@
 import { G, V, clamp, lerp, damp, sstep, rnd, pick, angDiff } from './util.js'; import { Enemy } from './enemies.js'; import { Rock, pose, YELLS } from './garden.js'; import { play } from './audio.js';
 const t1 = V();
 export class Pest extends Enemy {
-  constructor(x, z, elite) { super('neighbor', x, z, elite); this.human = true; Object.assign(this, { st: 'gone', pulse: 0, n: 0, shot: 0, thr: 0, last: V(x, 1, z) }); this.state = 'hide'; this.t = -0.4; this.pos.y = 16; this.c.root.visible = false; }
+  constructor(x, z, elite) { super('neighbor', x, z, elite); if (elite) this.hp = this.maxHp = this.maxHp * 0.62; /* she spends half the fight underground */ this.human = true; Object.assign(this, { st: 'gone', pulse: 0, n: 0, shot: 0, thr: 0, last: V(x, 1, z) }); this.state = 'hide'; this.t = -0.4; this.pos.y = 16; this.c.root.visible = false; }
   target() { return this.dead ? null : this.state === 'hide' ? this.last : t1.copy(this.pos).setY(this.pos.y + 1.1); }
   /** Her own rock, returned. Nothing else hurts this much. */
   bonked() { if (this.dead) return; if (this.state === 'hide') { this.pos.copy(this.last).setY(this.last.y - 1.1); } play('thwack'); G.stop = 0.12; G.fx.shake(0.4); G.fx.sparks(this.last, 24, 7); G.popup(pick(['OW!', 'STOP THAT!', 'RUDE!']), this.last, '#ffe27a'); this.hurt(this.maxHp * (this.elite ? 0.3 : 0.55), 'blast', rnd(-1, 1), rnd(-1, 1)); if (!this.dead) this.knock(rnd(-1, 1), rnd(-1, 1)); }
