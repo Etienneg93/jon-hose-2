@@ -33,7 +33,7 @@ export class Cine extends Ride {
 const setJon = (act) => { const P = G.player, [x, z] = MARK[act]; P.pos.set(x, 0, z); P.vel.set(0, 0, 0); P.yaw = Math.PI; P.rope.init = 0; P.stream.nodes = []; I.yaw = 0; I.pitch = 0; return P.pos.clone(); };
 const human = (B, s, m) => { const A = new Actor(B.c, B.rig, s, m, 0); B.c.root.visible = true; return A; }, sync = (B, A) => { B.pos.copy(A.p); B.yaw = A.yaw; B.vel.set(0, 0, 0); B.set('idle'); };
 /** The cue is a separate mesh on the Slayer's root: hold it upright, or across the body. */
-const cueAt = (B, R, up) => { const zA = V(...(up ? [0.06, 1, 0.12] : [0.6, 0.25, 0.75])).normalize(), xA = V().crossVectors(Z, zA).normalize(), yA = V().crossVectors(zA, xA); B.cue.quaternion.setFromRotationMatrix(M4.makeBasis(xA, yA, zA)); B.cue.position.copy(R.hand.R).addScaledVector(zA, up ? -0.35 : 0.05); }, mote = (p, c, n = 1, v = 1, z = 1) => { for (let i = 0; i < n; i++) G.fx.smoke.add(p.x + rnd(-0.1, 0.1), p.y, p.z + rnd(-0.1, 0.1), rnd(-0.4, 0.4) * v, rnd(0.2, 1) * v, rnd(-0.4, 0.4) * v, 0.06 * z, 0.4 * z, rnd(0.6, 1.1), ...c, 0.5, 0, 1); };
+export const cueAt = (B, R, up) => { const zA = V(...(up ? [0.06, 1, 0.12] : [0.6, 0.25, 0.75])).normalize(), xA = V().crossVectors(Z, zA).normalize(), yA = V().crossVectors(zA, xA); B.cue.quaternion.setFromRotationMatrix(M4.makeBasis(xA, yA, zA)); B.cue.position.copy(R.hand.R).addScaledVector(zA, up ? -0.35 : 0.05); }, mote = (p, c, n = 1, v = 1, z = 1) => { for (let i = 0; i < n; i++) G.fx.smoke.add(p.x + rnd(-0.1, 0.1), p.y, p.z + rnd(-0.1, 0.1), rnd(-0.4, 0.4) * v, rnd(0.2, 1) * v, rnd(-0.4, 0.4) * v, 0.06 * z, 0.4 * z, rnd(0.6, 1.1), ...c, 0.5, 0, 1); };
 // ---------- entrances ----------
 const IN = {
   1(B, j) { const m = V(j.x, 5.4, j.z - 12); let hit = 0; const c = new Cine([
@@ -150,8 +150,8 @@ const OUT = {
 const WHITE = new THREE.Color(1.15, 1.1, 1.15);
 export const bossIn = (act, B) => IN[act](B, setJon(act)), bossOut = (act, B) => OUT[act](B, setJon(act));
 // ---------- somebody joins you ----------
-const LOOK = { slayer: ['#ff7a30', '#5a1408'], ass: ['#ffc23a', '#1f3f9a'], cloud: ['#7fe9ff', '#1a2a5a'], father: ['#d98f2a', '#5a2a08'], mario: ['#e2702a', '#4a1a10'], neighbor: ['#45cdfa', '#4a1f6a'], quake: ['#ffa04a', '#4a2a18'], crackler: ['#6fc3ff', '#0f2050'], weaver: ['#c58aff', '#2a0a3a'], catienne: ['#f0a24a', '#3a2c5a'], gary: ['#7be06a', '#5a3a10'], beggo: ['#f0b341', '#3a2416'] }, KIND = { ass: 'assman' }, HI = 600;
-const POSES = { slayer: { L: [0.5, 1.1, 0.25], R: [-0.24, 1.12, 0.3] }, ass: { ...hips, lean: -0.08, hp: -0.1 }, father: { L: [0.55, 1.6, 0.25], R: [-0.55, 1.6, 0.25], hp: -0.2 }, neighbor: { L: [0.42, 0.95, 0.3], R: [-0.3, 1.62, 0.1], lean: -0.05 }, quake: { ...cross }, crackler: { R: [-0.22, 1.72, 0.02], L: [0.5, 1.0, 0.1], hr: -0.6 }, weaver: { L: [0.6, 1.5, 0.35], R: [-0.6, 1.5, 0.35], hp: 0.1 } };
+const LOOK = { slayer: ['#ff7a30', '#5a1408'], ass: ['#ffc23a', '#1f3f9a'], cloud: ['#7fe9ff', '#1a2a5a'], father: ['#d98f2a', '#5a2a08'], mario: ['#e2702a', '#4a1a10'], neighbor: ['#45cdfa', '#4a1f6a'], quake: ['#ffa04a', '#4a2a18'], crackler: ['#6fc3ff', '#0f2050'], weaver: ['#c58aff', '#2a0a3a'], catienne: ['#f0a24a', '#3a2c5a'], gary: ['#7be06a', '#5a3a10'], beggo: ['#f0b341', '#3a2416'] }, HI = 600; export const KIND = { ass: 'assman' };
+export const POSES = { slayer: { L: [0.5, 1.1, 0.25], R: [-0.24, 1.12, 0.3] }, ass: { ...hips, lean: -0.08, hp: -0.1 }, father: { L: [0.55, 1.6, 0.25], R: [-0.55, 1.6, 0.25], hp: -0.2 }, neighbor: { L: [0.42, 0.95, 0.3], R: [-0.3, 1.62, 0.1], lean: -0.05 }, quake: { ...cross }, crackler: { R: [-0.22, 1.72, 0.02], L: [0.5, 1.0, 0.1], hr: -0.6 }, weaver: { L: [0.6, 1.5, 0.35], R: [-0.6, 1.5, 0.35], hp: 0.1 } };
 /** One ally, one stage, one spotlight. Waits for the player to choose. */
 export class Reveal extends Cine {
   get solo() { return true; }

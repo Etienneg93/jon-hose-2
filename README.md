@@ -50,6 +50,7 @@ Controller buttons can be changed under Controls, on the start screen or while p
 - `src/puppets.js`: the moves the Memeweaver's captured bosses perform while they hang on his threads.
 - `src/cloudface.js`: the pixel face on the Cloud's monitor, shared by the boss, the ally and the portraits.
 - `sculpt/jonhead.mjs`, `sculpt/flatface.py`: Jon’s head. The second one takes the lighting out of a portrait and lines its features up with the sculpt.
+- `src/sidekick.js`: the picked ally who stands behind Jon on the menu once you've played before.
 - `src/proc.js`: icons and effects that show an ability is ready or a benediction just fired.
 - `src/pad.js`, `src/input.js`: controller menus, remapping, pads the browser doesn't recognise.
 - `src/shot.js`: finds a clear camera angle once per shot, for summons, introductions and cutscenes.
