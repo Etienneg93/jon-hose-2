@@ -71,7 +71,7 @@ export async function buildWorld(scene, renderer) {
 
   const bakeCity = () => { const city = new THREE.Mesh(B.geo(), cityMat()); city.castShadow = city.receiveShadow = true; stage.add(city); W.city = city; };
   const lightUp = () => { for (let i = 0; i < 10; i++) { const p = pools[i]; if (p) { lightU.uPL.value[i].set(p[0], p[1], p[2], p[3]); lightU.uPC.value[i].set(p[4]).multiplyScalar(p[5]); } else lightU.uPC.value[i].setRGB(0, 0, 0); } };
-  const addHydrants = (list) => { for (const [x, z] of list) { const m = add(spawnProp('hydrant'), x, 0, z, R(6)); m.scale.setScalar(1.15); cyls.push({ x, z, r: 0.32, y0: 0, y1: 1.0 }); W.hydrants.push({ x, z, m }); } };
+  const addHydrants = (list) => { for (const [x, z] of list) { const m = add(spawnProp('hydrant'), x, 0, z, R(6)); m.scale.setScalar(1.15); cyls.push({ x, z, r: 0.32, y0: 0, y1: 1.0 }); W.hydrants.push({ x, z, m, goo: 1 }); } };
   // ---------- Act 2: the Boiler District ----------
   const RUST = ['#4a2a22', '#3d2620', '#553026', '#33262a'], PIPE = ['#8a4326', '#6b3a28', '#5a4a44', '#9a5a2c'];
   const pipeV = (x, y0, y1, z, r, c) => { B.cyl(x, y0, y1, z, r, r, c, 4, 10); for (let y = y0 + 1.5; y < y1; y += 4.5) B.cyl(x, y, y + 0.3, z, r * 1.28, r * 1.28, c, 4, 10); };

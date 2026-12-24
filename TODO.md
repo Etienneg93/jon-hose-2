@@ -13,7 +13,7 @@ Things the game would be better with, that I can't make properly myself. Nothing
 
 - 300 simulated runs per path: if you always take your path's card, the capstone comes around wave 12 or 13 of 38 (early Act 3), with time for a second one. Picking at random never gets one.
 - Council cards unlock act by act, so on a first run Full House comes around wave 33. On later runs, around wave 10. Council cards have three ranks now, because with two it stopped at exactly ten.
-- Bosses: a call takes at most 10% of a boss, 12% for two allies. While the clock is stopped a boss takes a quarter of what it's hit with, 4% of its health at most. The borrowed air beam counts as an ordinary hose against them.
+- Bosses: from the call until the borrowed powers wear off, a boss loses at most 10% of its health to one ally and 20% to a pair, Jon's own hits included (`tame` in `src/summon.js`). Measured on the Slayer with a bot that never misses: Ass Man 8%, Father Jon 5%, Ass Man and Father Jon 20%. Jon alone does about 9% in the same 22 seconds, so on a boss one ally is mostly a breather.
 
 ## Decide next (big changes, nothing built yet)
 
