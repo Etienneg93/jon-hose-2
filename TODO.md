@@ -66,7 +66,14 @@ Measured with a fixed crowd of five for 20 seconds, everything maxed. Damage a s
 - **Watch for tomorrow:** Douse the Flames. The bot took by far the most damage there. It is bad at fire, so I left it alone, but see if people struggle.
 
 ## Music
-The seven tracks I made didn't make the cut (Dec 23). Etienne may bring tracks from Suno later: drop MP3s into `assets/` and say which act or boss each is for. Until then Acts 3 to 6 play the four originals at other speeds.
+| Slot | Track |
+|---|---|
+| Act 3 | Ascension Stage (Etienne, Suno), 136 BPM |
+| Act 4 | Anvil Stomp, 100 BPM |
+| Act 5 | Neon Circuit Breaker, 141 BPM |
+| Act 6, bosses 2 to 6, quiz show, ending | still to come; prompts were sent on 24 December |
+
+New songs go through `sculpt/loop.py`: whole bars, no fade, last note over the first. Add the two numbers it prints to `LOOPS` in `src/audio.js`.
 
 ## Portraits (288 x 288, pixel style like Jon and Father Jon)
 - **Beggo, the Crackler, the Memeweaver, Catienne, Bjarki, Gobbi, the Dictator, Gary and the Cloud** are pixel art at 96 x 96, enlarged three times, with a mouth-open frame each. Redraw any of them if you want to: `p_name0.jpg` is mouth closed, `p_name1.jpg` is open.
