@@ -20,6 +20,6 @@ export const momentStep = (dt) => { const B = G.boss, P = G.player; if (act && a
   if (TRICK[a] && !m.trick && hf < 0.42 && B.state !== 'rage' && !(G.bossHold > 0) && !G.sum) { m.trick = 1; TRICK[a](B); }
   if (m.dark > 0) { m.dark -= dt; G.dark = m.dark > 0 ? 1 : 0; if (m.dark <= 0) play('ignite'); } if (m.fog > 0) { m.fog -= dt; G.fog = m.fog > 0 ? lerp(1, 3, sstep(0, 1.5, m.fog)) : 1; } if (m.wind > 0 && (m.wind -= dt) <= 0) G.windy = m.wind0 || null;
   m.low = P.hp < P.maxHp * 0.3 ? m.low + dt * 4 : P.water < 7 ? m.low + dt : 0; if (!m.saved && hf < 0.9 && m.low > 1.6 && !B.fake && !G.sum) { m.saved = 1; clutch(a); }
-  if (a === 6 && !act && m.pr < 3 && G.t > m.pt && P.near && !P.near.holy && !P.near.temp && P.near.m && !P.near.off && P.water < P.maxWater * 0.7 && !B.fake) { m.pt = G.t + 32; PR[['walk', 'burst', 'missing'][m.pr++]](P.near); } };
+  if (a === 6 && !act && m.pr < 3 && G.t > m.pt && P.near && !P.near.holy && !P.near.temp && !P.near.trap && P.near.m && !P.near.off && P.water < P.maxWater * 0.7 && !B.fake) { m.pt = G.t + 32; PR[['walk', 'burst', 'missing'][m.pr++]](P.near); } };
 export const momentClear = () => { if (act) { act.end(); act = null; } G.bossHold = 0; G.ui?.fake?.(null); };
 void pick;

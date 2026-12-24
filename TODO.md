@@ -15,6 +15,11 @@ Things the game would be better with, that I can't make properly myself. Nothing
 - Council cards unlock act by act, so on a first run Full House comes around wave 33. On later runs, around wave 10. Council cards have three ranks now, because with two it stopped at exactly ten.
 - Bosses: from the call until the borrowed powers wear off, a boss loses at most 10% of its health to one ally and 20% to a pair, Jon's own hits included (`tame` in `src/summon.js`). Measured on the Slayer with a bot that never misses: Ass Man 8%, Father Jon 5%, Ass Man and Father Jon 20%. Jon alone does about 9% in the same 22 seconds, so on a boss one ally is mostly a breather.
 
+## Also on 24 December
+- **Memeweaver's hydrants** (`src/hydmon.js`, sculpted in `sculpt/hydmon.mjs`): two come up beside him when the fight starts. Drink from one for half a second and he turns it into the Hydrant. Three moves: belly jet, stomp, hose spin. Cutting its three threads drops his hand, brings his face down and gives you the hydrant back. Each works once a fight, one at a time.
+- **Cloudline:** plaza radius 23 m to 27 m (38% more floor). The fountain is only a fountain. Three hydrants round the rim and one on each side landing.
+- **Hydrants** start covered in sludge. A ring on the ground shows what's left, and an empty one goes grey under an EMPTY sign.
+
 ## Decide next (big changes, nothing built yet)
 
 **1. Benedictions: fewer and heavier.** A full run hands out about 36 of the 56 ranks in the game, so by Act 5 everybody owns nearly everything and the choice stops mattering.

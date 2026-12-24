@@ -1,7 +1,7 @@
 // Staged scenes: how each boss walks in, how each one leaves, and the moment somebody joins you.
 import * as THREE from 'three'; import { corded } from './cord.js'; import { G, V, Q, X, Y, Z, clamp, lerp, damp, sstep, rnd, angDiff, loadImg } from './util.js'; import { play, loop } from './audio.js'; import { solve, aim } from './shot.js'; import { I, buffered, pressBtn } from './input.js'; import { Ride } from './ride.js'; import { spawnChar, spawnProp } from './assets.js'; import { Rig } from './rig.js'; import { cloudFace } from './cloudface.js'; import { ballTex } from './slayer.js'; import { debris } from './earth.js';
 const a = V(), b = V(), t1 = V(), qa = Q(), M4 = new THREE.Matrix4();
-const MARK = { 1: [3.4, 31], 2: [5.5, 31], 3: [0, 27], 4: [0, 29], 5: [5, 25], 6: [0, 27] }, GAP = 10.5;
+const MARK = { 1: [3.4, 31], 2: [5.5, 31], 3: [0, 31], 4: [0, 29], 5: [5, 25], 6: [0, 27] }, GAP = 10.5;
 /** A rigged body that takes stage directions. Every pose is a target; the springs do the acting. */
 export class Actor {
   constructor(c, rig, s, p, yaw = 0) { Object.assign(this, { c, rig, s, p: p.clone(), yaw, w: 0, ph: 0 }); this.v = { hip: 0, lean: 0, tw: 0, hy: 0, hp: 0, hr: 0, hx: 0, rL: 0, rR: 0 }; this.e = { L: V(0.6, -1, -0.5), R: V(-0.6, -1, -0.5) }; this.g = { L: [V(0, 0, 1), V(0, 1, 0), 0], R: [V(0, 0, 1), V(0, 1, 0), 0] }; this.h = { L: V(0.36, 0.88, 0.1), R: V(-0.36, 0.88, 0.1) }; this.f = { L: V(0.16, 0.09, 0.02), R: V(-0.16, 0.09, -0.02) }; }

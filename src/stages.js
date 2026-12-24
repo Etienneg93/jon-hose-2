@@ -73,7 +73,7 @@ function loom(K) {
   theatre(K);
   W.spots = [[-18, 34, 30], [18, 34, 30], [0, 36, 30]].map(([x, y, z], i) => { const m = cone(50, 6, i === 2 ? [1.1, 0.95, 0.75] : [0.6, 0.3, 1.0], 0.3); m.position.set(x, y, z); stage.add(m); return m; });
   let t = 0; W.anim = (dt) => { t += dt; W.powU.value.x = 0.5 + 0.5 * (G.boss ? 1 : 0.3); W.theatre(dt); W.screens.forEach((m, i) => { m.position.y = m.userData.y + Math.sin(t * 0.5 + i) * 1.4; }); const P = G.player?.pos; W.spots.forEach((m, i) => { const q = i === 2 && P ? [P.x, P.z] : [Math.sin(t * 0.4 + i * 2) * 20, Math.cos(t * 0.33 + i) * 14]; m.lookAt(q[0], 0, q[1]); m.rotateX(-Math.PI / 2); }); };
-  K.bakeCity(); K.addHydrants([[-22, 24], [22, 24], [-14, -26], [14, -26]]); W.truckM = add(spawnProp('truck'), 30, 0, 32, 2.4); W.truck = V(30, 0, 32); W.boxes.push({ x0: 27.2, x1: 32.8, y0: 0, y1: 2.72, z0: 29.4, z1: 34.6 });
+  K.bakeCity(); K.addHydrants([[-22, 24], [22, 24]]); /* two more come up for the boss, and they aren't what they look like: hydmon.js */ W.truckM = add(spawnProp('truck'), 30, 0, 32, 2.4); W.truck = V(30, 0, 32); W.boxes.push({ x0: 27.2, x1: 32.8, y0: 0, y1: 2.72, z0: 29.4, z1: 34.6 });
   K.pools.push([0, 14, 52, 34, '#ffb070', 1.5], [-42, 14, 18, 26, '#ffb070', 1.2], [42, 14, 18, 26, '#ffb070', 1.2], [0, 8, 6, 24, '#ffdcae', 0.9], [-26, 7, 0, 20, '#9a4aff', 1.2], [26, 7, 0, 20, '#9a4aff', 1.2], [0, 8, -32, 24, '#ff3a78', 1.2], [-20, 4, 40, 16, '#ffc98a', 1.0], [20, 4, 40, 16, '#ffc98a', 1.0], [0, 4, 40, 16, '#ffc98a', 1.0]); W.spawn = [0, 27]; W.retry = [0, 27];
 }
 
