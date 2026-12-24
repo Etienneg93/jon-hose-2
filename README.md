@@ -39,6 +39,8 @@ Controller buttons can be changed under Controls, on the start screen or while p
 - `src/volt.js`: lightning, live floor, charge, Sparkplugs and Coils.
 - `src/loom.js`: Copypasta and Clickbait.
 - `src/champion.js`: platinum champions (winged, bubbled, stormy, volatile) and marionettes. In a wave list, `*` is gold, `!` is platinum and `~` hangs on strings.
+- `src/climb.js`: Act 2 to 3: the climb through the notices, the gate crash, and what the Slayer points at.
+- `src/shock.js`: rings that follow a landing, and the moment they wait before they go.
 - `src/slimak.js`: Slimak the snail as an ally: slimes everybody, then rolls through them. Blast him to speed him up.
 - `src/extras.js`: Hósi Slimak and his snail (knocked loose it sneaks off up a wall; catch it to unlock it), Burrito Jon, the DJ, the Chief of AI.
 - `src/cast.js`: Garbage Ass, Jónus, the Potato, Evil Hósi, the Chinman, Gobblivion. Models in `sculpt/cast.mjs`.

@@ -37,7 +37,7 @@ function dist(p, x, y, z) {
       if (p.t === 'tor') { const q = Math.hypot(X / p.sx, Z) - r[0]; return Math.hypot(q, Y) - r[1]; }
     } }
 }
-const swap = (b) => typeof b === 'string' ? b.replace(/L$/, '#').replace(/R$/, 'L').replace(/#$/, 'R') : b;
+const swap = (b) => typeof b === 'string' ? b.replace(/L(\d?)$/, '#$1').replace(/R(\d?)$/, 'L$1').replace(/#(\d?)$/, 'R$1') : b;
 
 const ball = (p) => { if (p.a) { p.o = p.a.map((v, i) => v + p.d[i] / 2); p.R = Math.sqrt(p.l2) / 2 + Math.max(p.r1, p.r2) / Math.min(1, p.sf || 1); } else { p.o = p.c; p.R = p.t === 'tor' ? p.r[0] * Math.max(1, p.sx) + p.r[1] : p.t === 'box' ? Math.hypot(...p.r) : Math.max(...p.r); } };
 export class Layer {

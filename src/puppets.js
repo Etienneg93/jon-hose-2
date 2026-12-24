@@ -1,10 +1,10 @@
 // What the council does while somebody else is holding the strings: their own boss moves, cut down to one arena and a few seconds each.
 // Every move is { D: seconds, w: windup, on(e), step(e, t, dt), off(e) }. `e` is the possessed boss.
-import { G, V, clamp, rnd, angDiff } from './util.js'; import { play, loop } from './audio.js'; import { laneMesh } from './enemies.js'; import { Ball, Eight } from './slayer.js'; import { erupt } from './earth.js'; import { strike } from './volt.js'; import { Crackler, halfMesh } from './crackler.js'; import { AirBeam } from './allies.js';
+import { G, V, clamp, rnd, angDiff } from './util.js'; import { play, loop } from './audio.js'; import { shock } from './shock.js'; import { laneMesh } from './enemies.js'; import { Ball, Eight } from './slayer.js'; import { erupt } from './earth.js'; import { strike } from './volt.js'; import { Crackler, halfMesh } from './crackler.js'; import { AirBeam } from './allies.js';
 const P = () => G.player, dir = (e, a = 0) => [Math.sin(e.yaw + a), Math.cos(e.yaw + a)], GOLD = [1.9, 1.5, 0.6];
 const face = (e, dt, r, off = 0) => { const p = P().pos; e.yaw += clamp(angDiff(e.yaw, Math.atan2(p.x - e.pos.x, p.z - e.pos.z) + off), -r * dt, r * dt); };
 const lane = (e, w, l) => { if (e.lane) G.scene.remove(e.lane); e.lane = laneMesh(w, l); G.scene.add(e.lane); }, put = (e, k, a = 0) => { if (!e.lane) return; e.lane.position.set(e.pos.x, 0.07, e.pos.z); e.lane.rotation.y = e.yaw + a; e.lane.material.uniforms.k.value = clamp(k); }, noLane = (e) => { if (e.lane) { G.scene.remove(e.lane); e.lane = null; } };
-const wave = (p, dmg, r = 2, v = 11, max = 24, c = 0xb060ff) => G.waves.push({ x: p.x, z: p.z, r, v, max, dmg, ring: G.fx.ring({ x: p.x, y: 0.07, z: p.z }, max, (max - r) / v, c, { r0: r, lin: 1, w: 0.05, a: 1.2 }) });
+const wave = (p, dmg, r = 2, v = 11, max = 24, c = 0xb060ff) => shock({ x: p.x, z: p.z, r, v, max, dmg, c, a: 1.2 });
 const warn = (x, z, r, s, end, c = 0xb060ff) => G.fx.ring({ x, y: Math.max(0, G.world.floor(x, z, P().pos.y + 0.5)) + 0.06, z }, r, s, c, { fill: 1, r0: r, lin: 1, w: 0.08, bad: 1, end });
 const inside = (x, z) => Math.abs(x) < 40 && Math.abs(z) < 40, ok = (e) => !e.gone && !e.pal && e.b.alive;
 /** Straight up, hang, and down on wherever you were about to be. */

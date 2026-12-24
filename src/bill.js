@@ -4,7 +4,7 @@ import { G, V, rnd, pick, clamp } from './util.js'; import { play } from './audi
 export const PRICE = {
   scratch: ['Scratches', 50, 'SCRATCH', 'That’s a scratch. Scratches are extra.'], dent: ['Dents', 150, 'DENT', 'I heard that. That’s a dent. I know my dents.'],
   scorch: ['Scorch marks', 200, 'SCORCHED', 'That paint wasn’t rated for fire. Nothing I sell is.'], electric: ['Electrical damage', 250, 'SHORT CIRCUIT', 'Now the wipers only do Morse code. That’s going on the bill.'],
-  steam: ['Steam damage', 600, 'STEAMED'], fall: ['Fall damage', 800, 'FALL DAMAGE'], ass: ['Ass marks', 400, 'ASS MARK', 'Is that... both cheeks? On my bonnet?'],
+  steam: ['Steam damage', 600, 'STEAMED'], gate: ['One front gate, heavenly', 700, 'GATE'], fall: ['Fall damage', 800, 'FALL DAMAGE'], ass: ['Ass marks', 400, 'ASS MARK', 'Is that... both cheeks? On my bonnet?'],
   feet: ['Barefoot prints', 300, 'FOOTPRINT', 'Those are toes, Jon. There are toes on my roof.'], rope: ['Rope burn', 400, 'ROPE BURN'], hand: ['Helping hand', 300], meme: ['Stickers I can’t remove', 100, 'STICKERED', 'Somebody put a sticker on it. It says TOP TEXT.'] };
 export const total = () => Object.entries(G.bill || {}).reduce((a, [k, n]) => a + n * (PRICE[k]?.[1] || 0), 0);
 export const billReset = (b) => { G.bill = { ...(b || {}) }; said = new Set(Object.keys(G.bill)); wait = {}; wear(total()); };
