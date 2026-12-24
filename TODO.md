@@ -22,6 +22,9 @@ Things the game would be better with, that I can't make properly myself. Nothing
 - **On-screen text rules:** one hint per enemy, on its card. Tips explain how something works, never what you can already see. The small line under a banner is a joke or an instruction. One message at a time, no popups that narrate.
 - **The truck** (`sculpt/props.mjs`, `src/truck.js`): new model, parked nose out in front of Beggo's shop. Fresh lacquer at the start of a run; each entry on the bill leaves its mark (28 at most) and the whole thing gets muddier with the total. The marks come from the bill, so a saved run gets the same truck back.
 - **Intro:** a voice with no name or face, "Find the Shopkeeper", the sign comes on, and you walk over to him.
+- **The golden hydrant** (`Holy` in `src/hydrant.js`): caked for all of Act 1, hosing only makes it wobble. The first beat of the Cloud's outro rinses it, and its halo and beam come on.
+- **The Neighbor's bass** is the dummy's alarm wall (`bassWall` in `src/lesson.js`): one the first time, two after that. Dash through it.
+- **First benediction:** two lines, and he waits for a click.
 - **Pause:** resumes at once, camera locked. **Fake YOU WIN:** the whole street freezes behind it.
 - **Cloudline:** plaza radius 23 m to 27 m (38% more floor). The fountain is only a fountain. Three hydrants round the rim and one on each side landing.
 - **Hydrants** start covered in sludge. A ring on the ground shows what's left, and an empty one goes grey under an EMPTY sign.
