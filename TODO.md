@@ -19,32 +19,7 @@ Things the game would be better with, that I can't make properly myself. Nothing
 
 **5. New game plus.** Still open: what should change besides health?
 
-**6. Allies: one niche each.** *(On hold, Etienne, 23 December.)* Measured once each on the same crowd of eight, 600 health apiece (4800 is everybody dead). "Held" adds up the seconds all eight could not act.
-
-| Ally | Damage | Held | Lasts | Also |
-|---|---|---|---|---|
-| The Dummy | 4800 | 43 | 8.0 s | |
-| Quakewalker | 4220 | 24 | 7.2 s | |
-| DJ Molex | 3984 | 41 | 6.2 s | |
-| Bjarki the Showman | 3080 | 45 | 6.8 s | |
-| Slayer | 2936 | 17 | 6.9 s | |
-| Jónus | 2460 | 10 | 4.1 s | |
-| Memeweaver | 2390 | 55 | 8.4 s | |
-| Beggo | 2261 | 22 | 12.1 s | heals, leaves a hydrant |
-| Crackler | 2010 | 21 | 6.5 s | |
-| Gobbi the Dictator | 1820 | 24 | 6.9 s | |
-| Cloud | 1770 | 58 | 9.7 s | |
-| Ass Man | 1600 | 4 | 5.2 s | |
-| Catienne | 1477 | 25 | 10.9 s | |
-| Gary | 840 | 19 | 8.5 s | eats his target whole |
-| Mario | 600 | 75 | 8.8 s | |
-| Father Jon | 530 | 14 | 6.5 s | heals most |
-
-- Cloud and the Crackler do the same damage, but Cloud holds the crowd almost three times as long. Proposal: Cloud keeps the crowd, the Crackler becomes the boss and gold killer: one target, and every crack makes it take more damage.
-- The Dummy, Quakewalker and DJ Molex do big damage *and* hold. Take about a quarter off the damage of each.
-- Ass Man is weakest for what he is. He should clear the area around Jon: knock everyone away and wipe every projectile.
-
-**7. Signature moves.** Built on 23 December for six enemies: the Rubbler's wall, the Potato's mortar, the Stalker's smoke and knife, the Sparkplugs' web, the Burrito's tortilla and Garbage Ass on your hydrant. All in `src/signature.js`. Still sharing moves with somebody: the Thug and the Bulwark (plain punch and bash). Next in line if you like these.
+**6. Allies: built on 24 December.** Every ally now lends Jon something while they are out (`src/gift.js`), and fewer of them clear the screen alone. Share of a 14-strong Act 4 crowd's health each one takes with Jon standing still: Dummy 84%, Beggo 79%, Bjarki 75%, Slayer 74%, DJ Molex 74%, Crackler 70%, Memeweaver 68%, Cloud 60%, Quakewalker 59%, Catienne 58%, Gary 57%, Gobbi 55%, Ass Man 48%, Jónus 47%, Mario 22%, Father Jon 2% (he stops time instead). Still open: which of these feel too strong or too weak in real play.
 
 ## What the numbers said (23 December)
 Measured with a fixed crowd of five for 20 seconds, everything maxed. Damage a second, before and after:

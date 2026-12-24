@@ -1,0 +1,27 @@
+// String you can believe somebody is holding: two plies of silk with a gold thread in it, sagging, shivering when it is
+// touched, with light running down it from whoever is pulling. Also hemp, for the scenery. One draw call for all of it.
+import * as THREE from 'three'; import { G, V } from './util.js';
+const MAX = 300, SEG = 28, RAD = 8, list = new Set(), adopted = new Set(); let mesh = null, A, B, C;
+const make = () => { const P = [], I = []; for (let i = 0; i <= SEG; i++) for (let j = 0; j <= RAD; j++) { const a = j / RAD * 6.2832; P.push(Math.cos(a), Math.sin(a), i / SEG); if (i < SEG && j < RAD) { const k = i * (RAD + 1) + j, n = k + RAD + 1; I.push(k, n, k + 1, n, n + 1, k + 1); } } const g = new THREE.InstancedBufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setIndex(I); const at = (n) => { const q = new THREE.InstancedBufferAttribute(new Float32Array(MAX * 4), 4).setUsage(THREE.DynamicDrawUsage); g.setAttribute(n, q); return q; }; A = at('iA'); B = at('iB'); C = at('iC');
+  mesh = new THREE.Mesh(g, new THREE.ShaderMaterial({ side: THREE.DoubleSide, uniforms: { t: { value: 0 } }, vertexShader: `attribute vec4 iA,iB,iC;uniform float t;varying vec3 n,v,q;varying vec2 k;
+  vec3 at(float s){vec3 d=iB.xyz-iA.xyz;float L=length(d),e=4.*s*(1.-s);vec3 p=mix(iA.xyz,iB.xyz,s);p.y-=e*iB.w*L;vec3 sd=normalize(vec3(d.z,.001,-d.x)+vec3(.001,0.,0.));float w=sin(t*(5.+iC.z)+s*7.)*.004*min(L,30.)+sin(t*(38.+iC.z*3.)+s*22.)*.03*iC.y;return p+sd*e*w;}
+  void main(){float s=position.z;vec3 p=at(s),T=normalize(at(min(1.,s+.02))-at(max(0.,s-.02)));vec3 u=normalize(cross(T,abs(T.y)>.96?vec3(1.,0.,0.):vec3(0.,1.,0.))),w=cross(T,u);float L=length(iB.xyz-iA.xyz),len=s*L,tw=len/(iA.w*11.);float an=atan(position.y,position.x);float r=iA.w*(.8+.2*cos(2.*(an-tw)));vec3 o=u*position.x+w*position.y;q=vec3(an-tw,len,iC.z);k=iC.xy;vec4 m=viewMatrix*vec4(p+o*r,1.);v=-m.xyz;n=(viewMatrix*vec4(o,0.)).xyz;gl_Position=projectionMatrix*m;}`,
+  fragmentShader: `varying vec3 n,v,q;varying vec2 k;uniform float t;void main(){vec3 N=normalize(n),E=normalize(v);float nv=abs(dot(N,E)),far=length(v);float ply=.5+.5*cos(2.*q.x),near=1.-smoothstep(14.,40.,far);float fib=.86+.14*sin(q.x*17.+q.y*3.)*near;float g=mix(.62,smoothstep(.02,.6,ply),.35+.65*near);
+  vec3 silk=mix(vec3(.10,.02,.24),vec3(.50,.17,.98),g)*fib;silk=mix(silk,vec3(1.25,.82,.28),smoothstep(.93,.99,cos(q.x*2.-1.1))*near);vec3 hemp=mix(vec3(.10,.05,.02),vec3(.60,.41,.20),g)*(.75+.25*fib)*(.8+.35*fract(sin(floor(q.x*9.))*91.7));vec3 c=mix(silk,hemp,k.x);float lit=.45+.75*clamp(dot(N,normalize(vec3(.25,.8,.55))),0.,1.);c*=lit;c+=mix(vec3(.75,.35,1.5),vec3(.5,.32,.14),k.x)*pow(1.-nv,2.5)*.45;
+  if(k.x<.5){float p=fract(q.y*.055-t*.75+q.z*.37);c+=vec3(1.1,.42,2.1)*exp(-pow((p-.5)*22.,2.))*(.45+k.y*1.1)*(.35+.65*g);c+=vec3(.55,.16,1.0)*k.y*g*.7;}c=mix(c,vec3(.10,.03,.15),1.-exp(-far*.0055));gl_FragColor=vec4(c,1.);}` })); mesh.frustumCulled = false; mesh.castShadow = false; };
+export class Cord {
+  /** w: radius, sag: how far it hangs as a share of its length, hemp: rope instead of silk, owner: goes when that does. */
+  constructor({ w = 0.05, sag = 0.015, hemp = 0, owner = null } = {}) { this.a = V(0, -50, 0); this.b = V(0, -50, 0); this.w = w; this.sag = sag; this.hemp = hemp; this.hot = 0; this.on = true; this.ph = Math.random() * 6.28; this.owner = owner; list.add(this); }
+  set(a, b) { this.a.copy(a); this.b.copy(b); return this; }
+  remove() { list.delete(this); }
+}
+/** Anything drawn as thin lines becomes cord: every pair of points in the geometry is one string. */
+export const corded = (lines, { w = 0.045, sag = 0.01 } = {}) => { lines.material = lines.material.clone(); lines.material.visible = false; adopted.add({ m: lines, w, sag }); return lines; };
+const inScene = (o) => { while (o.parent) o = o.parent; return o === G.scene; };
+/** One string for a moment: up it goes, and it fades by thinning out. */
+const quick = []; export const flick = (a, b, life = 0.5, w = 0.07) => { const c = new Cord({ w, sag: 0 }); c.set(typeof a === 'function' ? a() : a, typeof b === 'function' ? b() : b); c.hot = 1; quick.push({ c, a, b, t: life, l: life, w }); };
+export const cordStep = (dt) => { if (!mesh) make(); if (mesh.parent !== G.scene) G.scene.add(mesh); mesh.material.uniforms.t.value += dt; for (let i = quick.length - 1; i >= 0; i--) { const q = quick[i]; q.t -= dt; if (q.t <= 0) { q.c.remove(); quick.splice(i, 1); continue; } if (typeof q.a === 'function') q.c.a.copy(q.a()); if (typeof q.b === 'function') q.c.b.copy(q.b()); q.c.w = q.w * Math.min(1, q.t / q.l * 2.5); }
+  let n = 0; const put = (ax, ay, az, w, bx, by, bz, sag, hemp, hot, ph) => { if (n >= MAX) return; A.setXYZW(n, ax, ay, az, w); B.setXYZW(n, bx, by, bz, sag); C.setXYZW(n, hemp, hot, ph, 0); n++; };
+  for (const c of list) { if (c.owner && !c.owner.parent) { list.delete(c); continue; } if (c.on) put(c.a.x, c.a.y, c.a.z, c.w, c.b.x, c.b.y, c.b.z, c.sag, c.hemp, c.hot, c.ph); }
+  for (const q of adopted) { if (!inScene(q.m)) { adopted.delete(q); continue; } if (!q.m.visible) continue; const p = q.m.geometry.attributes.position.array; for (let i = 0; i + 5 < p.length; i += 6) if (p[i + 1] > -5 && p[i + 4] > -5 && (p[i] !== p[i + 3] || p[i + 1] !== p[i + 4])) put(p[i], p[i + 1], p[i + 2], q.w, p[i + 3], p[i + 4], p[i + 5], q.sag, 0, 0.35, i); }
+  mesh.geometry.instanceCount = n; mesh.visible = n > 0; A.needsUpdate = B.needsUpdate = C.needsUpdate = true; };
