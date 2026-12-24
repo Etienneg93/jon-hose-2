@@ -1,7 +1,7 @@
 // The whole run as data: waves, what people say between them, and the rounds that need their own rules.
 import * as THREE from 'three'; import { G, V, clamp, lerp, damp, rnd, pick, angDiff } from './util.js'; import { Cloud } from './boss.js'; import { Slayer } from './slayer.js'; import { AssMan } from './assman.js'; import { Quake } from './quake.js'; import { Crackler } from './crackler.js'; import { Weaver } from './weaver.js'; import { Garden } from './garden.js'; import { Barricade, erupt } from './earth.js'; import { Volt, strike } from './volt.js';  import { spawnChar, spawnProp } from './assets.js'; import { Rig } from './rig.js'; import { play, loop } from './audio.js'; import { quiz } from './show.js';
 /** Beggo, on the radio, every time you go to leave with his truck. */
-export const FARE = ['', 'Fuel’s not included. Nothing’s included.', 'I can smell steam damage from here. That’s extra.', 'Gravity is not covered. I checked.', 'Is there a barefoot man on my truck?', 'Day five of a one-day rental, Jon.'];
+export const FARE = ['', '' /* he's just been on the phone */, 'I can smell steam damage from here. That’s extra.', 'Gravity is not covered. I checked.', 'Is there a barefoot man on my truck?', 'Day five of a one-day rental, Jon.'];
 /** One flat list of stages. g: groups to clear. blaze: fires to put out. hold: seconds to survive. play: its own rules, below. A trailing * is an elite, a trailing ~ hangs on strings. */
 export const WAVES = [
   { act: 1, n: 'WASH DAY', s: 'Somebody complained about the smell', g: [['mook', 'mook', 'mook'], ['mook', 'mook', 'mook']] },
