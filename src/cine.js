@@ -14,7 +14,7 @@ const kneel = (o) => ({ kneel: 1, hip: -0.47, lean: 0.42, hp: 0.32, L: [0.2, 0.5
   chin = { ...cross, L: [0.07, 1.44, 0.19], eL: [0.05, -1, 0.5], gL: [[-0.3, 1, -0.25], [-0.6, 0, -0.8]] };
 export const stand = { hips, cross, chin, lean: { ...cross, hx: 0.05, hr: -0.09, tw: -0.12, fL: [0.24, 0.09, 0.1] }, show: { ...hipR, L: [0.52, 1.36, 0.26], eL: [0.4, -1, -0.2], gL: [[0.85, 0.12, 0.45], [-0.1, 1, 0]], tw: 0.22, hy: 0.25, hx: -0.04 }, point: { ...hipL, R: [-0.24, 1.46, 0.48], eR: [-0.5, -1, 0], gR: [[0, 0.05, 1], [0.25, 1, 0]], tw: 0.18, hx: 0.04 }, sigh: { ...chin, hp: 0.2, hr: 0.1, hx: -0.04 },
   shake: (t) => ({ ...hipL, R: [-0.3, 1.62 + Math.sin(t * 15) * 0.05, 0.27 + Math.sin(t * 15) * 0.05], eR: [-0.5, -1, 0.35], gR: [[0.1, 1, 0.1], [0.8, 0, 0.3]], lean: 0.1, hx: 0.04 }) };
-addEventListener('pointerdown', (e) => { if ((G.state === 'ride' && G.ride instanceof Cine || G.sum?.gold && G.state === 'play') && !e.target.closest?.('button')) pressBtn('next'); });
+addEventListener('pointerdown', (e) => { if ((G.state === 'ride' && G.ride instanceof Cine || G.sum?.gold && G.state === 'play' || G.asks) && !e.target.closest?.('button')) pressBtn('next'); });
 /** Beats: { d: seconds, on, up(k, t, dt), cam(k): [pos, look, fov], say: [who, line], cut }. */
 export class Cine extends Ride {
   constructor(beats, end) { super(() => { }, false); this.B = beats; this.end = end; this.i = -1; this.p = 'cine'; this.k0 = 0; this.S = G.player.stream; if (beats.filter((b) => b.say).length) G.ui.rs(1); }
