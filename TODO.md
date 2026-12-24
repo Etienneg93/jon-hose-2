@@ -16,6 +16,8 @@ Things the game would be better with, that I can't make properly myself. Nothing
 - Bosses: from the call until the borrowed powers wear off, a boss loses at most 10% of its health to one ally and 20% to a pair, Jon's own hits included (`tame` in `src/summon.js`). Measured on the Slayer with a bot that never misses: Ass Man 8%, Father Jon 5%, Ass Man and Father Jon 20%. Jon alone does about 9% in the same 22 seconds, so on a boss one ally is mostly a breather.
 
 ## Also on 24 December
+- **Opening** (`src/opening.js`): the street first, then Jon, then a voice. Beggo's rental scene is untouched. Father Jon is "???" with a ghost portrait until he's unlocked (three deaths), isn't on stage at the end or on strings in Act 6 before that, and shows himself once a run, at the first benediction (`src/spirit.js`).
+- **Beggo's bill** (`src/bill.js`): scratches, dents, scorch, electrical, steam, falls, ass marks, footprints, rope burn and stickers. A bot earned about 29,000 suds over six acts and did about 6,300 of damage.
 - **Memeweaver's hydrants** (`src/hydmon.js`, sculpted in `sculpt/hydmon.mjs`): two come up beside him when the fight starts. Drink from one for half a second and he turns it into the Hydrant. Three moves: belly jet, stomp, hose spin. Cutting its three threads drops his hand, brings his face down and gives you the hydrant back. Each works once a fight, one at a time.
 - **Cloudline:** plaza radius 23 m to 27 m (38% more floor). The fountain is only a fountain. Three hydrants round the rim and one on each side landing.
 - **Hydrants** start covered in sludge. A ring on the ground shows what's left, and an empty one goes grey under an EMPTY sign.
