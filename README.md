@@ -39,7 +39,8 @@ Controller buttons can be changed under Controls, on the start screen or while p
 - `src/volt.js`: lightning, live floor, charge, Sparkplugs and Coils.
 - `src/loom.js`: Copypasta and Clickbait.
 - `src/champion.js`: platinum champions (winged, bubbled, stormy, volatile) and marionettes. In a wave list, `*` is gold, `!` is platinum and `~` hangs on strings.
-- `src/extras.js`: Hósi Slimak and his snail, Burrito Jon, the DJ, the Chief of AI.
+- `src/slimak.js`: Slimak the snail as an ally: slimes everybody, then rolls through them. Blast him to speed him up.
+- `src/extras.js`: Hósi Slimak and his snail (knocked loose it sneaks off up a wall; catch it to unlock it), Burrito Jon, the DJ, the Chief of AI.
 - `src/cast.js`: Garbage Ass, Jónus, the Potato, Evil Hósi, the Chinman, Gobblivion. Models in `sculpt/cast.mjs`.
 - `src/panel.js`, `src/pause.css`: the pause screen, a pump panel with one riser per path.
 - `src/dummy.js`: the tutorial's target dummy, which teaches soak, blast, dive and dash. `src/thread.js`: the Group Thread card.
