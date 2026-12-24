@@ -1,7 +1,7 @@
 // Benedictions as builds. Four paths, small ranks, and rewards at 3, 5 and 10 for committing to one. Every number lives here.
 import { G, rnd, pick } from './util.js';
 export const PATHS = {
-  blast: { name: 'Blast', col: '#ff8a3c', el: 1, per: 'blasts cost 3% less and hit 5% harder', t3: ['Chambered', 'Blast reloads 15% faster'], t5: ['Judgment', 'Every third blast hits 80% harder'], t10: ['Double Barrel', 'Every blast goes off twice'] },
+  blast: { name: 'Blast', col: '#ff8a3c', el: 1, per: 'blasts cost 3% less and hit 5% harder', t3: ['Chambered', 'Blast reloads 15% faster'], t5: ['Judgment', 'Every third blast hits 80% harder'], t10: ['Double Barrel', 'Two blasts loaded instead of one. Fire them back to back'] },
   hose: { name: 'Hose', col: '#45cdfa', el: 0, per: 'spray hits 5% harder', t3: ['Riptide', 'Spray builds up twice as high on one target'], t5: ['Deluge', 'Drenched enemies burst when the hose finishes them'], t10: ['Main Line', 'Your spray is twice as thick and goes straight through people'] },
   air: { name: 'Air', col: '#cfe9ff', el: 3, per: 'hover costs 5% less', t3: ['Updraft', 'Kills made in the air give back 8 water'], t5: ['Thunderhead', 'Dives strike again with lightning, wider'], t10: ['Stormborn', 'While you’re in the air, lightning keeps striking whoever is below'] },
   body: { name: 'Body', col: '#e0a040', el: 2, per: '+6 max HP', t3: ['Second Wind', 'Survive one killing blow per wave'], t5: ['Communion', 'Every kill heals 2 HP'], t10: ['Holy Shell', 'A bubble takes one hit for you and bursts over them. Back in 8 seconds'] },

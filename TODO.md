@@ -5,7 +5,7 @@ Things the game would be better with, that I can't make properly myself. Nothing
 ## Build tiers: 3, 5 and 10 (24 December)
 | Path | 3 | 5 | 10, the capstone |
 |---|---|---|---|
-| Blast | Chambered | Judgment | **Double Barrel**: every blast goes off twice |
+| Blast | Chambered | Judgment | **Double Barrel**: two blasts loaded instead of one, each paid for |
 | Hose | Riptide | Deluge | **Main Line**: twice as thick, goes straight through people |
 | Air | Updraft | Thunderhead | **Stormborn**: lightning keeps striking while you're in the air |
 | Body | Second Wind | Communion | **Holy Shell**: a bubble takes one hit and bursts, back in 8 s |

@@ -1,4 +1,4 @@
-// Ten cards deep in one path. Double Barrel and Main Line live in player.js and hose.js; the two that run by themselves live here.
+// Ten cards deep in one path. Double Barrel (a second loaded blast, paid for like the first) and Main Line live in player.js and hose.js; the two that run by themselves live here.
 import * as THREE from 'three'; import { G, V, damp } from './util.js'; import { play } from './audio.js'; import { strike } from './volt.js';
 const REGROW = 8, foes = (p, R) => G.enemies.filter((e) => !e.dead && !e.pal && e.state !== 'drop' && e.kind !== 'dummy' && e.pos.distanceTo(p) < R + e.r), boss = () => G.boss?.alive && G.boss.state !== 'enter' ? G.boss : null;
 let zap = 0, wait = 0, ball = null, k = 0;
