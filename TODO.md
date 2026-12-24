@@ -8,7 +8,7 @@ Things the game would be better with, that I can't make properly myself. Nothing
 | Blast | Chambered | Judgment | **Double Barrel**: two blasts loaded instead of one, each paid for |
 | Hose | Riptide | Deluge | **Main Line**: twice as thick, goes straight through people |
 | Air | Updraft | Thunderhead | **Stormborn**: lightning keeps striking while you're in the air |
-| Body | Second Wind | Communion | **Holy Shell**: a bubble takes one hit and bursts, back in 8 s |
+| Body | Communion | Second Wind | **Holy Shell**: a bubble takes one hit and bursts, back in 8 s |
 | Council | Quorum | **Borrowed Power**: your ally lends you a power | **Full House** |
 
 - 300 simulated runs per path: if you always take your path's card, the capstone comes around wave 12 or 13 of 38 (early Act 3), with time for a second one. Picking at random never gets one.
@@ -16,6 +16,8 @@ Things the game would be better with, that I can't make properly myself. Nothing
 - Bosses: from the call until the borrowed powers wear off, a boss loses at most 10% of its health to one ally and 20% to a pair, Jon's own hits included (`tame` in `src/summon.js`). Measured on the Slayer with a bot that never misses: Ass Man 8%, Father Jon 5%, Ass Man and Father Jon 20%. Jon alone does about 9% in the same 22 seconds, so on a boss one ally is mostly a breather.
 
 ## Also on 24 December
+- **Unlocking an ally:** the screen shows the new face arriving in your row of allies, with "Equip now" and "Save for later". Saved ones carry a New tag in the pause menu until you pick them.
+- **Second Wind** moved from Body 3 to Body 5, Communion from 5 to 3. **To decide:** Chambered (Blast 3, 15% faster reload) and Communion (Body 3, 2 HP a kill) are only numbers, the other tiers change how you play. Suggestions: Chambered: a blast that kills reloads at once. Communion: kills heal 2 HP, 6 when you're under half health.
 - **Fires (Arson, Douse the Flames):** no more endless reinforcements. Each fire has its own crew (7 for the car, 6 and 7 for the boilers), they arrive around the fire, and when they are beaten nobody else comes. Kills and hosing both fill the Benediction bar. The second boiler waits until the first is out, or 24 s if its crew is still standing.
 - **Noticing the fire:** opening shot of the first boiler bursting, a red column and a flame badge with distance and heat left, one warning at 20%, and the objective says so when smoke is what's hurting you (over 40%).
 - **To decide:** the same endless arrivals are used in Water Main (Act 4) and Power Cut (Act 5), and in the "hold out for 45 to 50 seconds" waves. Suggestion: fixed crews per hydrant and per transformer, and every kill takes a second off the clock in the hold waves.
