@@ -19,6 +19,10 @@ Things the game would be better with, that I can't make properly myself. Nothing
 - **Opening** (`src/opening.js`): the street first, then Jon, then a voice. Beggo's rental scene is untouched. Father Jon is "???" with a ghost portrait until he's unlocked (three deaths), isn't on stage at the end or on strings in Act 6 before that, and shows himself once a run, at the first benediction (`src/spirit.js`).
 - **Beggo's bill** (`src/bill.js`): scratches, dents, scorch, electrical, steam, falls, ass marks, footprints, rope burn and stickers. A bot earned about 29,000 suds over six acts and did about 6,300 of damage.
 - **Memeweaver's hydrants** (`src/hydmon.js`, sculpted in `sculpt/hydmon.mjs`): two come up beside him when the fight starts. Drink from one for half a second and he turns it into the Hydrant. Three moves: belly jet, stomp, hose spin. Cutting its three threads drops his hand, brings his face down and gives you the hydrant back. Each works once a fight, one at a time.
+- **On-screen text rules:** one hint per enemy, on its card. Tips explain how something works, never what you can already see. The small line under a banner is a joke or an instruction. One message at a time, no popups that narrate.
+- **The truck** (`sculpt/props.mjs`, `src/truck.js`): new model, parked nose out in front of Beggo's shop. Fresh lacquer at the start of a run; each entry on the bill leaves its mark (28 at most) and the whole thing gets muddier with the total. The marks come from the bill, so a saved run gets the same truck back.
+- **Intro:** a voice with no name or face, "Find the Shopkeeper", the sign comes on, and you walk over to him.
+- **Pause:** resumes at once, camera locked. **Fake YOU WIN:** the whole street freezes behind it.
 - **Cloudline:** plaza radius 23 m to 27 m (38% more floor). The fountain is only a fountain. Three hydrants round the rim and one on each side landing.
 - **Hydrants** start covered in sludge. A ring on the ground shows what's left, and an empty one goes grey under an EMPTY sign.
 

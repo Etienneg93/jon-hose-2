@@ -199,7 +199,7 @@ export class Clerk {
   leave() { this.far = 1; this.t = 0; }
   remove() { if (this.dead) return; this.dead = 1; G.scene.remove(this.c.root); if (G.clerk === this) G.clerk = null; }
 }
-export const rental = () => { const P = G.player, T = G.world.truck, B = G.clerk = new Clerk(), A = B.A, m = A.p, j = V(T.x + 1.7, 0, T.z - 6.6); P.pos.copy(j); P.vel.set(0, 0, 0); P.yaw = 0; P.rope.init = 0; P.stream.nodes = []; I.yaw = Math.PI; I.pitch = 0; const J = (dt, y = 1.75) => c.jon(dt, V(m.x, y, m.z)), him = (k) => [[m.x - 0.9, 1.75, m.z - 2.7 + k * 0.25], [m.x, 1.6, m.z], 38], me = () => [[j.x + 1.2, 1.75, j.z + 2.2], [j.x - 0.05, 1.5, j.z], 40]; let pose = {}, knock = 0; const c = new Cine([
+export const rental = () => { const P = G.player, T = G.world.truck, B = G.clerk ||= new Clerk(), A = B.A, m = A.p, j = V(T.x + 1.7, 0, T.z - 6.6); P.pos.copy(j); P.vel.set(0, 0, 0); P.yaw = 0; P.rope.init = 0; P.stream.nodes = []; I.yaw = Math.PI; I.pitch = 0; const J = (dt, y = 1.75) => c.jon(dt, V(m.x, y, m.z)), him = (k) => [[m.x - 0.9, 1.75, m.z - 2.7 + k * 0.25], [m.x, 1.6, m.z], 38], me = () => [[j.x + 1.2, 1.75, j.z + 2.2], [j.x - 0.05, 1.5, j.z], 40]; let pose = {}, knock = 0; const c = new Cine([
     { d: 2.7, say: ['beggo', 'You break it, you bought it. You buy it, I keep it.'], on() { pose = hips; play('horn'); }, up(k, t, dt) { J(dt); }, cam: (k) => [[T.x - 4.4 + k * 1.6, 1.5, T.z - 9.5], [T.x + 1.0, 1.5, T.z - 1], 52] },
     { d: 1.7, say: ['jon', 'I need a truck.'], up(k, t, dt) { J(dt); }, cam: me },
     { d: 3.3, say: ['beggo', 'Beggo’s Hose Goods and Vehicle Rental. One owner. Me. Low mileage.'], on() { G.ui.card('Beggo the Shopkeeper', 'No refunds', '#ffd24a'); pose = stand.show; }, up(k, t, dt) { J(dt); }, cam: him },

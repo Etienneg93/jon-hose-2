@@ -2,12 +2,12 @@
 import { G, V, clamp, rnd } from './util.js'; import { play } from './audio.js'; import { Ball } from './slayer.js'; import { freeze, frozen, thaw } from './cooldown.js'; import { AirBeam } from './airbeam.js'; import { flick } from './cord.js'; import { debris } from './earth.js'; import { strike } from './volt.js';
 /** name, what it does, seconds. */
 export const GIFT = {
-  beggo: ['On the House', 'Standing by any hydrant slowly heals you', 16], cloud: ['Cloud Nine', 'Jump again in the air as often as you like. Lightning strikes under every jump', 13], father: ['Holy Water', 'Your spray heals you while it’s hitting somebody', 14],
-  slayer: ['Three-Ball Blast', 'Every blast sends three burning balls after somebody', 12], ass: ['Cheek Power', 'Your hose fires his air beam: any distance, and it shoves', 12],
+  beggo: ['On the House', 'Standing by any hydrant slowly heals you', 16], cloud: ['Cloud Nine', 'Endless jumps, with lightning under each one', 13], father: ['Holy Water', 'Your spray heals you while it’s hitting somebody', 14],
+  slayer: ['Three-Ball Blast', 'Every blast sends three burning balls after somebody', 12], ass: ['Cheek Power', 'Your hose fires his air beam', 12],
   quake: ['Heavy Boots', 'Every landing is a stomp', 13], crackler: ['Live Water', 'Your spray jumps to three more enemies', 12], weaver: ['Strings Attached', 'Whoever you blast gets yanked up and dropped', 13],
-  mario: ['Zoomies', 'You run faster, and dashes are free', 13], catienne: ['Claws Out', 'Your dash goes almost three times as far and slices everyone in the way', 12], dict: ['Your Cut', 'Every enemy you finish pays you health and water', 14],
+  mario: ['Zoomies', 'You run faster, and dashes are free', 13], catienne: ['Claws Out', 'A much longer dash that slices everyone', 12], dict: ['Your Cut', 'Every enemy you finish pays you health and water', 14],
   host: ['Lucky Night', 'One blast in three is a jackpot: triple damage', 13], pig: ['Half Price', 'Blasts cost half and reload almost twice as fast', 12], deck: ['On the Beat', 'Blast when the ring closes for double damage', 12],
-  doll: ['Crash Tested', 'Hits barely hurt, and they hit back', 13], gary: ['Big Appetite', 'Blast anybody who’s nearly finished and they get eaten', 13] };
+  doll: ['Crash Tested', 'Hits barely hurt, and they hit back', 13], gary: ['Big Appetite', 'Your blast eats anybody who’s nearly finished', 13] };
 G.g = {}; let on = [], kills = 0, beam = null, zapT = 0, slashed = new Set(), wasB = 0, beatT = 0, beat = 0, ring = null, landT = 0; const t1 = V(), t2 = V(); export const BEAT = 0.92;
 const foes = (p, R) => G.enemies.filter((e) => !e.dead && !e.pal && e.state !== 'drop' && e.kind !== 'dummy' && e.pos.distanceTo(p) < R + e.r), boss = () => G.boss?.alive && G.boss.state !== 'enter' ? G.boss : null;
 export const giftStart = (ids) => { if (!G.player.m.borrow) ids = []; /* five cards into Council */ on = on.filter((q) => !ids.includes(q.id)); for (const id of ids) { const [name, what, T] = GIFT[id] || []; if (T) on.push({ id, name, what, T, t: T }); } kills = G.player.kills; };

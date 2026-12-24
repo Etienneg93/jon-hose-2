@@ -5,7 +5,7 @@ const hold = (s) => { G.bossHold = s; G.player.inv = Math.max(G.player.inv, s + 
 /** True once per run from the menu: nobody laughs at the same joke on every retry. */
 export const once = (k) => { G.gags ||= {}; if (G.gags[k]) return false; return G.gags[k] = true; };
 const TRICK = {
-  2(B) { hold(1.3); play('snap'); play('dry'); B.mo.dark = 11; G.ui.banner('LIGHTS OUT', 'He plays better in the dark. Follow the fire', 2.6); },
+  2(B) { hold(1.3); play('snap'); play('dry'); B.mo.dark = 11; G.ui.banner('LIGHTS OUT', 'Follow the fire', 2.6); },
   3(B) { hold(0.7); G.later(0.4, () => { play('flush'); play('suckin'); G.fx.shake(0.7); G.ui.banner('COURTESY FLUSH', 'Hold on to something', 2.2); B.mo.wind0 = G.windy; G.windy = { every: 2.2, n: 2 }; B.mo.wind = 10; }); },
   4(B) { hold(1.1); play('slam'); play('boom'); G.fx.shake(1); B.mo.fog = 11; for (let i = 0; i < 50; i++) { const a = rnd(6.28); G.fx.dust(V(B.pos.x + Math.cos(a) * rnd(1, 9), 0, B.pos.z + Math.sin(a) * rnd(1, 9)), 2, 7); } G.ui.banner('DUST CLOUD', 'You can’t see him. You can feel him', 2.6); } };
 const CLUTCH = { 1: ['beggo', 'If you die, who pays the rental?'], 2: ['cloud', 'RESTORING FROM BACKUP.'], 3: ['slayer', 'Nobody sinks him but me.'], 4: ['ass', 'I’ve got your back. And mine.'], 5: ['quake', 'I said I’d fight by your side.'], 6: ['beggo', 'I put it on your tab, hose boy!'] }, HELP = { 1: ['BEGGO LENDS A HELPING HAND', '(billed separately)'], 2: ['THE CLOUD SPINS UP A BACKUP', '(free tier)'], 3: ['THE SLAYER PICKS UP A CUE', '(house rules)'], 4: ['ASS MAN GETS BEHIND YOU', '(supportively)'], 5: ['THE QUAKEWALKER STEPS IN', '(mind your toes)'], 6: ['BEGGO LENDS THE OTHER HAND', '(also billed)'] };

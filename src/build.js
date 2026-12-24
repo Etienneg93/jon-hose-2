@@ -1,38 +1,38 @@
 // Benedictions as builds. Four paths, small ranks, and rewards at 3, 5 and 10 for committing to one. Every number lives here.
 import { G, rnd, pick } from './util.js';
 export const PATHS = {
-  blast: { name: 'Blast', col: '#ff8a3c', el: 1, per: 'blasts cost 3% less and hit 5% harder', t3: ['Chambered', 'Blast reloads 15% faster'], t5: ['Judgment', 'Every third blast hits 80% harder'], t10: ['Double Barrel', 'Two blasts loaded instead of one. Fire them back to back'] },
-  hose: { name: 'Hose', col: '#45cdfa', el: 0, per: 'spray hits 5% harder', t3: ['Riptide', 'Spray builds up twice as high on one target'], t5: ['Deluge', 'Drenched enemies burst when the hose finishes them'], t10: ['Main Line', 'Your spray is twice as thick and goes straight through people'] },
-  air: { name: 'Air', col: '#cfe9ff', el: 3, per: 'hover costs 5% less', t3: ['Updraft', 'Kills made in the air give back 8 water'], t5: ['Thunderhead', 'Dives strike again with lightning, wider'], t10: ['Stormborn', 'While you’re in the air, lightning keeps striking whoever is below'] },
-  body: { name: 'Body', col: '#e0a040', el: 2, per: '+6 max HP', t3: ['Second Wind', 'Survive one killing blow per wave'], t5: ['Communion', 'Every kill heals 2 HP'], t10: ['Holy Shell', 'A bubble takes one hit for you and bursts over them. Back in 8 seconds'] },
-  council: { name: 'Council', col: '#c58aff', el: 0, per: 'your ally’s badge fills 4% faster', t3: ['Quorum', 'Your ally’s badge starts every wave a quarter full'], t5: ['Borrowed Power', 'Your ally lends you a power of their own while they’re out'], t10: ['Full House', 'Call any two allies at once. They finish with a move of their own'] } };
+  blast: { name: 'Blast', col: '#ff8a3c', el: 1, per: 'blasts cost 3% less and hit 5% harder', t3: ['Chambered', 'Blast reloads 15% faster'], t5: ['Judgment', 'Every third blast hits 80% harder'], t10: ['Double Barrel', 'Two blasts loaded instead of one'] },
+  hose: { name: 'Hose', col: '#45cdfa', el: 0, per: 'spray hits 5% harder', t3: ['Riptide', 'Spray builds up twice as high on one target'], t5: ['Deluge', 'Drenched enemies burst when the hose finishes them'], t10: ['Main Line', 'Twice the spray, straight through people'] },
+  air: { name: 'Air', col: '#cfe9ff', el: 3, per: 'hover costs 5% less', t3: ['Updraft', 'Kills made in the air give back 8 water'], t5: ['Thunderhead', 'Dives strike again with lightning, wider'], t10: ['Stormborn', 'Fly, and lightning strikes whoever is below'] },
+  body: { name: 'Body', col: '#e0a040', el: 2, per: '+6 max HP', t3: ['Second Wind', 'Survive one killing blow per wave'], t5: ['Communion', 'Every kill heals 2 HP'], t10: ['Holy Shell', 'A bubble takes one hit for you, then bursts'] },
+  council: { name: 'Council', col: '#c58aff', el: 0, per: 'your ally’s badge fills 4% faster', t3: ['Quorum', 'Your ally’s badge starts every wave a quarter full'], t5: ['Borrowed Power', 'Your ally lends you a power of their own while they’re out'], t10: ['Full House', 'Call two allies at once'] } };
 export const UPS = [
   { id: 'sermon', path: 'blast', max: 3, icon: 10, name: 'Pressure Sermon', v: [12, 24, 36], d: (v) => `Blast hits ${v}% harder and reaches farther` },
   { id: 'sponge', path: 'blast', max: 3, icon: 13, name: 'Loaded Sponge', v: [10, 18, 26], d: (v) => `Blast costs ${v}% less water` },
   { id: 'slide', path: 'blast', max: 2, icon: 11, name: 'Landslide', v: [30, 60], d: (v) => `Blast cone is wider and throws enemies ${v}% farther` },
-  { id: 'valve', path: 'blast', max: 2, icon: 12, name: 'Backdraft Valve', v: [7, 12], d: (v) => `A blast that kills gives back ${v} water, once per blast` },
+  { id: 'valve', path: 'blast', max: 2, icon: 12, name: 'Backdraft Valve', v: [7, 12], d: (v) => `A blast that kills gives back ${v} water` },
   { id: 'lance', path: 'blast', max: 2, icon: 19, name: 'Hydro Lance', v: [24, 38], d: (v) => `Blast also fires a piercing lance for ${v}` },
   { id: 'nozzle', path: 'hose', max: 3, icon: 8, name: 'Anointed Nozzle', v: [15, 30, 45], d: (v) => `Spray hits ${v}% harder` },
   { id: 'split', path: 'hose', max: 2, icon: 0, name: 'Split Stream', v: [30, 50], d: (v) => `Spray arcs to a nearby enemy for ${v}% damage` },
-  { id: 'scald', path: 'hose', max: 2, icon: 1, name: 'Scalding Faith', v: [16, 28], d: (v) => `Sprayed enemies are scalded for ${v} a second, and it stacks with the hose` },
+  { id: 'scald', path: 'hose', max: 2, icon: 1, name: 'Scalding Faith', v: [16, 28], d: (v) => `Spray scalds for ${v} a second` },
   { id: 'tank', path: 'hose', max: 3, icon: 7, name: 'Overflow', v: [20, 40, 60], d: (v) => `+${v} max water` },
-  { id: 'spigot', path: 'hose', max: 2, icon: 17, name: 'Big Spigot', v: [40, 80], d: (v) => `Hose kills drop ${v}% more water, and it flies to you from farther` },
+  { id: 'spigot', path: 'hose', max: 2, icon: 17, name: 'Big Spigot', v: [40, 80], d: (v) => `Hose kills drop ${v}% more water` },
   { id: 'tailwind', path: 'air', max: 2, icon: 3, name: 'Tailwind Tithe', v: [25, 42], d: (v) => `Hovering uses ${v}% less water` },
   { id: 'gale', path: 'air', max: 2, icon: 2, name: 'Gale Stride', v: [20, 40], d: (v) => `Dash costs ${v}% less and goes farther` },
   { id: 'storm', path: 'air', max: 2, icon: 15, name: 'Eye of the Storm', v: [20, 32], d: (v) => `In the air: deal ${v}% more, take ${v}% less` },
-  { id: 'shock', path: 'air', max: 3, icon: 14, name: 'Aftershock', v: [35, 70, 105], d: (v) => `Dives hit ${v}% harder and wider. Any hard landing slams too` },
+  { id: 'shock', path: 'air', max: 3, icon: 14, name: 'Aftershock', v: [35, 70, 105], d: (v) => `Dives hit ${v}% harder. Hard landings slam too` },
   { id: 'slip', path: 'air', max: 2, icon: 16, name: 'Slipstream', v: [28, 48], d: (v) => `Dash through enemies to drench them and hit for ${v}` },
   { id: 'bedrock', path: 'body', max: 3, icon: 5, name: 'Bedrock Vigor', v: [25, 50, 75], d: (v) => `+${v} max HP` },
   { id: 'absolve', path: 'body', max: 2, icon: 6, name: 'Absolution', v: [30, 50], d: (v) => `Clearing a wave heals ${v} HP` },
   { id: 'boots', path: 'body', max: 2, icon: 18, name: 'Rubber Boots', v: [12, 20], d: (v) => `Take ${v}% less damage. Slag, slime and live floor can’t touch you` },
-  { id: 'wake', path: 'body', max: 2, icon: 4, name: 'Baptismal Wake', v: [30, 48], d: (v) => `Dashing sends out a wave that hits for ${v}, once a second` },
-  { id: 'backdraft', path: 'body', max: 2, icon: 20, name: 'Backdraft', v: [34, 54], d: (v) => `Dashing leaves an explosion behind you for ${v}, once a second` },
+  { id: 'wake', path: 'body', max: 2, icon: 4, name: 'Baptismal Wake', v: [30, 48], d: (v) => `Dashing sends out a wave that hits for ${v}` },
+  { id: 'backdraft', path: 'body', max: 2, icon: 20, name: 'Backdraft', v: [34, 54], d: (v) => `Dashing leaves an explosion for ${v}` },
   // the Council's own tricks. Each one joins the pool once its boss is beaten; `from` is the first act after that, `boss` lets repeat players have it earlier
-  { id: 'step', path: 'council', from: 5, boss: 'quake', max: 3, icon: 21, name: 'Loaded Step', v: [60, 100, 140], d: (v) => `Dashing plants a footprint, one a second. It erupts for ${v} and throws them into the air` },
-  { id: 'rack', path: 'council', from: 3, boss: 'slayer', max: 3, icon: 22, name: 'Rack ’Em', v: [55, 90, 125], d: (v) => `Every third blast breaks an eight ball. It hunts one enemy down for ${v}` },
-  { id: 'static', path: 'council', from: 6, boss: 'crackler', max: 3, icon: 23, name: 'Static Cling', v: [34, 58, 82], d: (v) => `Hosing a drenched enemy arcs to two others for ${v}, once a second` },
+  { id: 'step', path: 'council', from: 5, boss: 'quake', max: 3, icon: 21, name: 'Loaded Step', v: [60, 100, 140], d: (v) => `Dashing plants a footprint that erupts for ${v}` },
+  { id: 'rack', path: 'council', from: 3, boss: 'slayer', max: 3, icon: 22, name: 'Rack ’Em', v: [55, 90, 125], d: (v) => `Every third blast sends an eight ball for ${v}` },
+  { id: 'static', path: 'council', from: 6, boss: 'crackler', max: 3, icon: 23, name: 'Static Cling', v: [34, 58, 82], d: (v) => `Hosing a drenched enemy arcs to two others for ${v}` },
   { id: 'clap', path: 'council', from: 4, boss: 'ass', max: 3, icon: 24, name: 'Clap Back', v: [60, 110, 160], d: (v) => `Dash through an attack and the air claps back for ${v}` },
-  { id: 'thread', path: 'council', from: 7, boss: 'weaver', max: 3, icon: 25, name: 'Group Thread', v: [40, 65, 90], d: (v) => `Every third blast that catches a crowd strings it together for 5 seconds. What hurts one hurts the rest for ${v}%` } ];
+  { id: 'thread', path: 'council', from: 7, boss: 'weaver', max: 3, icon: 25, name: 'Group Thread', v: [40, 65, 90], d: (v) => `Every third blast ties a crowd together. They share ${v}% of the pain` } ];
 /** Has this trick been earned by act a? */
 /** You beat the whole council: their tricks are yours from the first benediction. */
 const beaten = () => !!G.roster?.open.has('weaver'); const may = (u, a) => !u.from || beaten() || a >= u.from || a >= 3 && !!G.roster?.open.has(u.boss);
