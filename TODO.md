@@ -2,10 +2,24 @@
 
 Things the game would be better with, that I can't make properly myself. Nothing here blocks playing. Drop files into `assets/` and tell me, or wire them up where noted.
 
+## Build tiers: 3, 5 and 10 (24 December)
+| Path | 3 | 5 | 10, the capstone |
+|---|---|---|---|
+| Blast | Chambered | Judgment | **Double Barrel**: every blast goes off twice |
+| Hose | Riptide | Deluge | **Main Line**: twice as thick, goes straight through people |
+| Air | Updraft | Thunderhead | **Stormborn**: lightning keeps striking while you're in the air |
+| Body | Second Wind | Communion | **Holy Shell**: a bubble takes one hit and bursts, back in 8 s |
+| Council | Quorum | **Borrowed Power**: your ally lends you a power | **Full House** |
+
+- 300 simulated runs per path: if you always take your path's card, the capstone comes around wave 12 or 13 of 38 (early Act 3), with time for a second one. Picking at random never gets one.
+- Council cards unlock act by act, so on a first run Full House comes around wave 33. On later runs, around wave 10. Council cards have three ranks now, because with two it stopped at exactly ten.
+- Bosses: a call takes at most 10% of a boss, 12% for two allies. While the clock is stopped a boss takes a quarter of what it's hit with, 4% of its health at most. The borrowed air beam counts as an ordinary hose against them.
+
 ## Decide next (big changes, nothing built yet)
 
 **1. Benedictions: fewer and heavier.** A full run hands out about 36 of the 56 ranks in the game, so by Act 5 everybody owns nearly everything and the choice stops mattering.
-- *A, my pick:* one after every second wave plus one per boss, about 20 a run. The waves in between pay suds and heal a little.
+- **Note, 24 December:** the capstones at 10 cards need the current number of cards, so A no longer fits as written. C is now my pick.
+- *A:* one after every second wave plus one per boss, about 20 a run. The waves in between pay suds and heal a little.
 - *B:* same number as now, but cap a run at 3 paths. The other two close when you commit.
 - *C:* leave the count, make rank II and III change how a card behaves instead of adding a percentage.
 
