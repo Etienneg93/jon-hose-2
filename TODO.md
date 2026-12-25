@@ -17,6 +17,8 @@ Things the game would be better with, that I can't make properly myself. Nothing
 
 ## Also on 24 December
 
+- **Benediction cards:** plain numbers again, no more "% of a Thug’s health". The first copy of a card just says what it does. Green shows up on an upgrade only: how much harder it hits, or before and after.
+
 - **Golden hydrant:** no halo while it is caked in sludge. It lights up when the hydrant is clean.
 
 - **Water bar was empty.** The fire marker added on the 24th shared an id with the bar, so the bar never filled. Fixed.

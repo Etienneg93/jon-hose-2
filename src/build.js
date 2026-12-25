@@ -6,39 +6,35 @@ export const PATHS = {
   air: { name: 'Air', col: '#cfe9ff', el: 3, per: 'hover costs 5% less', t3: ['Updraft', 'Kills made in the air give back 8 water'], t5: ['Thunderhead', 'Dives strike again with lightning, wider'], t10: ['Stormborn', 'Fly, and lightning strikes whoever is below'] },
   body: { name: 'Body', col: '#e0a040', el: 2, per: '+6 max HP', t3: ['Communion', 'Every kill heals 2 HP'], t5: ['Second Wind', 'Survive one killing blow per wave'], t10: ['Holy Shell', 'A bubble takes one hit for you, then bursts'] },
   council: { name: 'Council', col: '#c58aff', el: 0, per: 'your ally’s badge fills 4% faster', t3: ['Quorum', 'Your ally’s badge starts every wave a quarter full'], t5: ['Borrowed Power', 'Your ally lends you a power of their own while they’re out'], t10: ['Full House', 'Call two allies at once'] } };
-/** Damage means nothing without somebody to compare it to, so it is told as a share of the health of whoever this act is full of. */
-const FOES = [0, ['Thug', 62], ['Thug', 62], ['Mummy', 125], ['Digger', 120], ['Sparkplug', 58], ['Copypasta', 220]], who = () => FOES[G.world?.act] || FOES[1], share = (v) => Math.round(v / (who()[1] * (G.hpMul || 1)) * 100), foe = (v) => share(v) >= 100 ? `all of a ${who()[0]}’s health` : `${share(v)}% of a ${who()[0]}’s health`;
-/** What this card adds, what it adds it to, and where that leaves you. */
-const gain = (P, u, r) => { const v = u.v[r - 1], p = r > 1 ? u.v[r - 2] : 0, d = v - p, W = (n) => Math.round(n), chg = (f) => p ? `${f(p)} → ${f(v)}` : ''; if (u.k === 'foe') { const a = share(p), b = share(v); return { up: `+${Math.max(1, b - a)}%`, text: `of a ${who()[0]}’s health, ${u.t}`, from: p ? a >= 100 ? 'Already kills one outright. Now it hurts bigger ones too' : `${a}% → ${b >= 100 ? 'kills in one hit' : b + '%'}` : b >= 100 ? 'Kills one in one hit' : '' }; }
-  if (u.k === 'hp') return { up: `+${d}`, text: u.t, from: u.id === 'bedrock' ? `${W(P.maxHp)} → ${W(P.maxHp + d)}` : chg((n) => n) }; if (u.k === 'tank') return { up: `+${d}`, text: u.id === 'tank' ? u.t : 'water ' + u.t, from: u.id === 'tank' ? `${W(P.maxWater)} → ${W(P.maxWater + d)}` : `Your tank holds ${W(P.maxWater)}${p ? `. ${p} → ${v}` : ''}` };
-  if (u.k === 'both') { const [a, b] = u.t.split('|'); return { up: `+${d}%`, text: a, up2: `−${d}%`, text2: b, from: chg((n) => n + '%') }; } const m = u.k === 'cut' ? '−' : '+'; return { up: `${m}${d}%`, text: u.t, from: chg((n) => `${m}${n}%`) }; };
+/** What a card adds to one you already have. The first copy just says what it does. Damage is told as how much harder it hits, everything else as before and after. */
+const gain = (u, r) => { if (r < 2) return ''; const v = u.v[r - 1], p = u.v[r - 2]; return u.k === 'dmg' ? `+${Math.round((v / p - 1) * 100)}% damage` : `${p}${u.k === '%' ? '%' : ''} → ${v}${u.k}`; };
 export const UPS = [
-  { id: 'sermon', k: 'up', t: 'blast damage, and more reach', path: 'blast', max: 3, icon: 10, name: 'Pressure Sermon', v: [12, 24, 36], d: (v) => `Blast hits ${v}% harder and reaches farther` },
-  { id: 'sponge', k: 'cut', t: 'water per blast', path: 'blast', max: 3, icon: 13, name: 'Loaded Sponge', v: [10, 18, 26], d: (v) => `Blast costs ${v}% less water` },
-  { id: 'slide', k: 'up', t: 'blast knockback, and a wider cone', path: 'blast', max: 2, icon: 11, name: 'Landslide', v: [30, 60], d: (v) => `Blast cone is wider and throws enemies ${v}% farther` },
-  { id: 'valve', k: 'tank', t: 'back when a blast kills somebody', path: 'blast', max: 2, icon: 12, name: 'Backdraft Valve', v: [7, 12], d: (v) => `A blast that kills gives back ${v} water` },
-  { id: 'lance', k: 'foe', t: 'from a piercing lance fired with every blast', path: 'blast', max: 2, icon: 19, name: 'Hydro Lance', v: [24, 38], d: (v) => `Blast also fires a piercing lance for ${foe(v)}` },
-  { id: 'nozzle', k: 'up', t: 'spray damage', path: 'hose', max: 3, icon: 8, name: 'Anointed Nozzle', v: [15, 30, 45], d: (v) => `Spray hits ${v}% harder` },
-  { id: 'split', k: 'up', t: 'of your spray’s damage also hits a second enemy', path: 'hose', max: 2, icon: 0, name: 'Split Stream', v: [30, 50], d: (v) => `Spray arcs to a nearby enemy for ${v}% damage` },
-  { id: 'scald', k: 'foe', t: 'every second you keep the spray on them', path: 'hose', max: 2, icon: 1, name: 'Scalding Faith', v: [16, 28], d: (v) => `Spray scalds for ${foe(v)} every second` },
-  { id: 'tank', k: 'tank', t: 'max water', path: 'hose', max: 3, icon: 7, name: 'Overflow', v: [20, 40, 60], d: (v) => `+${v} max water` },
-  { id: 'spigot', k: 'up', t: 'water dropped by hose kills', path: 'hose', max: 2, icon: 17, name: 'Big Spigot', v: [40, 80], d: (v) => `Hose kills drop ${v}% more water` },
-  { id: 'tailwind', k: 'cut', t: 'water while hovering', path: 'air', max: 2, icon: 3, name: 'Tailwind Tithe', v: [25, 42], d: (v) => `Hovering uses ${v}% less water` },
-  { id: 'gale', k: 'cut', t: 'water per dash, and it goes farther', path: 'air', max: 2, icon: 2, name: 'Gale Stride', v: [20, 40], d: (v) => `Dash costs ${v}% less and goes farther` },
-  { id: 'storm', k: 'both', t: 'damage dealt|damage taken, while you’re in the air', path: 'air', max: 2, icon: 15, name: 'Eye of the Storm', v: [20, 32], d: (v) => `In the air: deal ${v}% more, take ${v}% less` },
-  { id: 'shock', k: 'up', t: 'dive damage. Hard landings slam too', path: 'air', max: 3, icon: 14, name: 'Aftershock', v: [35, 70, 105], d: (v) => `Dives hit ${v}% harder. Hard landings slam too` },
-  { id: 'slip', k: 'foe', t: 'when you dash through somebody. Soaks them too', path: 'air', max: 2, icon: 16, name: 'Slipstream', v: [28, 48], d: (v) => `Dash through enemies to drench them and take ${foe(v)}` },
-  { id: 'bedrock', k: 'hp', t: 'max HP', path: 'body', max: 3, icon: 5, name: 'Bedrock Vigor', v: [25, 50, 75], d: (v) => `+${v} max HP` },
-  { id: 'absolve', k: 'hp', t: 'healed every time you clear a wave', path: 'body', max: 2, icon: 6, name: 'Absolution', v: [30, 50], d: (v) => `Clearing a wave heals ${v} HP` },
-  { id: 'boots', k: 'cut', t: 'damage taken. Slag, slime and live floor can’t touch you', path: 'body', max: 2, icon: 18, name: 'Rubber Boots', v: [12, 20], d: (v) => `Take ${v}% less damage. Slag, slime and live floor can’t touch you` },
-  { id: 'wake', k: 'foe', t: 'from a wave behind every dash', path: 'body', max: 2, icon: 4, name: 'Baptismal Wake', v: [30, 48], d: (v) => `Dashing sends out a wave that takes ${foe(v)}` },
-  { id: 'backdraft', k: 'foe', t: 'from an explosion behind every dash', path: 'body', max: 2, icon: 20, name: 'Backdraft', v: [34, 54], d: (v) => `Dashing leaves an explosion that takes ${foe(v)}` },
+  { id: 'sermon', k: '%', path: 'blast', max: 3, icon: 10, name: 'Pressure Sermon', v: [12, 24, 36], d: (v) => `Blast hits ${v}% harder and reaches farther` },
+  { id: 'sponge', k: '%', path: 'blast', max: 3, icon: 13, name: 'Loaded Sponge', v: [10, 18, 26], d: (v) => `Blast costs ${v}% less water` },
+  { id: 'slide', k: '%', path: 'blast', max: 2, icon: 11, name: 'Landslide', v: [30, 60], d: (v) => `Blast cone is wider and throws enemies ${v}% farther` },
+  { id: 'valve', k: ' water', path: 'blast', max: 2, icon: 12, name: 'Backdraft Valve', v: [7, 12], d: (v) => `A blast that kills gives back ${v} water` },
+  { id: 'lance', k: 'dmg', path: 'blast', max: 2, icon: 19, name: 'Hydro Lance', v: [24, 38], d: (v) => `Blast also fires a piercing lance for ${v} damage` },
+  { id: 'nozzle', k: '%', path: 'hose', max: 3, icon: 8, name: 'Anointed Nozzle', v: [15, 30, 45], d: (v) => `Spray hits ${v}% harder` },
+  { id: 'split', k: '%', path: 'hose', max: 2, icon: 0, name: 'Split Stream', v: [30, 50], d: (v) => `Spray arcs to a nearby enemy for ${v}% damage` },
+  { id: 'scald', k: 'dmg', path: 'hose', max: 2, icon: 1, name: 'Scalding Faith', v: [16, 28], d: (v) => `Spray scalds for ${v} damage every second` },
+  { id: 'tank', k: ' water', path: 'hose', max: 3, icon: 7, name: 'Overflow', v: [20, 40, 60], d: (v) => `+${v} max water` },
+  { id: 'spigot', k: '%', path: 'hose', max: 2, icon: 17, name: 'Big Spigot', v: [40, 80], d: (v) => `Hose kills drop ${v}% more water` },
+  { id: 'tailwind', k: '%', path: 'air', max: 2, icon: 3, name: 'Tailwind Tithe', v: [25, 42], d: (v) => `Hovering uses ${v}% less water` },
+  { id: 'gale', k: '%', path: 'air', max: 2, icon: 2, name: 'Gale Stride', v: [20, 40], d: (v) => `Dash costs ${v}% less and goes farther` },
+  { id: 'storm', k: '%', path: 'air', max: 2, icon: 15, name: 'Eye of the Storm', v: [20, 32], d: (v) => `In the air: deal ${v}% more, take ${v}% less` },
+  { id: 'shock', k: '%', path: 'air', max: 3, icon: 14, name: 'Aftershock', v: [35, 70, 105], d: (v) => `Dives hit ${v}% harder. Hard landings slam too` },
+  { id: 'slip', k: 'dmg', path: 'air', max: 2, icon: 16, name: 'Slipstream', v: [28, 48], d: (v) => `Dash through enemies to drench them and deal ${v} damage` },
+  { id: 'bedrock', k: ' HP', path: 'body', max: 3, icon: 5, name: 'Bedrock Vigor', v: [25, 50, 75], d: (v) => `+${v} max HP` },
+  { id: 'absolve', k: ' HP', path: 'body', max: 2, icon: 6, name: 'Absolution', v: [30, 50], d: (v) => `Clearing a wave heals ${v} HP` },
+  { id: 'boots', k: '%', path: 'body', max: 2, icon: 18, name: 'Rubber Boots', v: [12, 20], d: (v) => `Take ${v}% less damage. Slag, slime and live floor can’t touch you` },
+  { id: 'wake', k: 'dmg', path: 'body', max: 2, icon: 4, name: 'Baptismal Wake', v: [30, 48], d: (v) => `Dashing sends out a wave that deals ${v} damage` },
+  { id: 'backdraft', k: 'dmg', path: 'body', max: 2, icon: 20, name: 'Backdraft', v: [34, 54], d: (v) => `Dashing leaves an explosion that deals ${v} damage` },
   // the Council's own tricks. Each one joins the pool once its boss is beaten; `from` is the first act after that, `boss` lets repeat players have it earlier
-  { id: 'step', k: 'foe', t: 'when the footprint your dash plants erupts', path: 'council', from: 5, boss: 'quake', max: 3, icon: 21, name: 'Loaded Step', v: [60, 100, 140], d: (v) => `Dashing plants a footprint that erupts and takes ${foe(v)}` },
-  { id: 'rack', k: 'foe', t: 'from an eight ball on every third blast', path: 'council', from: 3, boss: 'slayer', max: 3, icon: 22, name: 'Rack ’Em', v: [55, 90, 125], d: (v) => `Every third blast sends an eight ball that takes ${foe(v)}` },
-  { id: 'static', k: 'foe', t: 'to two others when you hose somebody drenched', path: 'council', from: 6, boss: 'crackler', max: 3, icon: 23, name: 'Static Cling', v: [34, 58, 82], d: (v) => `Hosing a drenched enemy arcs to two others for ${foe(v)}` },
-  { id: 'clap', k: 'foe', t: 'back when you dash through an attack', path: 'council', from: 4, boss: 'ass', max: 3, icon: 24, name: 'Clap Back', v: [60, 110, 160], d: (v) => `Dash through an attack and the air claps back for ${foe(v)}` },
-  { id: 'thread', k: 'up', t: 'of the pain shared by a crowd you tie up every third blast', path: 'council', from: 7, boss: 'weaver', max: 3, icon: 25, name: 'Group Thread', v: [40, 65, 90], d: (v) => `Every third blast ties a crowd together. They share ${v}% of the pain` } ];
+  { id: 'step', k: 'dmg', path: 'council', from: 5, boss: 'quake', max: 3, icon: 21, name: 'Loaded Step', v: [60, 100, 140], d: (v) => `Dashing plants a footprint that erupts and deals ${v} damage` },
+  { id: 'rack', k: 'dmg', path: 'council', from: 3, boss: 'slayer', max: 3, icon: 22, name: 'Rack ’Em', v: [55, 90, 125], d: (v) => `Every third blast sends an eight ball that deals ${v} damage` },
+  { id: 'static', k: 'dmg', path: 'council', from: 6, boss: 'crackler', max: 3, icon: 23, name: 'Static Cling', v: [34, 58, 82], d: (v) => `Hosing a drenched enemy arcs to two others for ${v} damage` },
+  { id: 'clap', k: 'dmg', path: 'council', from: 4, boss: 'ass', max: 3, icon: 24, name: 'Clap Back', v: [60, 110, 160], d: (v) => `Dash through an attack and the air claps back for ${v} damage` },
+  { id: 'thread', k: '%', path: 'council', from: 7, boss: 'weaver', max: 3, icon: 25, name: 'Group Thread', v: [40, 65, 90], d: (v) => `Every third blast ties a crowd together. They share ${v}% of the pain` } ];
 /** Has this trick been earned by act a? */
 /** You beat the whole council: their tricks are yours from the first benediction. */
 const beaten = () => !!G.roster?.open.has('weaver'); const may = (u, a) => !u.from || beaten() || a >= u.from || a >= 3 && !!G.roster?.open.has(u.boss);
@@ -55,7 +51,7 @@ export const grant = (P, id) => { P.up[id] = (P.up[id] || 0) + 1; recalc(P); };
 /** The reward that opens at card n, and the next one still ahead. */
 export const TIERS = [3, 5, 10], tierAt = (p, n) => p['t' + n] || null, ahead = (p, n) => { const t = TIERS.find((q) => n < q); return t ? [t, p['t' + t]] : null; };
 /** What the card for the next rank says, including what it does for the path. */
-export const card = (P, u) => { const r = (P.up[u.id] || 0) + 1, p = PATHS[u.path], n = P.path[u.path] + 1, hit = tierAt(p, n), next = ahead(p, n); return { id: u.id, icon: u.icon, col: p.col, el: p.el, path: p.name, n, name: u.name + (u.max > 1 ? ' ' + ROMAN[r] : ''), desc: u.d(u.v[r - 1]), gain: gain(P, u, r), hot: !!hit, cap: n === 10, foot: hit ? `${n === 10 ? 'Capstone' : 'Unlocks'} <b>${hit[0]}</b>. ${hit[1]}` : next ? `${p.name} ${n} of ${next[0]} to <b>${next[1][0]}</b>` : `Also ${p.per}` }; };
+export const card = (P, u) => { const r = (P.up[u.id] || 0) + 1, p = PATHS[u.path], n = P.path[u.path] + 1, hit = tierAt(p, n), next = ahead(p, n); return { id: u.id, icon: u.icon, col: p.col, el: p.el, path: p.name, n, name: u.name + (u.max > 1 ? ' ' + ROMAN[r] : ''), desc: u.d(u.v[r - 1]), gain: gain(u, r), hot: !!hit, cap: n === 10, foot: hit ? `${n === 10 ? 'Capstone' : 'Unlocks'} <b>${hit[0]}</b>. ${hit[1]}` : next ? `${p.name} ${n} of ${next[0]} to <b>${next[1][0]}</b>` : `Also ${p.per}` }; };
 /** Past five cards the path you are building stops being handed to you every time, so ten is something you get to in Act 3 or 4. */
 const FEED = 0.4;
 /** Three cards: one feeds the path you are building, and never three from the same path. */
