@@ -70,3 +70,9 @@
 @media (max-width:1180px){.rs .ml{font-size:14px;line-height:1.12}.rs .ml b{font-size:16px}.rs{padding-left:46px}#pause>.pn{grid-template-columns:190px minmax(0,1fr)}#pr{padding-left:24px}#pr h2{font-size:32px}#pr button{font-size:18px}#pr button.on::after{width:16px}}
 @media (max-width:900px){#pause>.pn{display:block;min-height:0}#pr{padding:20px 24px 4px;flex-direction:row;flex-wrap:wrap;gap:2px 18px}#pr h2,#pr .sp,#pr button.on::after{display:none}#pr button.on{color:#ffd66e}#pause .fc{margin:10px 14px 16px;padding:16px;overflow-x:auto}#bs{min-width:860px}}
 @media (prefers-reduced-motion:reduce){.rs.in *,.rs .lq::after{animation:none!important}}
+
+/* the newer-version notice: a strip across the top, in a row of its own */
+#pause .pn>#upd{grid-column:1/-1;grid-row:1;justify-self:stretch;height:auto;margin:15px 22px -13px 24px;position:relative}
+#pause .pn:has(>#upd:not([hidden])){grid-template-rows:auto minmax(0,1fr)}
+@media (max-width:900px){#pause .pn>#upd{display:block;width:calc(100% - 40px);margin:18px 20px 0}}
+#pause .pn>#upd[hidden]{display:none}
