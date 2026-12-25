@@ -17,6 +17,7 @@ Things the game would be better with, that I can't make properly myself. Nothing
 
 ## Also on 24 December
 
+- **The Memeweaver as an ally, rebuilt** (Etienne, 25 December: "he needs an ability of father jon's caliber"). `src/marionette.js`, numbers in `SHOW`. Up to 14 enemies go on strings and dance in a line for about 9 seconds, and can't attack. Every blast is nearly free and brings one of his giant hands down where Jon aims; he picks a target himself after 1.7 seconds without one. At the end he claps the whole lot between both hands. A boss is tied up for 6 seconds, as long as Father Jon's Cooldown, and loses 3 to 6.5%. Against eight tough enemies with Jon standing still: 74% of their health.
 - Mouse leaving the window (Firefox): the game grabs it again if it slips out, never gives up asking, and shows "Click to grab the mouse" when it doesn't have it.
 - **Countdowns ran on frames, not time** (found 25 December). On a 144 Hz screen they went 2.4 times too fast: the quiz clock, the burning car's damage, reinforcements in the hold-out waves, the dummy's alarm and serve. All on real time now (`G.fdt`).
 - **The dummy's alarm is slower** (Etienne). The warning lasts 1.2 s instead of 0.9, and the wall moves at 8.5 m/s instead of 10.5.

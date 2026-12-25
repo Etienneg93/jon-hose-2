@@ -50,6 +50,7 @@ Controller buttons can be changed under Controls, on the start screen or while p
 - `src/noodle.js`: spaghetti strands, and the form Copypasta fills up when he copies somebody.
 - `src/cheeks.js`: Ass Man's air: domes, prints in the floor, the dash and the scorch marks.
 - `src/needle.js`: the needle the Memeweaver sews the stage with.
+- `src/marionette.js`: the Memeweaver as an ally: dancers on strings, his two hands, the clap
 - `src/keep.js`: keeps shaders once they're built, and has the common ones ready early.
 - `src/slimak.js`: Slimak the snail as an ally: slimes everybody, then rolls through them. Blast him to speed him up.
 - `src/extras.js`: Hósi Slimak and his snail (knocked loose it sneaks off up a wall; catch it to unlock it), Burrito Jon, the DJ, the Chief of AI.
