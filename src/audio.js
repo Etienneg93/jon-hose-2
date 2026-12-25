@@ -1,6 +1,6 @@
 // Everything except the music is synthesised, so there is nothing to license and every sound can react to pressure and speed.
 import { clamp, rnd } from './util.js';
-let C, out, mus, musF, sfx, nb; const loops = {}, tracks = {}; let cur = null; export const vol = { music: 0.55, sfx: 0.9 };
+let C, out, mus, musF, sfx, nb; const loops = {}, tracks = {}; let cur = null; export const vol = { music: 0.47, sfx: 0.9 };
 /** Water is thousands of tiny ringing bubbles over a soft rush, not hiss. Rendered once into a seamless loop. */
 export function waterLoop(rate, dur, { bubbles = 420, lo = 320, hi = 2300, bed = 0.3, cut = 900 } = {}) { const n = Math.floor(rate * dur), d = new Float32Array(n); let a = 0, b = 0, seed = 9; const r = () => (seed = seed * 16807 % 2147483647) / 2147483647; const k = 1 - Math.exp(-6.283 * cut / rate); for (let i = 0; i < n; i++) { a += k * ((r() * 2 - 1) - a); b += k * (a - b); const w = i / n * 6.283; d[i] = b * bed * 2.2 * (0.75 + 0.25 * Math.sin(w * 7 + Math.sin(w * 3) * 2)); }
   for (let q = 0; q < bubbles * dur; q++) { const f = lo * (hi / lo) ** (r() ** 1.4), len = Math.floor(rate * (0.012 + 26 / f * (0.6 + r()))), at = Math.floor(r() * n), g = 0.16 * (0.3 + r() * 0.7) * (lo / f) ** 0.45, up = 0.25 + r() * 0.9; let ph = 0; for (let i = 0; i < len; i++) { const t = i / len; ph += 6.283 * f * (1 + up * t * t) / rate; d[(at + i) % n] += Math.sin(ph) * g * Math.min(1, i / 24) * Math.exp(-4.6 * t); } } let m = 0; for (const v of d) m = Math.max(m, Math.abs(v)); for (let i = 0; i < n; i++) d[i] *= 0.9 / m; return d; }
