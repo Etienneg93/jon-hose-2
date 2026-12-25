@@ -17,6 +17,9 @@ Things the game would be better with, that I can't make properly myself. Nothing
 
 ## Also on 24 December
 
+- **Countdowns ran on frames, not time** (found 25 December). On a 144 Hz screen they went 2.4 times too fast: the quiz clock, the burning car's damage, reinforcements in the hold-out waves, the dummy's alarm and serve. All on real time now (`G.fdt`).
+- **The dummy's alarm is slower** (Etienne). The warning lasts 1.2 s instead of 0.9, and the wall moves at 8.5 m/s instead of 10.5.
+
 - **Ass Man, 25 December, round 3.** Effects of his own (`src/cheeks.js`): a dome of air off every clap, a shell of air in front of his dash, scorched floor under the laser, and a print of both cheeks where he lands. His shockwaves lift the ground like The Quakewalker's. Fewer dodges, measured with a Jon who runs in circles and never dodges: first phase 21 hits a minute before, 14 now (the others: 8 to 11). Second 11, now 8. Third 19, now 18. One bidet at a time, a shorter toilet jet, longer breaks, less wind.
 
 - **The Memeweaver, 25 December, round 2.** The notifications are gone. Instead a needle sews a line of stitches through where you're heading (`src/needle.js`). As long as he has a hand up, nothing gets to his face: an ally's hit is taken by a hand that blocks for him, and one call is worth about one hand. The returned eight ball goes back to the puppet Slayer and cuts a thread (this replaces "Corner Pocket brings the Memeweaver down"). In the second phase his hands fight whenever nobody is on strings. The first ally you call wakes the nearest hydrant, once per fight.
@@ -121,6 +124,12 @@ Things the game would be better with, that I can't make properly myself. Nothing
 ## Next up
 
 - **Act 4 to Act 5 transition needs work** (Etienne, 25 December).
+
+## Etienne's ideas, 25 December (nothing built yet)
+
+- **Three more allies**, to make it a round 20. There are 17 now.
+- **A bonus stage** for cleaning every hydrant, or for washing 100% of the floor.
+- No cuts planned.
 
 ## Idea to try: benedictions that change how you play (Etienne, 25 December)
 
