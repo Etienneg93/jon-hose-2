@@ -16,6 +16,8 @@ Things the game would be better with, that I can't make properly myself. Nothing
 - Bosses: from the call until the borrowed powers wear off, a boss loses at most 10% of its health to one ally and 20% to a pair, Jon's own hits included (`tame` in `src/summon.js`). Measured on the Slayer with a bot that never misses: Ass Man 8%, Father Jon 5%, Ass Man and Father Jon 20%. Jon alone does about 9% in the same 22 seconds, so on a boss one ally is mostly a breather.
 
 ## Also on 24 December
+- **High scores, 25 December:** name and "Post score" at the end of a finished run, and a Scores tab on the title screen. **To do (Etienne):** deploy the shared board, two commands in `scores/README.md`, then its address goes in `BOARD` in `src/scores.js`. Until then scores stay on each device.
+- **Claws Out (Catienne's borrowed power), 25 December:** a dash at somebody is a pounce now, and it jumps to the next one by itself, up to five slashes, each for just over half of a normal enemy's health. Numbers in `POUNCE` in `src/gift.js`.
 - **Last bow, 25 December:** all seventeen allies have a place on stage if you've unlocked them (`WINGS` in `src/travel.js`). Bjarki, Jónus, DJ Molex, The Dummy and Slimak were missing. Music starts 15% quieter.
 - **Memeweaver's hands, 25 December:** each hand has a bar with three notches. Every third knocks it out and brings his face down. When all three are gone the hand is dragged off for good, and so are its slams, sweeps and claps. `LIVES` in `src/weaver.js`.
 - **Ally badge in boss fights, 25 December:** allies no longer charge the next call themselves. Hits on a boss who can't be hurt charged it too, which is why the Memeweaver filled it every eight seconds.

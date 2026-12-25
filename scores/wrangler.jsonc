@@ -1,0 +1,7 @@
+{
+  "name": "jon-hose-scores",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  // No database_id on purpose: the first deploy makes the database.
+  "d1_databases": [{ "binding": "DB", "database_name": "jon-hose-scores" }]
+}
