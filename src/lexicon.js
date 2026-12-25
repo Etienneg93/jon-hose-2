@@ -31,7 +31,7 @@ const DOES = {
   spark: 'They stand around you and run live wires to each other. On its own, one pegs a wire into the ground.',
   coil: 'Sends lightning walking down the street in a straight line. When it shorts out, everybody near it gets some.',
   dj: 'Never leaves the deck. He keeps turning it up, and the whole room gets faster. Blast him and it goes down.',
-  pasta: 'Copies the toughest one in the room. If he’s alone, he copies himself.',
+  pasta: 'Throws a noodle at somebody, and a second one fills up with spaghetti next to him. Alone, he makes another of himself.',
   bait: 'All you see is some free water. Walk up to it and it bites.',
   chief: 'Turns his friends gold. When the crown’s on the floor, he only cares about the crown.',
   gold: 'Bigger, tougher and worth more. It finishes every attack it starts, and the hose alone won’t slow it down.',

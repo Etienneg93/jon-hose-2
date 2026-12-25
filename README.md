@@ -47,6 +47,7 @@ Controller buttons can be changed under Controls, on the start screen or while p
 - `src/climb.js`: Act 2 to 3: the climb through the notices, the gate crash, and what the Slayer points at.
 - `src/shock.js`: rings that follow a landing, and the moment they wait before they go.
 - `src/ripple.js`: The Quakewalker's waves, which lift a ring of the real floor as they pass.
+- `src/noodle.js`: spaghetti strands, and the form Copypasta fills up when he copies somebody.
 - `src/slimak.js`: Slimak the snail as an ally: slimes everybody, then rolls through them. Blast him to speed him up.
 - `src/extras.js`: Hósi Slimak and his snail (knocked loose it sneaks off up a wall; catch it to unlock it), Burrito Jon, the DJ, the Chief of AI.
 - `src/cast.js`: Garbage Ass, Jónus, the Potato, Evil Hósi, the Chinman, Gobblivion. Models in `sculpt/cast.mjs`.

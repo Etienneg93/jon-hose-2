@@ -17,6 +17,9 @@ Things the game would be better with, that I can't make properly myself. Nothing
 
 ## Also on 24 December
 
+- **Copypasta clones for real** (Etienne, 25 December). He throws a noodle at an enemy within 19 m, and an outline next to him fills with spaghetti from the feet up (4 to 6 seconds), then turns into a regular enemy at full health, never gold or platinum. Alone, he makes another Copypasta. No limit on how many in total. Limits at any moment: 11 enemies on the field (6 in the Memeweaver fight), two copies being filled, four Copypastas. 9 to 12 seconds between copies, 13 to 17 before a new Copypasta makes its first. Hosing the copy lowers it again. Soaking, launching or killing him drops it. Clones give no suds. `src/noodle.js`, `src/loom.js`.
+- **The Neighbor's wave** played the tutorial's success jingle when you dashed through it in a fight. Now it's a whoosh.
+
 - **The Quakewalker's waves lift the ground** (Etienne, 25 December: "should ripple the ground, give it bit more oomph"). `src/ripple.js`. A real ring of the floor rises, cracks open and drops, with two smaller ripples behind it. Stomps, leaps, his entrance and his phase change all do it, and so do the ally's stomps and the puppet in Act 6. Damage, speed and timing are unchanged.
 
 - **Ass Man nerf** (Etienne, 25 December: "a lot of getting hit for high damage especially in the last phase", and the ground attacks are hard to see). About a quarter less damage across the board (`DMG` in `src/assman.js`). Last phase: longer pauses, longer wind-ups, four storm rings instead of five, one shockwave after the butt drop instead of two, he's always winded after it, and half the wind.
