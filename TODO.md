@@ -17,6 +17,8 @@ Things the game would be better with, that I can't make properly myself. Nothing
 
 ## Also on 24 December
 
+- **Golden hydrant:** no halo while it is caked in sludge. It lights up when the hydrant is clean.
+
 - **Water bar was empty.** The fire marker added on the 24th shared an id with the bar, so the bar never filled. Fixed.
 - **High scores, 25 December:** name and "Post score" at the end of a finished run, and a Scores tab on the title screen. **To do (Etienne):** deploy the shared board, two commands in `scores/README.md`, then its address goes in `BOARD` in `src/scores.js`. Until then scores stay on each device.
 - **Claws Out (Catienne's borrowed power), 25 December:** a dash at somebody is a pounce now, and it jumps to the next one by itself, up to five slashes, each for just over half of a normal enemy's health. Numbers in `POUNCE` in `src/gift.js`.
