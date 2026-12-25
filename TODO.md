@@ -17,6 +17,8 @@ Things the game would be better with, that I can't make properly myself. Nothing
 
 ## Also on 24 December
 
+- **The Quakewalker's waves lift the ground** (Etienne, 25 December: "should ripple the ground, give it bit more oomph"). `src/ripple.js`. A real ring of the floor rises, cracks open and drops, with two smaller ripples behind it. Stomps, leaps, his entrance and his phase change all do it, and so do the ally's stomps and the puppet in Act 6. Damage, speed and timing are unchanged.
+
 - **Ass Man nerf** (Etienne, 25 December: "a lot of getting hit for high damage especially in the last phase", and the ground attacks are hard to see). About a quarter less damage across the board (`DMG` in `src/assman.js`). Last phase: longer pauses, longer wind-ups, four storm rings instead of five, one shockwave after the butt drop instead of two, he's always winded after it, and half the wind.
 - **Clearer warnings:** a mark follows you from the moment he jumps, amber, then red where he'll land. His rings are red-orange instead of gold. Shockwaves from every boss now stand up off the ground, and his lanes have raised edges.
 - **Ass Man's last words** only point to The Quakewalker. Jon asks "How do I get to him?".
