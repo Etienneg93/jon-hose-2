@@ -17,6 +17,8 @@ Things the game would be better with, that I can't make properly myself. Nothing
 
 ## Also on 24 December
 
+- **Ass Man:** once the fight starts, Mario watches from his cloud out past the edge. He used to hang over the middle of the plaza.
+
 - **Father Jon's Cooldown:** damage goes in while time is stopped (Etienne, 25 December: "so you know when to stop spraying"). Everybody you hit shows a health bar. At zero they say DONE and go pale, and they all go down together when time starts. Gold and platinum now take every hit; before, a whole stop's worth of spray counted as one hit and was capped at 45% of their health. Also fixed: bubbles and puppet strings stopped working after a time stop.
 
 - **Enemies page** in both menus: everybody you have met, act by act. A portrait of the real model, what they do, what to do about it, what gold changes, and how many you have washed. "?" for the ones you haven't met; later acts aren't listed until you get there. Bosses, gold, platinum and puppets are in it too. New files: `src/lexicon.js`, `src/lexicon.css`, `assets/e_*.webp`, `assets/faces.webp`.
