@@ -17,6 +17,8 @@ Things the game would be better with, that I can't make properly myself. Nothing
 
 ## Also on 24 December
 
+- **Corner Pocket on The Slayer:** 150 damage (was 520) and 7 seconds on the floor (was 4.6). Etienne: "the stun is the reward". `POCKET` in `src/slayer.js`.
+
 - **Ass Man:** once the fight starts, Mario watches from his cloud out past the edge. He used to hang over the middle of the plaza.
 
 - **Father Jon's Cooldown:** damage goes in while time is stopped (Etienne, 25 December: "so you know when to stop spraying"). Everybody you hit shows a health bar. At zero they say DONE and go pale, and they all go down together when time starts. Gold and platinum now take every hit; before, a whole stop's worth of spray counted as one hit and was capped at 45% of their health. Also fixed: bubbles and puppet strings stopped working after a time stop.
