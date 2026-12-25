@@ -17,6 +17,7 @@ Things the game would be better with, that I can't make properly myself. Nothing
 
 ## Also on 24 December
 
+- Mouse leaving the window (Firefox): the game grabs it again if it slips out, never gives up asking, and shows "Click to grab the mouse" when it doesn't have it.
 - **Countdowns ran on frames, not time** (found 25 December). On a 144 Hz screen they went 2.4 times too fast: the quiz clock, the burning car's damage, reinforcements in the hold-out waves, the dummy's alarm and serve. All on real time now (`G.fdt`).
 - **The dummy's alarm is slower** (Etienne). The warning lasts 1.2 s instead of 0.9, and the wall moves at 8.5 m/s instead of 10.5.
 
