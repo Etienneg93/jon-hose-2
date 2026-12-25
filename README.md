@@ -48,6 +48,7 @@ Controller buttons can be changed under Controls, on the start screen or while p
 - `src/shock.js`: rings that follow a landing, and the moment they wait before they go.
 - `src/ripple.js`: The Quakewalker's waves, which lift a ring of the real floor as they pass.
 - `src/noodle.js`: spaghetti strands, and the form Copypasta fills up when he copies somebody.
+- `src/cheeks.js`: Ass Man's air: domes, prints in the floor, the dash and the scorch marks.
 - `src/needle.js`: the needle the Memeweaver sews the stage with.
 - `src/keep.js`: keeps shaders once they're built, and has the common ones ready early.
 - `src/slimak.js`: Slimak the snail as an ally: slimes everybody, then rolls through them. Blast him to speed him up.
