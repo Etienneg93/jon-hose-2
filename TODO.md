@@ -17,6 +17,8 @@ Things the game would be better with, that I can't make properly myself. Nothing
 
 ## Also on 24 December
 
+- **The Hydrantagonist is in the bestiary** (Etienne, 25 December: the name stays). Act 6, next to The Memeweaver. It shows up once you've met him, and counts how many times you've cut him loose.
+
 - **Copypasta clones for real** (Etienne, 25 December). He throws a noodle at an enemy within 19 m, and an outline next to him fills with spaghetti from the feet up (4 to 6 seconds), then turns into a regular enemy at full health, never gold or platinum. Alone, he makes another Copypasta. No limit on how many in total. Limits at any moment: 11 enemies on the field (6 in the Memeweaver fight), two copies being filled, four Copypastas. 9 to 12 seconds between copies, 13 to 17 before a new Copypasta makes its first. Hosing the copy lowers it again. Soaking, launching or killing him drops it. Clones give no suds, but drop health and water like anybody else. `src/noodle.js`, `src/loom.js`.
 - **The Neighbor's wave** played the tutorial's success jingle when you dashed through it in a fight. Now it's a whoosh.
 

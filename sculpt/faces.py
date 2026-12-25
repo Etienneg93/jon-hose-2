@@ -4,7 +4,7 @@ bulwark=(130,62,62),fan=(125,88,52),fuse=(135,135,102),tater=(140,100,78),burrit
 mummy=(138,90,68),trash=(130,155,118),gasbag=(130,128,112),bidet=(118,150,112),assman=(105,75,60),
 digger=(142,95,75),rubbler=(120,65,66),chin=(128,58,50),stalker=(135,115,50),hosi=(142,72,55),quake=(130,45,46),
 spark=(130,110,80),coil=(128,60,58),dj=(150,90,72),crackler=(135,45,45),
-pasta=(140,65,48),bait=(135,150,115),chief=(135,58,46),weaver=(146,70,62),gold=(140,65,50),plat=(105,140,62),str=(115,130,92))
+pasta=(140,65,48),bait=(135,150,115),chief=(135,58,46),weaver=(146,70,62),gold=(140,65,50),plat=(105,140,62),str=(115,130,92),hydmon=(140,72,58))
 T=144; C=6; ks=list(B); S=Image.new('RGBA',(T*C,T*((len(ks)+C-1)//C)))
 for i,k in enumerate(ks):
     im=Image.open(f'/tmp/lex/{k}.png').convert('RGBA'); x,y,h=[v*4 for v in B[k]]; f=Image.new('RGBA',(2*h,2*h)); f.paste(im,(h-x,h-y)); f=f.resize((T,T),Image.LANCZOS); S.paste(f,(i%C*T,i//C*T))
