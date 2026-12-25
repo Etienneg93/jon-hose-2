@@ -66,6 +66,35 @@ Things the game would be better with, that I can't make properly myself. Nothing
 
 **6. Allies: built on 24 December.** Every ally now lends Jon something while they are out (`src/gift.js`), and fewer of them clear the screen alone. Share of a 14-strong Act 4 crowd's health each one takes with Jon standing still: Dummy 84%, Beggo 79%, Bjarki 75%, Slayer 74%, DJ Molex 74%, Crackler 70%, Memeweaver 68%, Cloud 60%, Quakewalker 59%, Catienne 58%, Gary 57%, Gobbi 55%, Ass Man 48%, Jónus 47%, Mario 22%, Father Jon 2% (he stops time instead). Still open: which of these feel too strong or too weak in real play.
 
+## Down the line: co-op arena (idea agreed 25 December, nothing built)
+Two Jons online, endless waves on one map, no story. Starts after the single-player game is finished.
+
+**The first version**
+- One plaza-sized map, two players, waves that keep getting harder, a boss every fifth wave. Score is waves survived and suds.
+- Join with a room code or a link. No accounts.
+- Benedictions between waves: both pick at the same time from their own cards.
+- When one Jon goes down, the other hoses him back up. The run ends when both are down.
+- Each player brings one ally. Calling both at once does the existing duo moves.
+
+**Things only two hoses can do** (this is what has to be fun)
+- Both sprays on one enemy soak it much faster, then either Jon can finish it with a blast.
+- Blast your friend to launch him higher than he can jump.
+- Refill a friend's tank by hosing him.
+
+**How it works underneath**
+- The host's browser runs enemies, damage and waves. The friend's browser moves its own Jon at once and shows the rest slightly behind.
+- WebRTC between the browsers. Needs a small service to introduce the players, and a relay for strict networks.
+- The friend decides whether he dodged, so lag never hits him unfairly.
+- No slow motion or hit pauses for the whole world. Father Jon's Cooldown freezes enemies only.
+
+**Order of work**
+1. Make the code handle more than one Jon (about 350 places in 55 files). Single player must play exactly as before.
+2. Two Jons in one browser, the second one a bot, to test the fun without any networking.
+3. Networking, on one map with three enemy types.
+4. All enemies, benedictions, allies and bosses that suit an open map.
+
+**Decide before starting:** friendly fire or not, same build choices or separate, and whether a stranger can join or only friends.
+
 ## What the numbers said (23 December)
 Measured with a fixed crowd of five for 20 seconds, everything maxed. Damage a second, before and after:
 
