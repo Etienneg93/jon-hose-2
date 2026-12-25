@@ -17,6 +17,8 @@ Things the game would be better with, that I can't make properly myself. Nothing
 
 ## Also on 24 December
 
+- **Ass Man's laser, boss and ally:** a ball of light grows while hoops get pulled into it (`Charge` in `src/airbeam.js`), and he bends further the higher he aims, so the beam leaves him straight. The boss takes 1.5 seconds to charge, up from 1.25 (`CHARGE` in `src/assman.js`). Starting over mid-laser no longer leaves the beam behind.
+
 - **Corner Pocket on The Memeweaver:** same small hit, and it brings his face down for 7 seconds, like losing a hand does (`floor` in `src/weaver.js`). It used to do 520 and nothing else.
 - **Corner Pocket on The Slayer:** 150 damage (was 520) and 7 seconds on the floor (was 4.6). Etienne: "the stun is the reward". `POCKET` in `src/slayer.js`.
 
