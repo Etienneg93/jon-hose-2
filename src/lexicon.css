@@ -1,0 +1,46 @@
+/* Who's who. Faces by act on the left, whoever you point at on the right. */
+.lex{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,.82fr);gap:26px;align-items:stretch}
+.lxg{display:flex;flex-direction:column;gap:9px;padding:6px}
+.ar{display:flex;gap:12px;align-items:flex-start}
+.ar em{flex:none;width:28px;font:400 30px/66px "Bowlby One",Impact,sans-serif;font-style:normal;color:var(--c);text-align:center}
+.ar>div{display:flex;flex-wrap:wrap;gap:8px}
+.lex .ar button{width:66px;height:66px;padding:0;margin:0;border:0;border-radius:13px;background:color-mix(in srgb,var(--c) 20%,#141b3e);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--c) 32%,#0000);overflow:hidden;cursor:pointer;transition:transform .12s,box-shadow .12s}
+.lex .ar .bs{border-radius:50%;background:color-mix(in srgb,var(--c) 45%,#141b3e);box-shadow:inset 0 0 0 3px var(--c)}
+.lex .ar i{display:grid;place-items:center;width:100%;height:100%;background:url(../assets/faces.webp) 0 0/600% 600%;font:400 26px "Bowlby One",Impact,sans-serif;font-style:normal}
+.lex .ar .lk{cursor:default;background:#0c1230;box-shadow:inset 0 0 0 2px #ffffff14}
+.lex .ar .lk i{background:none;color:#50609a}
+.lex .ar [data-k]:hover{transform:translateY(-2px)}
+.lex .ar .on{box-shadow:0 0 0 3px #fff,0 0 22px var(--c)}
+.lex .ar button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.lxc{display:flex;flex-direction:column;min-height:0;border-radius:16px;overflow:hidden;background:#0b1130ee;box-shadow:inset 0 0 0 2px #ffffff14,0 16px 40px #0007;color:#e6ecff}
+.lxc .art{position:relative;flex:1 1 300px;min-height:180px;background:radial-gradient(60% 13% at 50% 91%,#000a,#0000),radial-gradient(75% 70% at 50% 46%,color-mix(in srgb,var(--c) 62%,#0b1130),color-mix(in srgb,var(--c) 16%,#0b1130) 78%)}
+.lxc img{position:absolute;inset:12px 0 10px;width:100%;height:calc(100% - 22px);object-fit:contain;filter:drop-shadow(0 6px 10px #0008);animation:lx .22s ease-out}
+.lxc .art span{position:absolute;right:12px;top:11px;padding:4px 11px 5px;border-radius:20px;background:#0b1130d9;font-weight:700;font-size:17px;line-height:1.1}
+.lxc .g{color:#ffd24a}.lxc .p{color:#cfeaff}
+.txt{flex:none;padding:15px 20px 17px}
+.lex .txt h3,#pause .lex .txt h3{margin:0;font:400 28px/1.05 "Bowlby One",Impact,sans-serif;color:#fff}
+.lex .txt p,#title .lex .txt p{margin:9px 0 0;max-width:none;font-size:19px;line-height:1.25;color:#d5def8}
+.lex .txt .jk,#title .lex .txt .jk{margin-top:4px;color:#a9b9e6}
+.lex .txt .do,#title .lex .txt .do{color:#7fe3ff;font-weight:700}
+.lex .txt .go,#title .lex .txt .go{color:#f3e2b0}.txt .go b{color:#ffd24a}
+.st{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:12px}
+.st u{text-decoration:none;font-size:16px;color:#a9b9e6;grid-row:1}
+.st s{grid-row:2;height:9px;border-radius:5px;background:linear-gradient(90deg,#fff 0 0) 0/calc(var(--v)*100%) 100% no-repeat #ffffff1f;margin-top:-10px}
+.lxc .none{margin:auto;text-align:center;color:#a9b9e6;font-size:20px}.lxc .none b{font:400 90px/1 "Bowlby One",Impact;color:#50609a}
+@keyframes lx{from{transform:translateX(14px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.lxc img{animation:none}}
+/* title: the list where the other tabs are, the card on the empty half of the street */
+#title[data-lex] h1 br{display:none}
+#title[data-lex] h1{font-size:clamp(34px,min(4.4vw,8vh),66px)}
+#title[data-lex]>p{display:none}
+#title[data-lex] #tp{width:min(640px,50vw)}
+#title .lex{display:block}
+#title .lxg{padding:4px 0}
+#title .lxc{position:fixed;right:4vw;top:5vh;bottom:5vh;width:min(600px,40vw)}
+/* pause: steel instead of night */
+@media (min-height:861px){#pause .lex .ar button{width:58px;height:58px}#pause .ar em{line-height:58px}}
+#pause .lxc{background:#14181dee;height:min(640px,calc(100vh - 100px))}
+#pause .fc [data-pv=foe]{max-height:calc(100vh - 96px);overflow:hidden auto}
+@media (max-height:860px){.lex .ar button{width:54px;height:54px;border-radius:11px}.ar em{line-height:54px;font-size:25px}.lxg{gap:7px}.ar>div{gap:7px}.lex .txt h3{font-size:24px}.lex .txt p,#title .lex .txt p{font-size:17px;margin-top:7px}.txt{padding:12px 18px 13px}}
+@media (max-width:1400px){#pause .lex{grid-template-columns:minmax(0,1fr) 366px;gap:16px}#pause .lxg{padding:4px 2px}#pause .ar{gap:8px}}
+@media (max-width:1000px){#pause .lex{grid-template-columns:1fr}.lex{grid-template-columns:1fr}#title[data-lex] #tp{width:88vw}#title .lxc{position:static;width:auto;margin-top:14px}#title .lxc,#pause .lxc{height:520px}}

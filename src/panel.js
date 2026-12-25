@@ -1,5 +1,5 @@
 // The pause screen's pump panel: the paths as risers, and the tabs around them. Looks live in pause.css.
-import { summary, ahead, TIERS } from './build.js'; import { play } from './audio.js';
+import { summary, ahead, TIERS } from './build.js'; import { play } from './audio.js'; import { drawLex } from './lexicon.js';
 const $ = (id) => document.getElementById(id), WHEEL = '<svg class="vw" viewBox="0 0 48 48"><circle cx="24" cy="24" r="19"/><path d="M24 24V6M24 24l15.6 9M24 24L8.4 33"/><circle cx="24" cy="24" r="5"/></svg>';
 const ticks = Array.from({ length: 11 }, (_, i) => { const a = (-120 + i * 24 - 90) * Math.PI / 180, hot = TIERS.includes(i), r = hot ? 13.5 : 16.5; return `<path d="M${26 + Math.cos(a) * 19.5} ${26 + Math.sin(a) * 19.5}L${26 + Math.cos(a) * r} ${26 + Math.sin(a) * r}" stroke="${hot ? '#b5201a' : '#39414a'}" stroke-width="${hot ? 3 : 1.6}"/>`; }).join('');
 const GAUGE = `<svg viewBox="0 0 52 52" fill="none"><circle cx="26" cy="26" r="24" fill="#8d6a24"/><circle cx="26" cy="26" r="24" stroke="#f0c768" stroke-width="2.5"/><circle cx="26" cy="26" r="20.5" fill="#f7efdc"/>${ticks}<path class="nd" d="M24.4 30L26 9.5L27.6 30z" fill="#b5201a"/><circle cx="26" cy="26" r="3.4" fill="#39414a"/></svg>`;
@@ -13,5 +13,5 @@ export const panel = (P) => {
   $('bs').querySelectorAll('[data-u]').forEach((b) => { const u = ups.find((q) => q.id === b.dataset.u); b.onmouseenter = b.onfocus = b.onclick = () => say(`<b>${u.name}${u.max > 1 ? ' ' + u.rn : ''}</b><span>${u.text}.${u.r < u.max ? '' : ' Maxed out.'}</span>`); b.onmouseleave = b.onblur = rest; });
   $('bs').querySelectorAll('.rs').forEach((e, i) => { const p = paths[i], h = e.querySelector('.hd'); h.onmouseenter = () => say(`<b>${p.name}</b><span>Every card on this path: ${p.per}.</span>`); h.onmouseleave = rest; }); rest(); show(tab, 1);
 };
-const show = (t, quiet) => { tab = t; document.querySelectorAll('#pause [data-pv]').forEach((e) => { e.hidden = e.dataset.pv !== t; }); document.querySelectorAll('#pr [data-v]').forEach((b) => { const on = b.dataset.v === t; b.classList.toggle('on', on); b.setAttribute('aria-current', on); }); if (!quiet) play('ui'); };
+const show = (t, quiet) => { tab = t; document.querySelectorAll('#pause [data-pv]').forEach((e) => { e.hidden = e.dataset.pv !== t; }); document.querySelectorAll('#pr [data-v]').forEach((b) => { const on = b.dataset.v === t; b.classList.toggle('on', on); b.setAttribute('aria-current', on); }); if (t === 'foe') drawLex(); if (!quiet) play('ui'); };
 export const initPanel = () => { document.querySelectorAll('#pr [data-v]').forEach((b) => { b.onclick = () => show(b.dataset.v); }); };

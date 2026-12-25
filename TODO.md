@@ -17,6 +17,8 @@ Things the game would be better with, that I can't make properly myself. Nothing
 
 ## Also on 24 December
 
+- **Enemies page** in both menus: everybody you have met, act by act. A portrait of the real model, what they do, what to do about it, what gold changes, and how many you have washed. "?" for the ones you haven't met; later acts aren't listed until you get there. Bosses, gold, platinum and puppets are in it too. New files: `src/lexicon.js`, `src/lexicon.css`, `assets/e_*.webp`, `assets/faces.webp`.
+
 - **Newer-version notice** no longer pushes the pause menu apart. It has a strip of its own across the top.
 
 - **Benediction cards:** plain numbers again, no more "% of a Thug’s health". The first copy of a card just says what it does. Green shows up on an upgrade only: how much harder it hits, or before and after.
@@ -84,6 +86,21 @@ Things the game would be better with, that I can't make properly myself. Nothing
 **5. New game plus.** Still open: what should change besides health?
 
 **6. Allies: built on 24 December.** Every ally now lends Jon something while they are out (`src/gift.js`), and fewer of them clear the screen alone. Share of a 14-strong Act 4 crowd's health each one takes with Jon standing still: Dummy 84%, Beggo 79%, Bjarki 75%, Slayer 74%, DJ Molex 74%, Crackler 70%, Memeweaver 68%, Cloud 60%, Quakewalker 59%, Catienne 58%, Gary 57%, Gobbi 55%, Ass Man 48%, Jónus 47%, Mario 22%, Father Jon 2% (he stops time instead). Still open: which of these feel too strong or too weak in real play.
+
+## Next up
+
+- **Act 4 to Act 5 transition needs work** (Etienne, 25 December).
+
+## Idea to try: benedictions that change how you play (Etienne, 25 December)
+
+Not built. The cards today only add. These would swap something for something else.
+
+- **Railgun**, offered once you have Hydro Lance II. The blast becomes one narrow shot through everybody in a line: about triple damage, no cone. It keeps the kick, sends shots back and still opens shields, because the rest of the game needs the blast to do that.
+- **Sprinkler.** The spray turns into a short, wide fan. Soaks a whole crowd, half the reach.
+- **Cannonball.** Dives are free and hit twice as hard. No hovering.
+- **Plus One.** Your ally never leaves, but hits for a third and can't be called.
+- **Rules:** a different-looking card that shows what you gain and what you lose. One per weapon. You can always turn it down.
+- **First step:** build only Railgun, put it in the practice yard, and see whether anybody picks it twice.
 
 ## Down the line: co-op arena (idea agreed 25 December, nothing built)
 Two Jons online, endless waves on one map, no story. Starts after the single-player game is finished.

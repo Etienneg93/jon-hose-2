@@ -34,6 +34,7 @@ Controller buttons can be changed under Controls, on the start screen or while p
 - `src/travel.js`: the skydive to Act 4, the throw to Act 5, the pull to Act 6 and the ending.
 - `src/garden.js`: Jon's plants and the Neighbor. `src/neighbor.js`: the Neighbor as a regular enemy.
 - `src/convoy.js`: Act 4's delivery: the trench, the three piles, the truck and Beggo on its gun.
+- `src/lexicon.js`, `src/lexicon.css`: the Enemies page. Its portraits come from the models: `sculpt/portraits.mjs`, `sculpt/portraits-boss.mjs`, `sculpt/faces.py`.
 - `src/scores.js`: the scoreboard. `scores/` is the small service that shares it between players.
 - `src/fresh.js`: tells people with an old tab open that there's a newer version (`version.json`, changed with every push).
 - `src/pals.js`: Mario and Catienne coming over to be petted, and the one last attack it earns.
