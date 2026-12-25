@@ -17,6 +17,8 @@ Things the game would be better with, that I can't make properly myself. Nothing
 
 ## Also on 24 December
 
+- **From Etienne's run, 25 December, round 1.** Act 6 has its song. The Memeweaver's hand in the intro is palm down with a thin thread from every fingertip, and all puppet strings are thread now (ropes stay on the platforms). Jon holds the hose up on the end screen and the water comes out of it. Father Jon's ghost is no longer cut in half by lamp posts. Act 1 sludge stays green after you've been to Act 6. The shaders the Act 2 and Act 6 bosses need are ready before they show up.
+
 - **Lag spikes** (Etienne, 25 December, Act 6). three.js deletes a shader when the last thing using it goes away, so every new group on an empty field built the character shader again, and Copypasta built his on every copy. Shaders stay now (`src/keep.js`), and the common ones are made ready before the fight. Starting from "Continue" or the Acts menu prepares them too.
 
 - **The shared scoreboard is on** (25 December): `https://jon-hose-scores.rozzo93.workers.dev`. Tested with a real save and load through the Scores tab.
@@ -188,7 +190,7 @@ Measured with a fixed crowd of five for 20 seconds, everything maxed. Damage a s
 | The Crackler (boss 5) | boss5.mp3, 25 December, 176 BPM |
 | The Memeweaver (boss 6) | "The Winding Act", 25 December, 119 BPM |
 | Last bow and end screen | "Sanctum of Light", 25 December, 113 BPM (`assets/ending.mp3`) |
-| Act 6 | still to come; it borrows the title music, sped up |
+| Act 6 | "Midnight Carnival", 25 December, a waltz at 177 BPM. The last hit lands on the first note (`assets/act6.mp3`) |
 
 New songs go through `sculpt/loop.py`: whole bars, no fade, last note over the first. For one stretch of a song, `sculpt/loop_section.py`. For a song that ends on a last hit, `sculpt/loop_end.py`. Add the two numbers it prints to `LOOPS` in `src/audio.js`.
 
