@@ -17,6 +17,11 @@ Things the game would be better with, that I can't make properly myself. Nothing
 
 ## Also on 24 December
 
+- **Ass Man nerf** (Etienne, 25 December: "a lot of getting hit for high damage especially in the last phase", and the ground attacks are hard to see). About a quarter less damage across the board (`DMG` in `src/assman.js`). Last phase: longer pauses, longer wind-ups, four storm rings instead of five, one shockwave after the butt drop instead of two, he's always winded after it, and half the wind.
+- **Clearer warnings:** a mark follows you from the moment he jumps, amber, then red where he'll land. His rings are red-orange instead of gold. Shockwaves from every boss now stand up off the ground, and his lanes have raised edges.
+- **Ass Man's last words** only point to The Quakewalker. Jon asks "How do I get to him?".
+- **Ally banner** played again after the fall to Act 4. It now switches itself off once it has played.
+
 - **Ass Man's laser, boss and ally:** a ball of light grows while hoops get pulled into it (`Charge` in `src/airbeam.js`), and he bends further the higher he aims, so the beam leaves him straight. The boss takes 1.5 seconds to charge, up from 1.25 (`CHARGE` in `src/assman.js`). Starting over mid-laser no longer leaves the beam behind.
 
 - **Corner Pocket on The Memeweaver:** same small hit, and it brings his face down for 7 seconds, like losing a hand does (`floor` in `src/weaver.js`). It used to do 520 and nothing else.
