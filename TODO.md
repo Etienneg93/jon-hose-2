@@ -17,6 +17,7 @@ Things the game would be better with, that I can't make properly myself. Nothing
 
 ## Also on 24 December
 
+- **Corner Pocket on The Memeweaver:** same small hit, and it brings his face down for 7 seconds, like losing a hand does (`floor` in `src/weaver.js`). It used to do 520 and nothing else.
 - **Corner Pocket on The Slayer:** 150 damage (was 520) and 7 seconds on the floor (was 4.6). Etienne: "the stun is the reward". `POCKET` in `src/slayer.js`.
 
 - **Ass Man:** once the fight starts, Mario watches from his cloud out past the edge. He used to hang over the middle of the plaza.
