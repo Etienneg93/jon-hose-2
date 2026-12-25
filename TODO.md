@@ -159,9 +159,10 @@ Measured with a fixed crowd of five for 20 seconds, everything maxed. Damage a s
 | Act 4 | Anvil Stomp, 100 BPM |
 | Act 5 | Neon Circuit Breaker, 141 BPM |
 | Quiz show | "Press Your Luck", 25 December: plays from the start, then goes round from 0:07.7 to 0:54.1 (`assets/quiz.mp3`) |
-| Act 6, bosses 2 to 6, ending | still to come; prompts were sent on 24 December |
+| The Slayer (boss 2) | "Break Shot", 25 December, 150 BPM. The last hit lands on the first beat (`assets/boss2.mp3`) |
+| Act 6, bosses 3 to 6, ending | still to come; prompts were sent on 24 December |
 
-New songs go through `sculpt/loop.py`: whole bars, no fade, last note over the first. For one stretch of a song, `sculpt/loop_section.py`. Add the two numbers it prints to `LOOPS` in `src/audio.js`.
+New songs go through `sculpt/loop.py`: whole bars, no fade, last note over the first. For one stretch of a song, `sculpt/loop_section.py`. For a song that ends on a last hit, `sculpt/loop_end.py`. Add the two numbers it prints to `LOOPS` in `src/audio.js`.
 
 ## Portraits (288 x 288, pixel style like Jon and Father Jon)
 - **Beggo, the Crackler, the Memeweaver, Catienne, Bjarki, Gobbi, the Dictator, Gary and the Cloud** are pixel art at 96 x 96, enlarged three times, with a mouth-open frame each. Redraw any of them if you want to: `p_name0.jpg` is mouth closed, `p_name1.jpg` is open.
