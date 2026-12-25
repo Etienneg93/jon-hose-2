@@ -189,7 +189,7 @@ export const current = () => { const B = G.boss?.ally; return B && B === roster.
 export const partner = () => { if (!G.player?.m?.house) return null; const a = current(), ok = (k) => k && k !== a && roster.open.has(k) && ALLIES[k] && k !== G.boss?.ally; return ok(roster.duo) ? roster.duo : [...roster.open].find(ok) || null; };
 export const chooseDuo = (id) => { if (!roster.open.has(id)) return; roster.duo = id; put('jh2duo', id); G.ui.ally(); };
 const make = (id) => { palCalled(id); const o = new MAKE[id](); on.push(o); return o; };
-export const callAlly = () => { const id = current(), b = partner(); G.lastCall = G.t; begin(b ? [id, b] : [id], make); giftStart(b ? [id, b] : [id]); G.called = (G.called || 0) + 1; };
+export const callAlly = () => { const id = current(), b = partner(); G.lastCall = G.t; begin(b ? [id, b] : [id], make); giftStart(b ? [id, b] : [id]); G.called = (G.called || 0) + 1; if (G.boss?.hands && G.boss.alive) G.boss.prank ??= 1; };
 /** Help you did not have to pay for. */
 export const summon = (id) => { if (on.length > 1) return; uninvited(); play('hero'); G.ui.hero([id]); G.sumB = (G.boss?.maxHp || 0) * 0.04; palCalled(id); on.push(new MAKE[id]()); };
 export const allyStep = (dt) => { oweStep(dt); G.inAlly = 1; for (const a of [...on]) if (a.update(dt)) { a.remove(); on = on.filter((b) => b !== a); } palStep(dt); G.inAlly = 0; };

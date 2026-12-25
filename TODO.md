@@ -17,6 +17,8 @@ Things the game would be better with, that I can't make properly myself. Nothing
 
 ## Also on 24 December
 
+- **The Memeweaver, 25 December, round 2.** The notifications are gone. Instead a needle sews a line of stitches through where you're heading (`src/needle.js`). As long as he has a hand up, nothing gets to his face: an ally's hit is taken by a hand that blocks for him, and one call is worth about one hand. The returned eight ball goes back to the puppet Slayer and cuts a thread (this replaces "Corner Pocket brings the Memeweaver down"). In the second phase his hands fight whenever nobody is on strings. The first ally you call wakes the nearest hydrant, once per fight.
+
 - **From Etienne's run, 25 December, round 1.** Act 6 has its song. The Memeweaver's hand in the intro is palm down with a thin thread from every fingertip, and all puppet strings are thread now (ropes stay on the platforms). Jon holds the hose up on the end screen and the water comes out of it. Father Jon's ghost is no longer cut in half by lamp posts. Act 1 sludge stays green after you've been to Act 6. The shaders the Act 2 and Act 6 bosses need are ready before they show up.
 
 - **Lag spikes** (Etienne, 25 December, Act 6). three.js deletes a shader when the last thing using it goes away, so every new group on an empty field built the character shader again, and Copypasta built his on every copy. Shaders stay now (`src/keep.js`), and the common ones are made ready before the fight. Starting from "Continue" or the Acts menu prepares them too.
