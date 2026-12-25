@@ -2,8 +2,10 @@
 // Neon and lamps are cheap local lights evaluated in every material, so the whole street reacts to them without real point lights.
 import * as THREE from 'three';
 export const NL = 16;
-export const lightU = { uPL: { value: Array.from({ length: NL }, () => new THREE.Vector4(0, -99, 0, 1)) }, uPC: { value: Array.from({ length: NL }, () => new THREE.Color(0, 0, 0)) }, uTime: { value: 0 } };
-export const lightGLSL = `uniform vec4 uPL[${NL}];uniform vec3 uPC[${NL}];
+export const lightU = { uPL: { value: Array.from({ length: NL }, () => new THREE.Vector4(0, -99, 0, 1)) }, uPC: { value: Array.from({ length: NL }, () => new THREE.Color(0, 0, 0)) }, uTime: { value: 0 }, uOff: { value: new THREE.Vector4(0, 0, 0, 0) }, uSwp: { value: new THREE.Vector4(999, 999, 999, 999) } }; /* uOff: how dead each quarter of the Grid is. uSwp: how far the light has got from its transformer */
+export const lightGLSL = `uniform vec4 uOff,uSwp;float quart(vec4 v,vec3 w){return w.x>0.?(w.z>0.?v.x:v.y):(w.z>0.?v.z:v.w);}
+/* 1 with power, 0 without */float mains(vec3 w){float o=quart(uOff,w),s=quart(uSwp,w);if(o==0.&&s>900.)return 1.;return (1.-o)*smoothstep(s,s-3.,length(abs(w.xz)-21.));}
+uniform vec4 uPL[${NL}];uniform vec3 uPC[${NL}];
 vec3 localLights(vec3 p,vec3 n,float wrap){vec3 s=vec3(0.);for(int i=0;i<${NL};i++){vec3 d=uPL[i].xyz-p;float r=uPL[i].w,l=length(d);if(l>r)continue;float a=1.-l/r;s+=uPC[i]*a*a*max(0.,(dot(n,d/l)+wrap)/(1.+wrap));}return s;}`;
 /** 0 at night, 1 in daylight: additive effects need something darker behind them once the background is bright. */
 export const dayU = { value: 0 };
@@ -62,6 +64,6 @@ export function cityMat() {
         else if(k<6.5){c*=.6+.5*vU.y;gR=.08;gE=vec3(.02,.05,.09)*vU.y;}
         else{float r=sin(wv.x*16.);c*=(.72+.28*r)*(.8+g*.4);gR=.5;}
         if(k<1.5||k>2.5)c*=mix(.42,1.,smoothstep(-.2,2.6,vWP.y));diffuseColor.rgb=c;`).replace('#include <roughnessmap_fragment>', 'float roughnessFactor=gR;')
-      .replace('#include <opaque_fragment>', `outgoingLight+=diffuseColor.rgb*localLights(vWP,normalize(vWN),.15)*1.5+gE;\n#include <opaque_fragment>`); };
+      .replace('#include <opaque_fragment>', `if(abs(vWP.x)<56.&&abs(vWP.z)<56.&&length(vWP.xz)>9.)gE*=mix(.03,1.,min(1.2,mains(vWP)));outgoingLight+=diffuseColor.rgb*localLights(vWP,normalize(vWN),.15)*1.5+gE;\n#include <opaque_fragment>`); };
   m.customProgramCacheKey = () => 'city'; return m;
 }
