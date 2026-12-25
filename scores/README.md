@@ -9,10 +9,10 @@ You need a free Cloudflare account and Node.
 ```powershell
 cd scores
 npx wrangler@latest login     # opens your browser
-npx wrangler@latest deploy    # makes the database and prints the address
+npx wrangler@latest deploy    # prints the address
 ```
 
-Needs Wrangler 4.45 or newer: that's what lets the deploy create the database without an id. If it asks for one anyway, run `npx wrangler@latest d1 create jon-hose-scores` and put the `database_id` it prints into `wrangler.jsonc`.
+The database id is already in `wrangler.jsonc`. To set this up on another account, remove `database_id`: Wrangler 4.45 or newer then makes the database on the first deploy. The Worker makes its own table.
 
 Put the address it prints (`https://jon-hose-scores.<you>.workers.dev`) in `BOARD` at the top of `src/scores.js`, change the number in `version.json` and push. The address isn't a secret. Scores people posted before that are sent the next time they open the Scores tab.
 

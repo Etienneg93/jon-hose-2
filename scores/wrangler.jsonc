@@ -2,6 +2,6 @@
   "name": "jon-hose-scores",
   "main": "worker.js",
   "compatibility_date": "2026-12-01",
-  // No database_id on purpose: the first deploy makes the database.
-  "d1_databases": [{ "binding": "DB", "database_name": "jon-hose-scores" }]
+  // The id only says which database. It isn't a secret: nobody can open it without the account.
+  "d1_databases": [{ "binding": "DB", "database_name": "jon-hose-scores", "database_id": "0f7c9896-ac5c-4fc8-9b8a-fff13f676040" }]
 }
