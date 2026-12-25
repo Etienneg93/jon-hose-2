@@ -160,7 +160,12 @@ Measured with a fixed crowd of five for 20 seconds, everything maxed. Damage a s
 | Act 5 | Neon Circuit Breaker, 141 BPM |
 | Quiz show | "Press Your Luck", 25 December: plays from the start, then goes round from 0:07.7 to 0:54.1 (`assets/quiz.mp3`) |
 | The Slayer (boss 2) | "Break Shot", 25 December, 150 BPM. The last hit lands on the first beat (`assets/boss2.mp3`) |
-| Act 6, bosses 3 to 6, ending | still to come; prompts were sent on 24 December |
+| Ass Man (boss 3) | boss3.mp3 from Etienne, 25 December, 164 BPM |
+| The Quakewalker (boss 4) | boss4.mp3, 25 December, 187 to 190 BPM. The held last chord fades under the intro |
+| The Crackler (boss 5) | boss5.mp3, 25 December, 176 BPM |
+| The Memeweaver (boss 6) | "The Winding Act", 25 December, 119 BPM |
+| Last bow and end screen | "Sanctum of Light", 25 December, 113 BPM (`assets/ending.mp3`) |
+| Act 6 | still to come; it borrows the title music, sped up |
 
 New songs go through `sculpt/loop.py`: whole bars, no fade, last note over the first. For one stretch of a song, `sculpt/loop_section.py`. For a song that ends on a last hit, `sculpt/loop_end.py`. Add the two numbers it prints to `LOOPS` in `src/audio.js`.
 
