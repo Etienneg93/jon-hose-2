@@ -1,6 +1,6 @@
 // High scores. BOARD is the shared list (see scores/README.md). Until it has an address, and whenever it can't be reached, scores stay on this device and are sent later.
 import { G } from './util.js'; import { play } from './audio.js';
-export const BOARD = '';
+export const BOARD = /^(localhost|127\.)/.test(location.hostname) ? '' /* test runs stay off the real board */ : 'https://jon-hose-scores.rozzo93.workers.dev';
 const $ = (id) => document.getElementById(id), get = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } }, put = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } };
 const num = (n) => Number(n).toLocaleString('en-US').replace('-', '−'), mm = (q) => `${Math.floor(q / 60)}:${String(Math.floor(q % 60)).padStart(2, '0')}`, el = (t, s, c) => { const e = document.createElement(t); if (s !== undefined) e.textContent = s; if (c) e.className = c; return e; };
 const best = (L) => { const M = new Map(); for (const s of L) { const k = String(s.name).toLowerCase(), o = M.get(k); if (!o || s.suds > o.suds) M.set(k, s); } return [...M.values()].sort((a, b) => b.suds - a.suds || a.time - b.time); };

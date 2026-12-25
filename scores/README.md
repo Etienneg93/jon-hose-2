@@ -14,7 +14,7 @@ npx wrangler@latest deploy    # prints the address
 
 The database id is already in `wrangler.jsonc`. To set this up on another account, remove `database_id`: Wrangler 4.45 or newer then makes the database on the first deploy. The Worker makes its own table.
 
-Put the address it prints (`https://jon-hose-scores.<you>.workers.dev`) in `BOARD` at the top of `src/scores.js`, change the number in `version.json` and push. The address isn't a secret. Scores people posted before that are sent the next time they open the Scores tab.
+It's running at `https://jon-hose-scores.rozzo93.workers.dev`, and `BOARD` at the top of `src/scores.js` points there. If you ever move it, put the new address there, change the number in `version.json` and push. On localhost the board is off. The address isn't a secret. Scores people posted before that are sent the next time they open the Scores tab.
 
 ## Good to know
 
