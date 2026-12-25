@@ -17,6 +17,8 @@ Things the game would be better with, that I can't make properly myself. Nothing
 
 ## Also on 24 December
 
+- **Lag spikes** (Etienne, 25 December, Act 6). three.js deletes a shader when the last thing using it goes away, so every new group on an empty field built the character shader again, and Copypasta built his on every copy. Shaders stay now (`src/keep.js`), and the common ones are made ready before the fight. Starting from "Continue" or the Acts menu prepares them too.
+
 - **The shared scoreboard is on** (25 December): `https://jon-hose-scores.rozzo93.workers.dev`. Tested with a real save and load through the Scores tab.
 
 - **The Hydrantagonist is in the bestiary** (Etienne, 25 December: the name stays). Act 6, next to The Memeweaver. It shows up once you've met him, and counts how many times you've cut him loose.
