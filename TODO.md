@@ -17,6 +17,7 @@ Things the game would be better with, that I can't make properly myself. Nothing
 
 ## Also on 24 December
 
+- **26 December, Act 5 and 6.** The Grid's neon signs run off the mains (`wired()` in `src/look.js`): each half goes dark with its quarter. The Crackler's neck crack fills its half with lightning while it charges, and the strike rolls out from him (`Web` in `src/crackler.js`, also for his puppet in Act 6). The ride into Act 6 plays Act 6's song. The rides into Acts 3, 4 and 5 still play the church theme.
 - **26 December.** Act 2's boxes (and Act 1's crates) flickered on top: the trim and the lid were at the same height. `The Slayer`'s last-stand fire now starts where a match lands and runs both ways round the square in about two seconds (`fuse()` in `src/blaze.js`).
 - **The Memeweaver as an ally, rebuilt** (Etienne, 25 December: "he needs an ability of father jon's caliber"). `src/marionette.js`, numbers in `SHOW`. Up to 14 enemies go on strings and dance in a line for about 9 seconds, and can't attack. Every blast is nearly free and brings one of his giant hands down where Jon aims; he picks a target himself after 1.7 seconds without one. At the end he claps the whole lot between both hands. A boss is tied up for 6 seconds, as long as Father Jon's Cooldown, and loses 3 to 6.5%. Against eight tough enemies with Jon standing still: 74% of their health.
 - Mouse leaving the window (Firefox): the game grabs it again if it slips out, never gives up asking, and shows "Click to grab the mouse" when it doesn't have it.

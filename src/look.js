@@ -79,3 +79,5 @@ export function cityMat() {
       .replace('#include <opaque_fragment>', `if(abs(vWP.x)<56.&&abs(vWP.z)<56.&&length(vWP.xz)>9.)gE*=mix(.03,1.,min(1.2,mains(vWP)));outgoingLight+=diffuseColor.rgb*localLights(vWP,normalize(vWN),.15)*1.5+gE;\n#include <opaque_fragment>`); };
   m.customProgramCacheKey = () => 'city'; return m;
 }
+/** A neon sign that runs off the Grid's mains: the letters over a dead quarter go dark with it. */
+export const wired = (m) => { m.material.onBeforeCompile = (s) => { Object.assign(s.uniforms, lightU); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP;').replace('#include <project_vertex>', '#include <project_vertex>\nvWP=(modelMatrix*vec4(transformed,1.)).xyz;'); s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec3 vWP;${lightGLSL}`).replace('#include <opaque_fragment>', 'outgoingLight*=mix(.035,1.,min(1.,mains(vWP)));\n#include <opaque_fragment>'); }; m.material.customProgramCacheKey = () => 'wired'; return m; };
