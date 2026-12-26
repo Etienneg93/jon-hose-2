@@ -16,6 +16,7 @@ Things the game would be better with, that I can't make properly myself. Nothing
 - Bosses: from the call until the borrowed powers wear off, a boss loses at most 10% of its health to one ally and 20% to a pair, Jon's own hits included (`tame` in `src/summon.js`). Measured on the Slayer with a bot that never misses: Ass Man 8%, Father Jon 5%, Ass Man and Father Jon 20%. Jon alone does about 9% in the same 22 seconds, so on a boss one ally is mostly a breather.
 
 ## Also on 24 December
+- 26 Dec: Act 6: the Crackler on strings no longer teleports. His lane locks 0.3 s before he goes and he covers it in 0.34 s (`DASH` in `src/puppets.js`). The Hydrantagonist's jet reaches 20 m instead of 34, the front of it travels, and it throws Jon about 11 m instead of 28 (`JET` in `src/hydmon.js`).
 - 26 Dec: flickering surfaces, every act. Lit windows picked their curtains from a number with rounding errors in it (`src/look.js`, now whole steps); overlapping faces moved apart on buildings, containers, pipes, skylines, theatre boxes, truck, cars and gate doors; bars are drawn once instead of twice.
 - 26 Dec: opening film: Beggo's shop is shut and dark, with him a silhouette, until Jon turns round (`W.dusk`, `Clerk.shade`).
 
