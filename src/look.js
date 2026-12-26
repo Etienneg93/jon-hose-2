@@ -2,9 +2,9 @@
 // Neon and lamps are cheap local lights evaluated in every material, so the whole street reacts to them without real point lights.
 import * as THREE from 'three';
 export const NL = 16;
-export const lightU = { uPL: { value: Array.from({ length: NL }, () => new THREE.Vector4(0, -99, 0, 1)) }, uPC: { value: Array.from({ length: NL }, () => new THREE.Color(0, 0, 0)) }, uTime: { value: 0 }, uOff: { value: new THREE.Vector4(0, 0, 0, 0) }, uSwp: { value: new THREE.Vector4(999, 999, 999, 999) } }; /* uOff: how dead each quarter of the Grid is. uSwp: how far the light has got from its transformer */
-export const lightGLSL = `uniform vec4 uOff,uSwp;float quart(vec4 v,vec3 w){return w.x>0.?(w.z>0.?v.x:v.y):(w.z>0.?v.z:v.w);}
-/* 1 with power, 0 without */float mains(vec3 w){float o=quart(uOff,w),s=quart(uSwp,w);if(o==0.&&s>900.)return 1.;return (1.-o)*smoothstep(s,s-3.,length(abs(w.xz)-21.));}
+export const lightU = { uPL: { value: Array.from({ length: NL }, () => new THREE.Vector4(0, -99, 0, 1)) }, uPC: { value: Array.from({ length: NL }, () => new THREE.Color(0, 0, 0)) }, uTime: { value: 0 }, uOff: { value: new THREE.Vector4(0, 0, 0, 0) }, uSwp: { value: new THREE.Vector4(999, 999, 999, 999) }, uShut: { value: 0 } }; /* uOff: how dead each quarter of the Grid is. uSwp: how far the light has got from its transformer */
+export const lightGLSL = `uniform float uShut;uniform vec4 uOff,uSwp;float quart(vec4 v,vec3 w){return w.x>0.?(w.z>0.?v.x:v.y):(w.z>0.?v.z:v.w);}
+/* 1 with power, 0 without */float mains(vec3 w){if(uShut>0.&&abs(w.x-1.)<11.&&w.z>42.)return 1.-uShut;/* Beggo's, before he opens */float o=quart(uOff,w),s=quart(uSwp,w);if(o==0.&&s>900.)return 1.;return (1.-o)*smoothstep(s,s-3.,length(abs(w.xz)-21.));}
 uniform vec4 uPL[${NL}];uniform vec3 uPC[${NL}];
 vec3 localLights(vec3 p,vec3 n,float wrap){vec3 s=vec3(0.);for(int i=0;i<${NL};i++){vec3 d=uPL[i].xyz-p;float r=uPL[i].w,l=length(d);if(l>r)continue;float a=1.-l/r;s+=uPC[i]*a*a*max(0.,(dot(n,d/l)+wrap)/(1.+wrap));}return s;}`;
 /** 0 at night, 1 in daylight: additive effects need something darker behind them once the background is bright. */
@@ -62,11 +62,11 @@ const detailGLSL = `varying vec3 vBP;float gH,wK,wH,wR;float h31(vec3 p){p=fract
 /** City material: one draw call, surface kind picked per vertex (0 flat,1 brick,2 lit window,3 concrete,4 metal,5 neon,6 dark window,7 corrugated). */
 export function cityMat() {
   const m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85, metalness: 0 });
-  m.onBeforeCompile = (s) => { Object.assign(s.uniforms, lightU); wp(s); s.vertexShader = s.vertexShader.replace('varying vec3 vMat;', 'varying vec3 vMat;attribute vec2 aUV;varying vec2 vU;').replace('vMat=aMat;', 'vMat=aMat;vU=aUV;');
+  m.onBeforeCompile = (s) => { Object.assign(s.uniforms, lightU); wp(s); s.vertexShader = s.vertexShader.replace('varying vec3 vMat;', 'varying vec3 vMat;attribute vec2 aUV;varying vec2 vU;').replace('vMat=aMat;', 'vMat=vec3(aMat.x,floor(aMat.y*16.),aMat.z);vU=aUV;');
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec3 vMat,vWP,vWN;varying vec2 vU;uniform float uTime;${lightGLSL}
       float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}vec3 gE;float gR;`)
       .replace('#include <color_fragment>', `#include <color_fragment>
-        gE=vec3(0.);gR=.85;float k=vMat.x,sd=vMat.y;vec3 an=abs(vWN);diffuseColor.rgb*=1.22;vec2 wv=an.x>.5?vWP.zy:an.y>.5?vWP.xz:vWP.xy;vec3 c=diffuseColor.rgb;float g=n2(wv*.7)*.6+n2(wv*3.1)*.4;
+        gE=vec3(0.);gR=.85;float k=vMat.x,sd=floor(vMat.y+.5)/16.;/* whole steps: the smallest rounding error in here would flip a window's curtains from pixel to pixel */vec3 an=abs(vWN);diffuseColor.rgb*=1.22;vec2 wv=an.x>.5?vWP.zy:an.y>.5?vWP.xz:vWP.xy;vec3 c=diffuseColor.rgb;float g=n2(wv*.7)*.6+n2(wv*3.1)*.4;
         if(k<.5){c*=.82+g*.36;}
         else if(k<1.5){vec2 b=wv*vec2(2.2,5.2);b.x+=mod(floor(b.y),2.)*.5;vec2 f=fract(b);float mo=smoothstep(.0,.07,f.x)*smoothstep(1.,.93,f.x)*smoothstep(.0,.16,f.y)*smoothstep(1.,.84,f.y);float fw=fwidth(b.y);mo=mix(mo,.8,smoothstep(.25,.9,fw));c*=mix(.5,1.,mo)*(.72+.5*h2(floor(b))*(1.-smoothstep(.3,1.,fw)))*(.7+g*.5);gR=.9;}
         else if(k<2.5){vec2 q=vU;vec3 w=c;float cur=step(q.x,.24+.1*h2(vec2(sd,1.)))+step(.78-.1*h2(vec2(sd,2.)),q.x);w*=mix(1.,.55,min(1.,cur)*step(.35,h2(vec2(sd,3.))));w*=.55+.6*smoothstep(0.,.9,q.y);float sil=smoothstep(.16,.13,abs(q.x-.35-.3*h2(vec2(sd,5.))))*step(q.y,.42)*step(.8,h2(vec2(sd,6.)));w*=1.-sil*.8;float fl=step(.97,h2(vec2(sd,7.)))*step(.5,sin(uTime*13.+sin(uTime*7.)*3.));gE=w*(.92-fl*.6);c=vec3(.02);gR=.2;}

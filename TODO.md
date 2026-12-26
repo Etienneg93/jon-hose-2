@@ -16,6 +16,8 @@ Things the game would be better with, that I can't make properly myself. Nothing
 - Bosses: from the call until the borrowed powers wear off, a boss loses at most 10% of its health to one ally and 20% to a pair, Jon's own hits included (`tame` in `src/summon.js`). Measured on the Slayer with a bot that never misses: Ass Man 8%, Father Jon 5%, Ass Man and Father Jon 20%. Jon alone does about 9% in the same 22 seconds, so on a boss one ally is mostly a breather.
 
 ## Also on 24 December
+- 26 Dec: flickering surfaces, every act. Lit windows picked their curtains from a number with rounding errors in it (`src/look.js`, now whole steps); overlapping faces moved apart on buildings, containers, pipes, skylines, theatre boxes, truck, cars and gate doors; bars are drawn once instead of twice.
+- 26 Dec: opening film: Beggo's shop is shut and dark, with him a silhouette, until Jon turns round (`W.dusk`, `Clerk.shade`).
 
 - **26 December, Act 5 and 6.** The Grid's neon signs run off the mains (`wired()` in `src/look.js`): each half goes dark with its quarter. The Crackler's neck crack fills its half with lightning while it charges, and the strike rolls out from him (`Web` in `src/crackler.js`, also for his puppet in Act 6). The ride into Act 6 plays Act 6's song. The rides into Acts 3, 4 and 5 still play the church theme.
 - **26 December.** Act 2's boxes (and Act 1's crates) flickered on top: the trim and the lid were at the same height. `The Slayer`'s last-stand fire now starts where a match lands and runs both ways round the square in about two seconds (`fuse()` in `src/blaze.js`).
