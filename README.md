@@ -1,5 +1,7 @@
 # Jon Hose 2 (playtest build)
 
+[Watch the trailer](https://etienneg93.github.io/jon-hose-2/trailer/)
+
 Third-person 3D action in six acts: Hosetown, the Boiler District, Cloudline, Rubble Row, the Grid and the Loom. The hose is the weapon and the movement, both from one tank.
 
 **Run it:** any static web server in this folder (`npx serve`, or push it to GitHub Pages). No build step. Three.js loads from jsDelivr.
