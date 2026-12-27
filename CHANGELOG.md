@@ -1,6 +1,13 @@
 # What's been done
 
 ## 27 December
+- **Jon can't use the coil until the Power Cut.** Before that it belongs to the Sparkplugs. The film moved to the first wave of Act 5, and LIVE WIRE is an ordinary fight now. `coil.open`, set in `src/acts.js`.
+- **Sparkplugs share.** The one who plugged himself in charges the others down the wires while they're blue, in about five seconds. Only he can, so put him down and it stops. Nobody gets thrown any more. `JUICE.share`.
+- **Live floor is on the floor.** It was never drawn, only sparks in the air above it. Red bites, blue is yours, dark and shiny is wet and could be next. It glows for 0.3 seconds before it hurts (`GRACE` in `src/volt.js`).
+- **Clap Back**: one parry every 4 seconds (`CLAP` in `src/player.js`), its icon is dark until the next one is ready, and the ground doesn't count as an attack. Standing in a fire set it off on every dash.
+- **Absolution, reworked**: a hit leaves 60% or 90% of what you lost striped on the health bar. Hurt somebody within 4 seconds and you wash it back, 14 HP a second (`SIN`). It used to heal 30 or 50 after a wave.
+- **Baptismal Wake** is a wave you can see: a ring of water with a steep front and a breaking lip.
+- **Thug-O-Mat** (`src/dispenser.js`), an enemy dispenser in the practice yard. Order on the Enemies page, plain, gold or platinum, or hose its button for one more of the last one. The random mix can be turned off, and the yard cleared.
 - **Try any build in the practice yard.** Pause there and the Build page has every benediction on it: click to add a rank, right click to take one off, press a wheel to set a path to 3, 5 or 10 cards. Works while you play, with mouse or controller, and is remembered for next time. Council cards you haven't earned show a question mark (`?yard` opens them if you've beaten nobody). `turn`, `fill`, `strip`, `dress` in `src/build.js`, `src/panel.js`.
 - **The Crackler's call** (`src/overdrive.js`, numbers in `DRIVE`): one crack of the neck, then 15 dashes through everybody, each faster than the last, with afterimages, and a lightning blast at the end. The afterimages are a class now (`Echo` in `src/streak.js`).
 - **Sparkplugs charge themselves** during fights: every 11 to 17 seconds one runs to the coil and plugs in for a second. Charged, he's bigger, 35% faster, hits 30% harder and throws his own friends for 10 seconds. A blast stops him on the way or at the coil, a good soaking shorts him out. `JUICE` in `src/volt.js`.

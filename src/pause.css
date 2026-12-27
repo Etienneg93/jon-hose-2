@@ -82,3 +82,9 @@
 #pause .pn:has(>#upd:not([hidden])){grid-template-rows:auto minmax(0,1fr)}
 @media (max-width:900px){#pause .pn>#upd{display:block;width:calc(100% - 40px);margin:18px 20px 0}}
 #pause .pn>#upd[hidden]{display:none}
+
+/* the practice yard: the Enemies page orders from the dispenser */
+#dsp{display:flex;align-items:center;gap:10px;margin-top:12px;padding:8px 12px 8px 18px;border-radius:5px;color:#2b1a05;background:linear-gradient(100deg,#ffffff4d,#0000 24%,#ffffff2e 58%,#0000 74%),linear-gradient(#e0ae4f,#b98425);box-shadow:inset 0 1px 0 #ffe7ae,inset 0 -2px 0 #7d5411,0 3px 8px #0009;font-size:17px;line-height:1.15}
+#dsp[hidden]{display:none}#dsp>div:first-child{margin-right:auto}#dsp b{display:block;font:400 18px/1.15 "Bowlby One",Impact,sans-serif}
+#dsp button{border:0;border-radius:6px;padding:9px 13px 10px;background:#2a3037;color:#c9d1d8;font:400 15px/1.1 "Bowlby One",Impact,sans-serif;cursor:pointer;white-space:nowrap}#dsp button:hover,#dsp button:focus-visible{filter:brightness(1.3);outline:2px solid #fff;outline-offset:1px}#dsp button.on{background:#14181d;color:#fff;box-shadow:0 0 0 2px #fff}#dsp .g1.on{color:#ffd24a;box-shadow:0 0 0 2px #ffd24a}#dsp .g2.on{color:#cfeaff;box-shadow:0 0 0 2px #cfeaff}#dsp .sg{display:flex;gap:7px}
+.lex .ar [data-n]{position:relative}.lex .ar [data-n]:not([data-n=""])::after{content:attr(data-n);position:absolute;right:3px;bottom:3px;min-width:20px;border-radius:10px;background:#b5201a;color:#fff;font:700 15px/20px "Barlow Condensed",sans-serif;text-align:center}

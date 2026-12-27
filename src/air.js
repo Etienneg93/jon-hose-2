@@ -17,7 +17,7 @@ export class Gasbag extends Enemy {
 /** Lingering cloud. Hose or blast it away. */
 export class Gas {
   constructor(x, y, z) { Object.assign(this, { x, y, z, r: 2.7, t: 0, hp: 1, tick: 0 }); this.ring = G.fx.ring({ x, y: y + 0.05, z }, 2.7, 6, 0xa9e04a, { r0: 2.7, lin: 1, w: 0.08, a: 0.5 }); play('gas'); }
-  update(dt) { this.t += dt; const P = G.player; if (this.t > 6 || this.hp <= 0) { this.dead = 1; this.ring.dead = true; return; } for (let i = 0; i < 2; i++) if (rnd() < 0.7) { const a = rnd(6.28), q = Math.sqrt(rnd()) * this.r * 0.9; G.fx.smoke.add(this.x + Math.cos(a) * q, this.y + rnd(0.1, 2), this.z + Math.sin(a) * q, rnd(-0.4, 0.4), rnd(0.2, 0.9), rnd(-0.4, 0.4), 0.7, 0.7, rnd(0.8, 1.4), 0.42, 0.66, 0.16, 0.15 * this.hp, 0, 0.6); } this.tick -= dt; if (this.tick <= 0 && Math.hypot(P.pos.x - this.x, P.pos.z - this.z) < this.r && P.pos.y - this.y < 3.4 && P.pos.y > this.y - 1 && P.hurt(7, this, 2)) this.tick = 0.7; }
+  update(dt) { this.t += dt; const P = G.player; if (this.t > 6 || this.hp <= 0) { this.dead = 1; this.ring.dead = true; return; } for (let i = 0; i < 2; i++) if (rnd() < 0.7) { const a = rnd(6.28), q = Math.sqrt(rnd()) * this.r * 0.9; G.fx.smoke.add(this.x + Math.cos(a) * q, this.y + rnd(0.1, 2), this.z + Math.sin(a) * q, rnd(-0.4, 0.4), rnd(0.2, 0.9), rnd(-0.4, 0.4), 0.7, 0.7, rnd(0.8, 1.4), 0.42, 0.66, 0.16, 0.15 * this.hp, 0, 0.6); } this.tick -= dt; if (this.tick <= 0 && Math.hypot(P.pos.x - this.x, P.pos.z - this.z) < this.r && P.pos.y - this.y < 3.4 && P.pos.y > this.y - 1 && P.hurt(7, this, 2, 1)) this.tick = 0.7; }
 }
 /** Bidet Turret: bolted down, polite warning, then a jet that will happily push you off a cloud. */
 export class Bidet extends Enemy {

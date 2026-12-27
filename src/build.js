@@ -25,7 +25,7 @@ export const UPS = [
   { id: 'slip', k: 'dmg', path: 'air', max: 2, icon: 16, name: 'Slipstream', v: [28, 48], d: (v) => `Dash through enemies to drench them and deal ${v} damage` },
   { id: 'backdraft', k: 'dmg', path: 'air', max: 2, icon: 20, name: 'Backdraft', v: [34, 54], d: (v) => `Dashing leaves an explosion that deals ${v} damage` },
   { id: 'bedrock', k: ' HP', path: 'body', max: 3, icon: 5, name: 'Bedrock Vigor', v: [25, 50, 75], d: (v) => `+${v} max HP` },
-  { id: 'absolve', k: ' HP', path: 'body', max: 2, icon: 6, name: 'Absolution', v: [30, 50], d: (v) => `Clearing a wave heals ${v} HP` },
+  { id: 'absolve', k: '%', path: 'body', max: 2, icon: 6, name: 'Absolution', v: [60, 90], d: (v) => `Got hit? Hurt somebody within 4 seconds and wash back ${v}% of what you lost` },
   { id: 'boots', k: '%', path: 'body', max: 2, icon: 18, name: 'Rubber Boots', v: [12, 20], d: (v) => `Take ${v}% less damage. Slag, slime and live floor can’t touch you` },
   { id: 'shock', k: '%', path: 'body', max: 3, icon: 14, name: 'Aftershock', v: [35, 70, 105], d: (v) => `Dives hit ${v}% harder and wider. Hard landings slam too` },
   { id: 'wake', k: 'dmg', path: 'body', max: 2, icon: 4, name: 'Baptismal Wake', v: [34, 54], d: (v) => `A dive sends a wave out all around that deals ${v} damage` },
@@ -33,7 +33,7 @@ export const UPS = [
   { id: 'step', k: 'dmg', path: 'council', from: 5, boss: 'quake', max: 3, icon: 21, name: 'Loaded Step', v: [45, 75, 105], d: (v) => `A dash leaves two footprints. Both erupt for ${v} damage and throw people in the air` },
   { id: 'rack', k: 'dmg', path: 'council', from: 3, boss: 'slayer', max: 3, icon: 22, name: 'Rack ’Em', v: [55, 90, 125], d: (v) => `Every third blast sends an eight ball that deals ${v} damage` },
   { id: 'static', k: 'dmg', path: 'council', from: 6, boss: 'crackler', max: 3, icon: 23, name: 'Static Cling', v: [34, 58, 82], d: (v) => `Hosing a drenched enemy arcs to two others for ${v} damage` },
-  { id: 'clap', k: 'dmg', path: 'council', from: 4, boss: 'ass', max: 3, icon: 24, name: 'Clap Back', v: [80, 130, 180], d: (v) => `Dash into an attack to parry it. The air around you explodes for ${v} damage and you get 20 water back` },
+  { id: 'clap', k: 'dmg', path: 'council', from: 4, boss: 'ass', max: 3, icon: 24, name: 'Clap Back', v: [80, 130, 180], d: (v) => `Dash into an attack to parry it. The air around you explodes for ${v} damage and you get 20 water back. Ready again after 4 seconds` },
   { id: 'thread', k: '%', path: 'council', from: 7, boss: 'weaver', max: 3, icon: 25, name: 'Group Thread', v: [40, 65, 90], d: (v) => `Soak somebody through and they’re tied to everyone near them. They share ${v}% of the pain` } ];
 /** Has this trick been earned by act a? */
 /** You beat the whole council: their tricks are yours from the first benediction. */

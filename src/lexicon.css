@@ -44,3 +44,4 @@
 @media (max-height:860px){.lex .ar button{width:54px;height:54px;border-radius:11px}.ar em{line-height:54px;font-size:25px}.lxg{gap:7px}.ar>div{gap:7px}.lex .txt h3{font-size:24px}.lex .txt p,#title .lex .txt p{font-size:17px;margin-top:7px}.txt{padding:12px 18px 13px}}
 @media (max-width:1400px){#pause .lex{grid-template-columns:minmax(0,1fr) 366px;gap:16px}#pause .lxg{padding:4px 2px}#pause .ar{gap:8px}}
 @media (max-width:1000px){#pause .lex{grid-template-columns:1fr}.lex{grid-template-columns:1fr}#title[data-lex] #tp{width:88vw}#title .lxc{position:static;width:auto;margin-top:14px}#title .lxc,#pause .lxc{height:520px}}
+#pause [data-pv=foe]:has(#dsp:not([hidden])) .lxc{height:min(570px,calc(100vh - 184px))}
