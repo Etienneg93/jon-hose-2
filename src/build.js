@@ -3,8 +3,8 @@ import { G, rnd, pick } from './util.js';
 export const PATHS = {
   blast: { name: 'Blast', col: '#ff8a3c', el: 1, per: 'blasts cost 3% less and hit 5% harder', t3: ['Chambered', 'Blast reloads 15% faster'], t5: ['Judgment', 'Every third blast hits 80% harder'], t10: ['Double Barrel', 'Two blasts loaded instead of one'] },
   hose: { name: 'Hose', col: '#45cdfa', el: 0, per: 'spray hits 5% harder', t3: ['Riptide', 'Spray builds up twice as high on one target'], t5: ['Deluge', 'Drenched enemies burst when the hose finishes them'], t10: ['Main Line', 'Twice the spray, straight through people'] },
-  air: { name: 'Air', col: '#cfe9ff', el: 3, per: 'hover costs 5% less', t3: ['Updraft', 'Kills made in the air give back 8 water'], t5: ['Thunderhead', 'Dives strike again with lightning, wider'], t10: ['Stormborn', 'Fly, and lightning strikes whoever is below'] },
-  body: { name: 'Body', col: '#e0a040', el: 2, per: '+6 max HP', t3: ['Communion', 'Every kill heals 2 HP'], t5: ['Second Wind', 'Survive one killing blow per wave'], t10: ['Holy Shell', 'A bubble takes one hit for you, then bursts'] },
+  air: { name: 'Air', col: '#cfe9ff', el: 3, per: 'hover costs 5% less', t3: ['Updraft', 'Kills made in the air give back 8 water'], t5: ['Thunderhead', 'Lightning strikes where your dash ends'], t10: ['Stormborn', 'Fly, and lightning strikes whoever is below'] },
+  body: { name: 'Body', col: '#e0a040', el: 2, per: '+6 max HP', t3: ['Communion', 'Every kill heals 2 HP. With a dive, 6'], t5: ['Second Wind', 'Survive one killing blow per wave'], t10: ['Holy Shell', 'A bubble takes one hit for you, then bursts'] },
   council: { name: 'Council', col: '#c58aff', el: 0, per: 'your ally’s badge fills 4% faster', t3: ['Quorum', 'Your ally’s badge starts every wave a quarter full'], t5: ['Borrowed Power', 'Your ally lends you a power of their own while they’re out'], t10: ['Full House', 'Call two allies at once'] } };
 /** What a card adds to one you already have. The first copy just says what it does. Damage is told as how much harder it hits, everything else as before and after. */
 const gain = (u, r) => { if (r < 2) return ''; const v = u.v[r - 1], p = u.v[r - 2]; return u.k === 'dmg' ? `+${Math.round((v / p - 1) * 100)}% damage` : `${p}${u.k === '%' ? '%' : ''} → ${v}${u.k}`; };
@@ -22,18 +22,18 @@ export const UPS = [
   { id: 'tailwind', k: '%', path: 'air', max: 2, icon: 3, name: 'Tailwind Tithe', v: [25, 42], d: (v) => `Hovering uses ${v}% less water` },
   { id: 'gale', k: '%', path: 'air', max: 2, icon: 2, name: 'Gale Stride', v: [20, 40], d: (v) => `Dash costs ${v}% less and goes farther` },
   { id: 'storm', k: '%', path: 'air', max: 2, icon: 15, name: 'Eye of the Storm', v: [20, 32], d: (v) => `In the air: deal ${v}% more, take ${v}% less` },
-  { id: 'shock', k: '%', path: 'air', max: 3, icon: 14, name: 'Aftershock', v: [35, 70, 105], d: (v) => `Dives hit ${v}% harder. Hard landings slam too` },
   { id: 'slip', k: 'dmg', path: 'air', max: 2, icon: 16, name: 'Slipstream', v: [28, 48], d: (v) => `Dash through enemies to drench them and deal ${v} damage` },
+  { id: 'backdraft', k: 'dmg', path: 'air', max: 2, icon: 20, name: 'Backdraft', v: [34, 54], d: (v) => `Dashing leaves an explosion that deals ${v} damage` },
   { id: 'bedrock', k: ' HP', path: 'body', max: 3, icon: 5, name: 'Bedrock Vigor', v: [25, 50, 75], d: (v) => `+${v} max HP` },
   { id: 'absolve', k: ' HP', path: 'body', max: 2, icon: 6, name: 'Absolution', v: [30, 50], d: (v) => `Clearing a wave heals ${v} HP` },
   { id: 'boots', k: '%', path: 'body', max: 2, icon: 18, name: 'Rubber Boots', v: [12, 20], d: (v) => `Take ${v}% less damage. Slag, slime and live floor can’t touch you` },
-  { id: 'wake', k: 'dmg', path: 'body', max: 2, icon: 4, name: 'Baptismal Wake', v: [30, 48], d: (v) => `Dashing sends out a wave that deals ${v} damage` },
-  { id: 'backdraft', k: 'dmg', path: 'body', max: 2, icon: 20, name: 'Backdraft', v: [34, 54], d: (v) => `Dashing leaves an explosion that deals ${v} damage` },
+  { id: 'shock', k: '%', path: 'body', max: 3, icon: 14, name: 'Aftershock', v: [35, 70, 105], d: (v) => `Dives hit ${v}% harder and wider. Hard landings slam too` },
+  { id: 'wake', k: 'dmg', path: 'body', max: 2, icon: 4, name: 'Baptismal Wake', v: [34, 54], d: (v) => `A dive sends a wave out all around that deals ${v} damage` },
   // the Council's own tricks. Each one joins the pool once its boss is beaten; `from` is the first act after that, `boss` lets repeat players have it earlier
   { id: 'step', k: 'dmg', path: 'council', from: 5, boss: 'quake', max: 3, icon: 21, name: 'Loaded Step', v: [45, 75, 105], d: (v) => `A dash leaves two footprints. Both erupt for ${v} damage and throw people in the air` },
   { id: 'rack', k: 'dmg', path: 'council', from: 3, boss: 'slayer', max: 3, icon: 22, name: 'Rack ’Em', v: [55, 90, 125], d: (v) => `Every third blast sends an eight ball that deals ${v} damage` },
   { id: 'static', k: 'dmg', path: 'council', from: 6, boss: 'crackler', max: 3, icon: 23, name: 'Static Cling', v: [34, 58, 82], d: (v) => `Hosing a drenched enemy arcs to two others for ${v} damage` },
-  { id: 'clap', k: 'dmg', path: 'council', from: 4, boss: 'ass', max: 3, icon: 24, name: 'Clap Back', v: [80, 130, 180], d: (v) => `Dash through an attack and the air claps back for ${v} damage. You get 20 water for it` },
+  { id: 'clap', k: 'dmg', path: 'council', from: 4, boss: 'ass', max: 3, icon: 24, name: 'Clap Back', v: [80, 130, 180], d: (v) => `Dash into an attack to parry it. The air around you explodes for ${v} damage and you get 20 water back` },
   { id: 'thread', k: '%', path: 'council', from: 7, boss: 'weaver', max: 3, icon: 25, name: 'Group Thread', v: [40, 65, 90], d: (v) => `Soak somebody through and they’re tied to everyone near them. They share ${v}% of the pain` } ];
 /** Has this trick been earned by act a? */
 /** You beat the whole council: their tricks are yours from the first benediction. */

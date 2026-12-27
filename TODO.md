@@ -12,8 +12,10 @@ What's open. Everything already built is in `CHANGELOG.md`. Etienne's notes from
 - **Burning things answer back.** `SPIT` in `src/blaze.js`. Watch whether the next new player looks up.
 
 ## Agreed, in this order
-1. **Signature benedictions** (he likes that they come from Hades). Rank II changes how a card behaves. At rank III: a *signature* (one per run) or a *pair* with a card from another path. Hydro Lance: the Railgun. Aftershock: Cannonball. Plain numbers stay plain. Look at the weaker council cards again while doing it.
+1. **Signature benedictions** (he likes that they come from Hades). Rank II changes how a card behaves. At rank III: a *signature* (one per run) or a *pair* with a card from another path. Hydro Lance: the Railgun. Aftershock: Cannonball (now both in Body). Plain numbers stay plain. Look at the weaker council cards again while doing it.
 2. **Tiers.** A new attack for every boss and more health. Remember that later runs have the council cards, so Jon is stronger too.
+
+3. **A look for every benediction that's active**, one or two at a time so the screen doesn't fill up. Done: Clap Back, Baptismal Wake. Next in line: Slipstream and Backdraft (both a dash), then Hydro Lance and Rack 'Em (both a blast), then Scalding Faith and Split Stream (both the hose).
 
 ## Marinating
 - **Mini-bosses instead of the endless waves.** Start from a meme, and doing the job is what beats him. Neither round has landed yet (Mr. Fine, the Miner, the Supervisors, the Update; Dumpster Fire, the Ship, the Moth, the Seagull). He has to have pictures for whoever it is, so ask what he's got.

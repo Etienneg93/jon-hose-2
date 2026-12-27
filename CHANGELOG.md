@@ -1,6 +1,11 @@
 # What's been done
 
 ## 27 December
+- **DJ Molex, the enemy**: his speed-up is a ring on the floor now. It starts at 15 m and grows to 36 as he turns it up, and everybody in it runs 18% to 60% faster (it was up to 42% for the whole arena, and nothing at first). The song speeding up is unchanged. Numbers in `AURA` (`src/extras.js`).
+- **DJ Molex, the friend**: the song only speeds up a little (6% instead of 16%).
+- **Benediction paths sorted by what they do.** Air is flying and dashing: it got Backdraft, and its five-card reward Thunderhead now strikes where a dash ends. Body is defence and diving: it got Aftershock, and Baptismal Wake is now a ring of water a dive sends out (34/54). Communion heals 6 instead of 2 for a kill with a dive.
+- **Dive starts smaller**: 3.3 m instead of 4.3, and Aftershock widens it to 4.0, 4.7 and 5.4. Numbers in `TUNE.diveR` and `DIVE.grow`.
+- **Clap Back is a parry** (`src/burst.js`): dash into an attack and the air around you explodes. Whatever was thrown at you goes back.
 - **Bonus round** (`src/scrap.js`). A thug parks at Beggo's and leaves. Beggo will buy the car, he just needs it in smaller pieces. 30 seconds, water's free. The car is cut into 28 parts that dent where you hit them and come off one by one, with an alarm that gets worse. Beggo runs out and collects whatever lands. Take everything off and the rest comes back down as a cube (300). Then the owner comes back. After a boss, if the act's street was SPOTLESS, once a run. Once seen it's in the title screen under Allies (or add `?bonus` to the address). Its own line on the receipt.
 - **Doomscroll** (`src/scroll.js`), the ride from Act 5 to 6. Nine clips starring everybody, and a skip button that would rather you stayed: it counts down, runs away, gets knocked off a table by Catienne, asks if you're sure. Last one is a live stream of you. Points only, on the receipt as Screen time.
 - **Ally wheel** (`src/wheel.js`). Hold the ally button, the fight slows to a crawl, point at a face and let go. A quick press still calls. Works with a stick.
