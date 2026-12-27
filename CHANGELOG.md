@@ -1,6 +1,12 @@
 # What's been done
 
 ## 27 December
+- **Sparkplugs.** On their own current they circle you and do the little dash. When one plugs into the coil he charges the others, all of them speed up and they link: two flank you with a wire between them, three or more run round you, stop, warm the wires up and walk in, and whoever's in the middle at the end gets struck. Knock one out and it breaks. All of it in `CAGE` (`src/signature.js`) and `JUICE` (`src/volt.js`). The pegs and the wire they threw at you in the air are gone, and so is the dotted circle. Uncharged they run at 7 m/s instead of 8.8.
+- **Two benedictions in a row.** One earned by washing waits for the end of the wave: WAVE CLEARED, the level-up twice, then two picks, 1 of 2 and 2 of 2.
+- **The quiz is ON THE CLOCK now** (`src/show.js`): a real stage in front of the coil with a sign, curtains, bulbs that count down and two hosts, a film the first time, fourteen new questions, all in English. Stand on an answer for a second and a half to lock it in. Retries get the short version of the film.
+- **DJ Molex.** His reach is a dance floor and everybody dancing has notes over their head. The bass wave is an equalizer standing in a ring (`src/bass.js`).
+- **Absolution** gives back 35 and 50% instead of 60 and 90%.
+- **Build page.** New gauges, proper joints where the risers meet the pipe, and no more text about what opens next.
 - **The Sparkplugs from the film are the ones you fight.** They used to vanish and new ones dropped in. The same three stay where they stood, charged.
 - **Live floor** belongs to them alone now: Jon's lightning doesn't leave any. It's dark with blue-white cracks and a red outline instead of a red pool. `crk` in `src/world.js`.
 - **Sparkplug attacks** (`src/wire.js`): the wires between them are solid cables, amber while they warm up and thrashing when live, with a red line on the floor under them. Charged ones dash at you, with a lane first and afterimages behind (the dash was in the code all along and nothing ever used it). They plug in with one thick cable, glow on the floor while charged, and go out like a light bulb.

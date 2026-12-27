@@ -30,7 +30,7 @@ const DOES = {
   chin: 'Fills his chin, then lets it all out. It hits everybody close to him, his own side too.',
   stalker: 'Vanishes, turns up behind you and stabs. After that he’s open for two seconds.',
   hosi: 'Hoses for hair. They all go at once, and he spins. Then his eyes light up: look at him and you can’t move.',
-  spark: 'They stand around you and run live wires to each other. On its own, one pegs a wire into the ground.',
+  spark: 'Dashes at you. When one plugs in, he charges the others, and three or more build a cage of live wires around you.',
   coil: 'Sends lightning walking down the street in a straight line. When it shorts out, everybody near it gets some.',
   dj: 'Never leaves the deck. He keeps turning it up, and the whole room gets faster. Blast him and it goes down.',
   pasta: 'Throws a noodle at somebody, and a second one fills up with spaghetti next to him. Alone, he makes another of himself.',

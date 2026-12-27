@@ -70,7 +70,7 @@ Controller buttons can be changed under Controls, on the start screen or while p
 - `src/skip.js`: the rooftops between Act 4 and 5, and the truck that skips across them.
 - `src/live.js`: being live in Act 5, and the film that shows it first.
 - `src/dummy.js`: the tutorial's target dummy, which teaches soak, blast, dive and dash. `src/thread.js`: the Group Thread card.
-- `src/show.js`: the quiz in Act 5. Nothing spawns while it's on. Questions and answers are at the top.
+- `src/show.js`: ON THE CLOCK, the quiz in Act 5, with its stage and its film. Nothing spawns while it's on. Questions and answers are at the top.
 - `src/golden.js`: the introduction the first time each enemy turns up, and the longer one for its golden version. All the one-liners are in `HI` and `WHO`.
 - `src/moments.js`: each boss's trick at half health, the one rescue per boss, and what the Memeweaver does to hydrants.
 - `src/roll.js`: the Mummies' thrown toilet rolls and the paper streamers they leave.
@@ -80,6 +80,7 @@ Controller buttons can be changed under Controls, on the start screen or while p
 - `src/sidekick.js`: the picked ally who stands behind Jon on the menu once you've played before.
 - `src/council.js`: the Council chamber, where a beaten boss hands over his benediction, and all five do once the Memeweaver falls.
 - `src/actmenu.js`: act select on the start screen.
+- `src/bass.js`: DJ Molex's dance floor, the notes and his bass wave.
 - `src/recruits.js`: the second wave of allies: Bjarki the Showman, Jónus, DJ Molex and the Dummy.
 - `sculpt/facekit.mjs`: heads and painted faces for everybody without a portrait to work from. `sculpt/showmen.mjs`: the two hosts and their jackets. Run `node sculpt/slim.mjs assets/*.glb` after any bake.
 
