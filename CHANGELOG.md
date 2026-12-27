@@ -1,6 +1,8 @@
 # What's been done
 
 ## 27 December
+- **Clap Back** uses the same dome of air as Ass Man's clap. Every dome is gone after a second of real time at most, whatever the game is doing.
+- **DJ Molex's volume** is a thin bar under his health bar, not a meter on the screen.
 - **Bonus round, second pass** (`src/scrap.js`). Washing 75% of an act earns it (it was 45%, once a run; now once per act, Acts 1 to 5), and the corner of the screen shows it as a fourth step. Knocking off 22 of the 28 parts earns a benediction, counted under the timer. The film with the thug only plays the first time in a run. The street is still clean when you come back.
 - **Car parts look like car parts**: cut straight along the panel lines, with thickness, a dark inside and real window openings. Dents are softer, loose parts land flat, and Beggo stacks them by kind. The quiz song plays.
 - **Beggo stops circling**: he runs around the car instead of into it, slows down to pick things up, and when there's nothing to fetch he trots to a new spot, rubs his hands or points.
