@@ -1,6 +1,7 @@
 # What's been done
 
 ## 27 December
+- **Try any build in the practice yard.** Pause there and the Build page has every benediction on it: click to add a rank, right click to take one off, press a wheel to set a path to 3, 5 or 10 cards. Works while you play, with mouse or controller, and is remembered for next time. Council cards you haven't earned show a question mark (`?yard` opens them if you've beaten nobody). `turn`, `fill`, `strip`, `dress` in `src/build.js`, `src/panel.js`.
 - **The Crackler's call** (`src/overdrive.js`, numbers in `DRIVE`): one crack of the neck, then 15 dashes through everybody, each faster than the last, with afterimages, and a lightning blast at the end. The afterimages are a class now (`Echo` in `src/streak.js`).
 - **Sparkplugs charge themselves** during fights: every 11 to 17 seconds one runs to the coil and plugs in for a second. Charged, he's bigger, 35% faster, hits 30% harder and throws his own friends for 10 seconds. A blast stops him on the way or at the coil, a good soaking shorts him out. `JUICE` in `src/volt.js`.
 - **The coil in the Power Cut**: while Jon needs it, it's the brightest thing in the building. Once he's live it goes dark, and the transformers are what's left to look at.

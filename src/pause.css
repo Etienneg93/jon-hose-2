@@ -46,6 +46,12 @@
 .rs .hd .nd{transform:rotate(calc(-120deg + var(--n)*24deg));transform-origin:26px 26px}
 #pl{position:relative;display:flex;align-items:center;gap:16px;min-height:62px;margin-top:2px;padding:8px 20px;border-radius:5px;color:#2b1a05;background:linear-gradient(100deg,#ffffff4d,#0000 24%,#ffffff2e 58%,#0000 74%),linear-gradient(#e0ae4f,#b98425);box-shadow:inset 0 1px 0 #ffe7ae,inset 0 -2px 0 #7d5411,0 3px 8px #0009;font-size:18px;line-height:1.2}
 #pl b{font:400 19px/1.1 "Bowlby One",Impact,sans-serif;flex:none;text-shadow:0 1px 0 #ffe1a080}
+/* the practice yard: every card is there, and the wheels turn when you press them */
+#bs.yd .lq{transition:height .45s cubic-bezier(.2,.75,.25,1)}#bs.yd .nd,#bs.yd .vw{transition:transform .4s cubic-bezier(.3,1.5,.5,1)}
+#bs.yd .cd{gap:9px 8px}@media (max-width:1450px){#bs.yd .cd{gap:8px 6px}#bs.yd .cd button{width:36px;height:36px}#bs.yd .cd button i{margin:1px}}#bs.yd .cd button.off{filter:grayscale(1) brightness(.62);box-shadow:0 0 0 2px #7b858f,0 3px 6px #000b}#bs.yd .cd button.off:hover,#bs.yd .cd button.off:focus-visible{filter:none}
+#bs.yd .cd button.no{background:#171b20;box-shadow:0 0 0 2px #4a545e;color:#6f7a85;font:400 18px "Bowlby One",Impact;cursor:default}
+.rs .vb{position:absolute;left:23px;bottom:calc(var(--u)*var(--at));width:46px;height:46px;margin:0 0 -23px -23px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;z-index:4}.rs .vb:hover,.rs .vb:focus-visible{outline:none;box-shadow:0 0 0 3px #ffd66e}.rs .cl+.vw:has(+.vb:hover){transform:rotate(110deg)}
+[data-pv=build]{position:relative}#pause #bz{position:absolute;right:14px;bottom:11px;font-size:16px;padding:9px 16px 10px;background:#2a3037;color:var(--cream);border-radius:6px;box-shadow:0 2px 0 #14181d}#pause #bz[hidden]{display:none}#bs.yd~#pl{padding-right:210px}
 /* first look: the water comes up, and the valves it passes swing open */
 .rs.in .lq{animation:rise .95s cubic-bezier(.2,.75,.25,1) calc(var(--i)*90ms) backwards}.rs.in .got .vw{animation:turn .6s cubic-bezier(.3,1.5,.5,1) calc(var(--i)*90ms + var(--at)*120ms) backwards}.rs.in .nd{animation:nd .9s cubic-bezier(.3,1.5,.5,1) calc(var(--i)*90ms) backwards}
 @keyframes rise{from{height:0}}@keyframes turn{from{stroke:#6b747d;transform:rotate(18deg)}}@keyframes nd{from{transform:rotate(-120deg)}}

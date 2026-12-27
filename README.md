@@ -80,7 +80,9 @@ Controller buttons can be changed under Controls, on the start screen or while p
 - `src/recruits.js`: the second wave of allies: Bjarki the Showman, Jónus, DJ Molex and the Dummy.
 - `sculpt/facekit.mjs`: heads and painted faces for everybody without a portrait to work from. `sculpt/showmen.mjs`: the two hosts and their jackets. Run `node sculpt/slim.mjs assets/*.glb` after any bake.
 
-Addresses for testing: `?yard` opens every ally in the practice yard.
+The practice yard's pause screen lets you put on any benedictions you like.
+
+Addresses for testing: `?yard` opens every ally and every Council card in the practice yard.
 - `src/proc.js`: icons and effects that show an ability is ready or a benediction just fired.
 - `src/pad.js`, `src/input.js`: controller menus, remapping, pads the browser doesn't recognise.
 - `src/shot.js`: finds a clear camera angle once per shot, for summons, introductions and cutscenes.
