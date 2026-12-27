@@ -44,6 +44,8 @@ Controller buttons can be changed under Controls, on the start screen or while p
 - `src/rail.js`: the Railgun and its rack in the practice yard.
 - `TODO.md`: what's open, and what's waiting for a decision. `CHANGELOG.md`: what's been done.
 - `src/earth.js`: Diggers, Rubblers, Stalkers, barricades and flying rubble.
+- `src/sight.js`: what the benedictions look like when they go off.
+- `src/wire.js`: a length of electricity between two points.
 - `src/dispenser.js`: the Thug-O-Mat, the practice yard's enemy dispenser.
 - `src/overdrive.js`: the Crackler when you call him.
 - `src/volt.js`: lightning, live floor, charge, Sparkplugs and Coils.

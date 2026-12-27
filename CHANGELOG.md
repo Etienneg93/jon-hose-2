@@ -1,6 +1,12 @@
 # What's been done
 
 ## 27 December
+- **The Sparkplugs from the film are the ones you fight.** They used to vanish and new ones dropped in. The same three stay where they stood, charged.
+- **Live floor** belongs to them alone now: Jon's lightning doesn't leave any. It's dark with blue-white cracks and a red outline instead of a red pool. `crk` in `src/world.js`.
+- **Sparkplug attacks** (`src/wire.js`): the wires between them are solid cables, amber while they warm up and thrashing when live, with a red line on the floor under them. Charged ones dash at you, with a lane first and afterimages behind (the dash was in the code all along and nothing ever used it). They plug in with one thick cable, glow on the floor while charged, and go out like a light bulb.
+- **Rubber Boots, reworked**: 12% or 20% less damage, and twice that from fire, slag, gas and live floor. They used to make you immune to slag, slime damage and live floor at rank 1.
+- **Benediction looks** (`src/sight.js`): Split Stream is an arc of water, Scalding Faith steams and glows, Static Cling, Hydro Lance and Slipstream leave something you can see, Backdraft and Loaded Step blow the floor open, Aftershock cracks it, Thunderhead is a proper bolt.
+- **Black dots** in some effects are gone: a few shaders divided nothing by nothing.
 - **Jon can't use the coil until the Power Cut.** Before that it belongs to the Sparkplugs. The film moved to the first wave of Act 5, and LIVE WIRE is an ordinary fight now. `coil.open`, set in `src/acts.js`.
 - **Sparkplugs share.** The one who plugged himself in charges the others down the wires while they're blue, in about five seconds. Only he can, so put him down and it stops. Nobody gets thrown any more. `JUICE.share`.
 - **Live floor is on the floor.** It was never drawn, only sparks in the air above it. Red bites, blue is yours, dark and shiny is wet and could be next. It glows for 0.3 seconds before it hurts (`GRACE` in `src/volt.js`).
