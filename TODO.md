@@ -3,7 +3,7 @@
 What's open. Everything already built is in `CHANGELOG.md`. Etienne's notes from the blind playtest on 26 December are the reason for most of this.
 
 ## Built on 27 December, needs a play
-- **Bonus round: "MY CAR!"** Wreck the thug's car in Beggo's scrapyard. All numbers in `SCRAP` and `PART` (`src/scrap.js`). Opens after a boss if you washed 45% of that act (SPOTLESS), once a run. Watch whether 45% is too much to ask.
+- **Bonus round: "MY CAR!"** Wreck the thug's car in Beggo's scrapyard. All numbers in `SCRAP` and `PART` (`src/scrap.js`). Opens after a boss if you washed 75% of that act (`SCRAP.clean`); 22 of 28 parts earn a benediction (`SCRAP.need`). Watch whether anybody reaches 75%, and whether 22 is too easy.
 - **Doomscroll**, the ride from Act 5 to 6. `SCROLL` in `src/scroll.js`.
 - **Skipping Stone**, the ride from Act 4 to 5. `SKIP` in `src/skip.js`.
 - **Ally wheel**: hold the ally button. `WHEEL` in `src/wheel.js`.

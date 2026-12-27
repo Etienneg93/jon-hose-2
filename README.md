@@ -98,7 +98,7 @@ Addresses for testing: `?yard` opens every ally in the practice yard.
   The scripts read portraits from the first game's `sprites/` folder; clone it next to this folder or set `JH1_SPRITES`.
 
 ## Hose and blast
-Spray soaks enemies. A blast hits soaked enemies for up to 90% more and uses the soak up. Hose kills drop 18 water early on and less in later acts. The first two kills of a blast drop a little and the rest drop none. Champions drop more. Washing sludge off the street is optional: 10%, 25% and 45% each pay a bonus. Hydrants hold 130 and refill slowly. Mummies shrug off a blast until they are wet. Gold elites ignore the knockback until they are soaked. Aiming straight down and hitting nobody costs less, so blast jumps stay cheap.
+Spray soaks enemies. A blast hits soaked enemies for up to 90% more and uses the soak up. Hose kills drop 18 water early on and less in later acts. The first two kills of a blast drop a little and the rest drop none. Champions drop more. Washing sludge off the street is optional: 10%, 25% and 45% each pay a bonus, and 75% earns the bonus round after the boss. Hydrants hold 130 and refill slowly. Mummies shrug off a blast until they are wet. Gold elites ignore the knockback until they are soaked. Aiming straight down and hitting nobody costs less, so blast jumps stay cheap.
 
 ## Save data
 Progress is saved on arrival at each act and shows up as Continue on the title screen. Unlocked allies, unlocked acts, enemies already introduced and controller buttons are kept separately. All of it lives in the browser's local storage.

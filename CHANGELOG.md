@@ -1,6 +1,10 @@
 # What's been done
 
 ## 27 December
+- **Bonus round, second pass** (`src/scrap.js`). Washing 75% of an act earns it (it was 45%, once a run; now once per act, Acts 1 to 5), and the corner of the screen shows it as a fourth step. Knocking off 22 of the 28 parts earns a benediction, counted under the timer. The film with the thug only plays the first time in a run. The street is still clean when you come back.
+- **Car parts look like car parts**: cut straight along the panel lines, with thickness, a dark inside and real window openings. Dents are softer, loose parts land flat, and Beggo stacks them by kind. The quiz song plays.
+- **Beggo stops circling**: he runs around the car instead of into it, slows down to pick things up, and when there's nothing to fetch he trots to a new spot, rubs his hands or points.
+- **45% washed is SPARKLING now, 75% is SPOTLESS.** The benediction for 45% no longer pays out the wave's suds a second time.
 - **DJ Molex, the enemy**: his speed-up is a ring on the floor now. It starts at 15 m and grows to 36 as he turns it up, and everybody in it runs 18% to 60% faster (it was up to 42% for the whole arena, and nothing at first). The song speeding up is unchanged. Numbers in `AURA` (`src/extras.js`).
 - **DJ Molex, the friend**: the song only speeds up a little (6% instead of 16%).
 - **Benediction paths sorted by what they do.** Air is flying and dashing: it got Backdraft, and its five-card reward Thunderhead now strikes where a dash ends. Body is defence and diving: it got Aftershock, and Baptismal Wake is now a ring of water a dive sends out (34/54). Communion heals 6 instead of 2 for a kill with a dive.
