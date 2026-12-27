@@ -1,6 +1,9 @@
 # What's been done
 
 ## 27 December
+- **The Crackler's call** (`src/overdrive.js`, numbers in `DRIVE`): one crack of the neck, then 15 dashes through everybody, each faster than the last, with afterimages, and a lightning blast at the end. The afterimages are a class now (`Echo` in `src/streak.js`).
+- **Sparkplugs charge themselves** during fights: every 11 to 17 seconds one runs to the coil and plugs in for a second. Charged, he's bigger, 35% faster, hits 30% harder and throws his own friends for 10 seconds. A blast stops him on the way or at the coil, a good soaking shorts him out. `JUICE` in `src/volt.js`.
+- **The coil in the Power Cut**: while Jon needs it, it's the brightest thing in the building. Once he's live it goes dark, and the transformers are what's left to look at.
 - **Clap Back** uses the same dome of air as Ass Man's clap. Every dome is gone after a second of real time at most, whatever the game is doing.
 - **DJ Molex's volume** is a thin bar under his health bar, not a meter on the screen.
 - **Bonus round, second pass** (`src/scrap.js`). Washing 75% of an act earns it (it was 45%, once a run; now once per act, Acts 1 to 5), and the corner of the screen shows it as a fourth step. Knocking off 22 of the 28 parts earns a benediction, counted under the timer. The film with the thug only plays the first time in a run. The street is still clean when you come back.
