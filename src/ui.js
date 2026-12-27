@@ -30,7 +30,7 @@ export const ui = {
   /** The introduction is waiting for you. */
   nameGo(on) { if (on === this.ng) return; this.ng = on; if (on) this.key('ngo', '<kbd>Click</kbd> to continue'); $('ngo').className = on ? 'on' : ''; },
   nameSize(k) { $('nc').style.fontSize = ''; $('nc').firstChild.style.fontSize = `calc(clamp(40px,7.4vw,104px)*${k})`; },
-  noDive() { const e = $('dv'); e.classList.remove('no'); void e.offsetWidth; e.classList.add('no'); G.ui.tip('dive', 'Dives cost water.', 3.5); },
+  noDive() { const e = $('dv'); e.classList.remove('no'); void e.offsetWidth; e.classList.add('no'); G.ui.tip('dive', 'A dive costs water. Land on somebody and you get it back.', 4); },
   ask(text, yes, fn) { $('pr').style.display = 'none'; $('cf').style.display = 'flex'; $('cft').textContent = text; $('cfy').textContent = yes; $('cfy').onclick = () => { this.unask(); fn(); }; $('cfn').onclick = () => { play('ui'); this.unask(); }; $('cfn').focus(); }, unask() { $('pr').style.display = ''; $('cf').style.display = 'none'; },
   lesson(on) { const e = $('les'); e.className = on ? 'on' : ''; if (on) { const id = current(), A = ALLIES[id]; $('lp').style.backgroundImage = pic(id); $('ln').textContent = A.name; $('ld').textContent = A.does; } },
   /** Full meter, busy fight, still not used: say so, and keep saying so. */

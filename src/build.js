@@ -30,11 +30,11 @@ export const UPS = [
   { id: 'wake', k: 'dmg', path: 'body', max: 2, icon: 4, name: 'Baptismal Wake', v: [30, 48], d: (v) => `Dashing sends out a wave that deals ${v} damage` },
   { id: 'backdraft', k: 'dmg', path: 'body', max: 2, icon: 20, name: 'Backdraft', v: [34, 54], d: (v) => `Dashing leaves an explosion that deals ${v} damage` },
   // the Council's own tricks. Each one joins the pool once its boss is beaten; `from` is the first act after that, `boss` lets repeat players have it earlier
-  { id: 'step', k: 'dmg', path: 'council', from: 5, boss: 'quake', max: 3, icon: 21, name: 'Loaded Step', v: [60, 100, 140], d: (v) => `Dashing plants a footprint that erupts and deals ${v} damage` },
+  { id: 'step', k: 'dmg', path: 'council', from: 5, boss: 'quake', max: 3, icon: 21, name: 'Loaded Step', v: [45, 75, 105], d: (v) => `A dash leaves two footprints. Both erupt for ${v} damage and throw people in the air` },
   { id: 'rack', k: 'dmg', path: 'council', from: 3, boss: 'slayer', max: 3, icon: 22, name: 'Rack ’Em', v: [55, 90, 125], d: (v) => `Every third blast sends an eight ball that deals ${v} damage` },
   { id: 'static', k: 'dmg', path: 'council', from: 6, boss: 'crackler', max: 3, icon: 23, name: 'Static Cling', v: [34, 58, 82], d: (v) => `Hosing a drenched enemy arcs to two others for ${v} damage` },
-  { id: 'clap', k: 'dmg', path: 'council', from: 4, boss: 'ass', max: 3, icon: 24, name: 'Clap Back', v: [60, 110, 160], d: (v) => `Dash through an attack and the air claps back for ${v} damage` },
-  { id: 'thread', k: '%', path: 'council', from: 7, boss: 'weaver', max: 3, icon: 25, name: 'Group Thread', v: [40, 65, 90], d: (v) => `Every third blast ties a crowd together. They share ${v}% of the pain` } ];
+  { id: 'clap', k: 'dmg', path: 'council', from: 4, boss: 'ass', max: 3, icon: 24, name: 'Clap Back', v: [80, 130, 180], d: (v) => `Dash through an attack and the air claps back for ${v} damage. You get 20 water for it` },
+  { id: 'thread', k: '%', path: 'council', from: 7, boss: 'weaver', max: 3, icon: 25, name: 'Group Thread', v: [40, 65, 90], d: (v) => `Soak somebody through and they’re tied to everyone near them. They share ${v}% of the pain` } ];
 /** Has this trick been earned by act a? */
 /** You beat the whole council: their tricks are yours from the first benediction. */
 const beaten = () => !!G.roster?.open.has('weaver'); const may = (u, a) => !u.from || beaten() || a >= u.from || a >= 3 && !!G.roster?.open.has(u.boss);

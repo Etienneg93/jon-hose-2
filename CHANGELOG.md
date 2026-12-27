@@ -1,6 +1,9 @@
 # What's been done
 
 ## 27 December
+- **Going live (Act 5):** a Sparkplug shows it first: touches the coil, lights up, shocks two friends (`src/live.js`). While you hose the coil, a ring round the crosshair fills and Jon starts to glow. Going live throws everyone nearby. The same ring is the time left, amber for the last 3 seconds. The coil fills in about 1.5 s less water time.
+- **Dive:** a mark on the ground shows where you'll land, and you can aim it. Gold means somebody soaked is under it: they burst and hurt whoever is beside them. Water comes back for everyone you hit (8 for the first, 5 each after, up to the 18 a dive costs), climbing is free for 1.1 s after a hit, and the wait drops from 2.2 to 1.2 s. People you throw up take 1.7 times damage from a blast (SMACKED). Numbers in `DIVE` (`src/player.js`).
+- **Three council cards reworked.** *Loaded Step*: two footprints a dash, half the fuse, bigger, and they throw people up. *Clap Back*: 80/130/180 instead of 60/110/160, refills 20 water, readies the dash, and can go off twice as often. *Group Thread*: no longer needs blasts. Anybody soaked through is tied to everyone within 7 m, however they got wet.
 - **Railgun** (`src/rail.js`): one narrow shot as far as the wall, through everybody. 2.2 times a blast on the first body and 0.35 more for each one after. Slower to reload. In the practice yard, on a rack.
 - **Fires:** the source throws a burning lump back when you clean flames far away from it and leave it alone.
 - **Controller menus** rebuilt after a playtester couldn't change allies: down from Start used to drop you into the Controls page, where A starts rebinding buttons.
