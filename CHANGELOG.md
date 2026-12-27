@@ -5,6 +5,7 @@
 - **Two benedictions in a row.** One earned by washing waits for the end of the wave: WAVE CLEARED, the level-up twice, then two picks, 1 of 2 and 2 of 2.
 - **The quiz is ON THE CLOCK now** (`src/show.js`): a real stage in front of the coil with a sign, curtains, bulbs that count down and two hosts, a film the first time, fourteen new questions, all in English. Stand on an answer for a second and a half to lock it in. Retries get the short version of the film.
 - **DJ Molex.** His reach is a dance floor and everybody dancing has notes over their head. The bass wave is an equalizer standing in a ring (`src/bass.js`).
+- **The bonus round is a portal.** After the boss a hoop opens (`src/portal.js`). Walk through it, or past it to the truck. You come back out of the same hoop into the same place: the street, its lights, what you washed and what the boss left behind are put away with `W.stash()` (`src/world.js`) and brought back as they were.
 - **Absolution** gives back 35 and 50% instead of 60 and 90%.
 - **Build page.** New gauges, proper joints where the risers meet the pipe, and no more text about what opens next.
 - **The Sparkplugs from the film are the ones you fight.** They used to vanish and new ones dropped in. The same three stay where they stood, charged.
