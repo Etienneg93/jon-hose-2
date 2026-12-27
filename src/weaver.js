@@ -60,6 +60,8 @@ export class Possessed extends Enemy {
   blasted(d, x, z, k) { this.str?.hit(0.16); if (this.pal) return; this.vel.x += x * k * 0.3; this.vel.z += z * k * 0.3; play('thwack'); }
   /** One thread gone. He's hauled away from you, and whoever is holding him takes it personally. */
   onSnap() { this.stop(); const p = this.pos, P = G.player.pos, x = p.x - P.x, z = p.z - P.z, l = Math.hypot(x, z) || 1; this.vel.set(x / l * 15, 8, z / l * 15); p.y += 0.05; this.release('launch'); this.wait = HELD.snap; play('laugh'); G.score(15); }
+  /** A knock from outside doesn't stop an attack, so it doesn't get to hide the warning either. */
+  set(s) { const l = this.act && this.lane; if (l) this.lane = null; super.set(s); if (l) this.lane = l; }
   stop() { const a = this.act; this.act = null; if (!a) return; a.m.off?.(this); if (this.lane) { G.scene.remove(this.lane); this.lane = null; } this.pos.y = Math.max(0, this.pos.y); }
   zapped() { } blink(x, z) { return Crackler.prototype.blink.call(this, x, z); }
   die() { } spray() { if (this.pal) return; this.soak = Math.min(1, this.soak + 0.004); this.stagger = 0.1; this.hurt(); }
