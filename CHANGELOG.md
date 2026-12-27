@@ -8,6 +8,8 @@
 - **The bonus round is a portal.** After the boss a hoop opens (`src/portal.js`). Walk through it, or past it to the truck. You come back out of the same hoop into the same place: the street, its lights, what you washed and what the boss left behind are put away with `W.stash()` (`src/world.js`) and brought back as they were.
 - **The doomscrolling stage.** The feed is on a real phone now, with a status bar, a battery running out and rounded glass. Behind it everybody else's phones and light rushing past when you skip, and the rooms have floors. Nobody's cape comes through a button, the stomping clip's button can't leave the screen, Jon stands on the truck and the dive badge is gone there.
 - **Holy Shell** waits while there's a film or a ride, and grows back when Jon is on his own feet.
+- **The receipt** on the finish screen drops in and adds itself up line by line to the final score, then gets stamped. A click goes straight to the end (`tally` in `src/bill.js`).
+- **The Hydrantagonist** can't get stuck any more. With Father Jon and the Memeweaver called together, the friendly Memeweaver picked it up the moment its last thread was cut, and it never fell.
 - **Absolution** gives back 35 and 50% instead of 60 and 90%.
 - **Build page.** New gauges, proper joints where the risers meet the pipe, and no more text about what opens next.
 - **The Sparkplugs from the film are the ones you fight.** They used to vanish and new ones dropped in. The same three stay where they stood, charged.

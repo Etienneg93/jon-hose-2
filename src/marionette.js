@@ -5,7 +5,7 @@ import * as THREE from 'three'; import { G, V, Q, X, clamp, lerp, damp, sstep, r
 export const SHOW = { on: 1.15, go: 3.3, end: 10.6, off: 12.9, tie: 6, slam: 95, R: 4.6, clap: 150, most: 14 };
 const S = 4.4, BEAT = 2.1, TIPS = ['h0', 'h1', 'h2', 'h3', 't1'], t1 = V(), t2 = V(), t3 = V();
 const foes = () => G.enemies.filter((e) => !e.dead && !e.gone && !e.pal && !e.hidden && e.state !== 'drop' && e.kind !== 'dummy'), boss = () => G.boss?.alive && G.boss.state !== 'enter' ? G.boss : null, flat = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
-const fits = (e) => !e.strung && !e.str && !e.held && !e.deep && !e.lit && e.state !== 'latch' && e.state !== 'hide';
+const fits = (e) => !e.strung && e.state !== 'drop!' && !e.str && !e.held && !e.deep && !e.lit && e.state !== 'latch' && e.state !== 'hide';
 const floor = (x, z, y) => Math.max(0, G.world.floor(x, z, y + 0.6)), spotOf = (B) => B.target?.() || B.core || B.pos;
 class Paw {
   constructor(i, o) { this.i = i; this.s = i ? -1 : 1; this.o = o; this.c = spawnChar('hand'); this.c.root.scale.set(S * this.s, S, S); for (const m of this.c.mats) m.side = THREE.DoubleSide; G.scene.add(this.c.root); this.pos = this.home(V()).add(V(0, 26, 0)); this.q = Q(); this.q1 = Q(); this.cv = [0.3, 0.3, 0.3, 0.3, 0.3]; this.st = 'home'; this.t = 0; this.cords = [0, 1, 2, 3, 4].map((k) => new Cord({ w: k < 3 ? 0.045 : 0.014, sag: 0.02 })); }
