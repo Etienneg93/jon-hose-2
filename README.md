@@ -41,7 +41,8 @@ Controller buttons can be changed under Controls, on the start screen or while p
 - `src/fresh.js`: tells people with an old tab open that there's a newer version (`version.json`, changed with every push).
 - `src/pals.js`: Mario and Catienne coming over to be petted, and the one last attack it earns.
 - `src/cine.js`: every boss entrance and exit, line by line, the scene where an ally joins you, and Beggo renting out his truck (`rental`). Act 3 opens with Ass Man in disguise, walking Mario (`stranger.glb`).
-- `TODO.md`: music, portraits, icons and ideas still wanted.
+- `src/rail.js`: the Railgun and its rack in the practice yard.
+- `TODO.md`: what's open, and what's waiting for a decision. `CHANGELOG.md`: what's been done.
 - `src/earth.js`: Diggers, Rubblers, Stalkers, barricades and flying rubble.
 - `src/volt.js`: lightning, live floor, charge, Sparkplugs and Coils.
 - `src/loom.js`: Copypasta and Clickbait.
