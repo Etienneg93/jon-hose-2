@@ -42,7 +42,7 @@ export class Player {
     if (this.boostT > 0) { g = 0; v.y = damp(v.y, 0, 10, dt); } v.y = Math.max(v.y - g * dt, this.diving ? -T.diveV : -T.fall);
     if (this.tangle > 0 && buffered('boost', T.buffer)) { play('paper'); G.ui.tip('tangle', 'Blast or dive to tear free.', 4); } if (ctrl && this.boostCd <= 0 && this.water >= 6 && buffered('boost', T.buffer)) this.boost(wl > 0.1 ? wx / wl : -sy, wl > 0.1 ? wz / wl : -cy);
     if (ctrl && this.blastCd <= 0 && buffered('blast', 0.22)) { if (this.water >= 12 || G.frz > 0) this.blast(); else play('dry'); }
-    if (ctrl && this.ally >= 100 && buffered('ally', 0.2)) { this.ally = 0; G.callAlly(); }
+    if (ctrl && this.ally >= 100 && buffered('call', 0.2)) { this.ally = 0; G.callAlly(); }
     // integrate in small steps so a boost never tunnels through a wall
     const n = Math.max(1, Math.ceil(v.length() * dt / 0.25)), was = this.ground, vy0 = v.y; this.ground = false;
     for (let i = 0; i < n; i++) {

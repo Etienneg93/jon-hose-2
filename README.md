@@ -59,6 +59,9 @@ Controller buttons can be changed under Controls, on the start screen or while p
 - `src/extras.js`: Hósi Slimak and his snail (knocked loose it sneaks off up a wall; catch it to unlock it), Burrito Jon, the DJ, the Chief of AI.
 - `src/cast.js`: Garbage Ass, Jónus, the Potato, Evil Hósi, the Chinman, Gobblivion. Models in `sculpt/cast.mjs`.
 - `src/panel.js`, `src/pause.css`: the pause screen, a pump panel with one riser per path.
+- `src/scrap.js`: the bonus round. Beggo's scrapyard, a car that comes apart, and Beggo picking it up.
+- `src/scroll.js`: the feed between Act 5 and 6, its clips and its skip buttons.
+- `src/wheel.js`: hold to swap allies. `src/swipe.js`: claws.
 - `src/skip.js`: the rooftops between Act 4 and 5, and the truck that skips across them.
 - `src/live.js`: being live in Act 5, and the film that shows it first.
 - `src/dummy.js`: the tutorial's target dummy, which teaches soak, blast, dive and dash. `src/thread.js`: the Group Thread card.

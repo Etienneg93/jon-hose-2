@@ -3,37 +3,23 @@
 What's open. Everything already built is in `CHANGELOG.md`. Etienne's notes from the blind playtest on 26 December are the reason for most of this.
 
 ## Built on 27 December, needs a play
-- **Skipping Stone**, the ride from Act 4 to 5. Timing windows, points and speed are in `SKIP` (`src/skip.js`).
+- **Bonus round: "MY CAR!"** Wreck the thug's car in Beggo's scrapyard. All numbers in `SCRAP` and `PART` (`src/scrap.js`). Opens after a boss if you washed 45% of that act (SPOTLESS), once a run. Watch whether 45% is too much to ask.
+- **Doomscroll**, the ride from Act 5 to 6. `SCROLL` in `src/scroll.js`.
+- **Skipping Stone**, the ride from Act 4 to 5. `SKIP` in `src/skip.js`.
+- **Ally wheel**: hold the ally button. `WHEEL` in `src/wheel.js`.
 - **Going live**, **dive**, and the three reworked council cards (Clap Back, Loaded Step, Group Thread).
-- **Railgun**, in the practice yard only. Numbers in `RAIL` (`src/rail.js`).
+- **Railgun**, in the practice yard only. `RAIL` in `src/rail.js`.
 - **Burning things answer back.** `SPIT` in `src/blaze.js`. Watch whether the next new player looks up.
-- **Controller menus.**
 
 ## Agreed, in this order
-1. **Act 5 to 6: Doomscroll.** The thumb swipes the truck into his feed. Clip after clip, and you're blasting the Skip button to get out: it moves, shrinks, counts down, turns into two buttons. All clips are our own, with the cast in them. Points only, on the receipt with the truck skipping.
-2. **Signature benedictions** (he likes that they come from Hades). Rank II changes how a card behaves. At rank III: a *signature* (one per run) or a *pair* with a card from another path. Hydro Lance: the Railgun. Aftershock: Cannonball. Plain numbers stay plain. Look at the weaker council cards again while doing it.
-3. **Tiers.** A new attack for every boss and more health. Remember that later runs have the council cards, so Jon is stronger too.
+1. **Signature benedictions** (he likes that they come from Hades). Rank II changes how a card behaves. At rank III: a *signature* (one per run) or a *pair* with a card from another path. Hydro Lance: the Railgun. Aftershock: Cannonball. Plain numbers stay plain. Look at the weaker council cards again while doing it.
+2. **Tiers.** A new attack for every boss and more health. Remember that later runs have the council cards, so Jon is stronger too.
 
-## Proposed, waiting for a yes
-
-**Mini-bosses instead of the endless waves.** Not harder fights. He can't be hurt while the job is undone, every step of the job takes a visible piece off him, and the last step finishes him or leaves him one blast from it. Enemies stop coming when he falls.
-- *Douse the Flames: Mr. Fine.* Sits at a little table in the middle of the fire with a cup of coffee and says it's fine. Every fire you put out makes him colder. When the last one goes, so does his coffee.
-- *Power Cut: the Miner.* A man in a hoodie on a tower of humming computers that eats the city's power. A cable to each transformer. Each one you light pulls a cable and a floor out of the tower, and the price chart on his screen drops.
-- *Water Main: the Supervisors.* One man digs, five stand round the hole with folded arms. Every hydrant you deliver fills the hole, until all six float past.
-- *Overload: the Update.* A screen that says "Don't turn off your Jon" and goes 30%, 31%, 30%. Four plugs. He moves the plugs.
-
-**Bonus stage: curling.** The council on a wet street, and they're the stones. Blast one off, then run ahead and hose the ground to make him slide further or bend. Closest to the middle. Ass Man sits. The Snail Man goes in his shell. The Quakewalker barely moves and then doesn't stop. Gary steers himself. Catienne walks off. Opens for cleaning every hydrant in an act or 100% of the floor.
-- Other option: a water balloon fight, teams picked like in school. Beggo is picked last.
-- Rejected: car wash, shower attendant.
-
-**Special allies.** Bertha and the Claims Adjuster are out.
-- *Jon from the first game.* His wonky animation is the moveset: slides while standing still, T-poses through people, hits things a metre from his fist. Whoever he hits turns into pixels and blinks out.
-- *Brenda.* Jon's plant from Green Thumb. She lands in a pot. Hose her and she grows, and she eats people. Unlock: get all the plants through the wave.
-- *The truck.* Nobody at the wheel. Straight through the crowd, and it goes on the bill.
-
-**A job for every ally.** Crowd, boss or rescue, written on the pick screen, then the weak ones get stronger at their own job. Share of a 14-strong crowd today: Mario 22%, Jónus 47%, Ass Man 48%, Gobbi 55%, Gary 57%, Catienne 58%, Quakewalker 59%.
-
-**Beggo's shop, second version.** No new currency: everything is on credit. Between acts he opens the side of the truck, and what you take goes on the bill, so you buy strength with your score.
+## Marinating
+- **Mini-bosses instead of the endless waves.** Start from a meme, and doing the job is what beats him. Neither round has landed yet (Mr. Fine, the Miner, the Supervisors, the Update; Dumpster Fire, the Ship, the Moth, the Seagull). He has to have pictures for whoever it is, so ask what he's got.
+- **Jon from the first game** as an ally. His wonky animation is the moveset.
+- **Beggo's shop**: on hold. If it comes back it has to cost something real, or everybody buys everything.
+- Out: car wash, shower attendant, curling, plant allies, the truck as an ally, Bertha, the Claims Adjuster, a job for every ally (the soft descriptions stay).
 
 **Low priority:** skins for Jon. Playable characters after that, outside the story.
 

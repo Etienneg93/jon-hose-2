@@ -1,5 +1,5 @@
 // Mario and Catienne don't just leave. When they're done they come over to be petted, and whoever gets petted stays for one more.
-import * as THREE from 'three'; import { G, V, clamp, lerp, damp, rnd, angDiff } from './util.js'; import { spawnChar } from './assets.js'; import { play } from './audio.js'; import { I, buffered } from './input.js';
+import * as THREE from 'three'; import { G, V, clamp, lerp, damp, rnd, angDiff } from './util.js'; import { spawnChar } from './assets.js'; import { play } from './audio.js'; import { swipe } from './swipe.js'; import { I, buffered } from './input.js';
 export const PET = { wait: 10, reach: 2.7, claw: 190, clawSplash: 70, bork: 150, borkR: 17, borkArc: 0.35, boss: 170 };
 const NAME = { mario: 'Mario', catienne: 'Catienne' }, SIZE = { mario: 1.15, catienne: 1.35 }, t1 = V(), t2 = V(), t3 = V();
 const live = () => G.enemies.filter((e) => !e.dead && !e.gone && !e.pal && e.blasted && e.state !== 'drop' && e.kind !== 'dummy'), boss = () => G.boss?.alive && G.boss.state !== 'enter' ? G.boss : null, dist = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
@@ -41,8 +41,8 @@ class Pal {
   head() { return this.c.bones.head.getWorldPosition(this.hd ||= V()); }
   pet() { const P = G.player; this.at = this.p.clone(); this.to('pet'); this.hh = 0; pets++; P.petT = 1.05; P.petAt = this; P.vel.x *= 0.2; P.vel.z *= 0.2; play('ui', 0.5); }
   hitOne(e, d, x, z, k) { if (e.guard) e.crack(x, z); e.blasted(d, x, z, k); }
-  claw() { const e = this.e, B = e === boss(), q = B ? (e.core?.clone() || e.pos.clone()) : V(e.pos.x, e.pos.y + (e.h || 1.6) * 0.6, e.pos.z), s = Math.cos(this.yaw), c = -Math.sin(this.yaw), fx = Math.sin(this.yaw), fz = Math.cos(this.yaw); play('rip'); play('thwack'); play('slam', 0.5); G.fx.shake(0.5); G.stop = Math.max(G.stop, 0.08);
-    for (const f of [1, -1]) for (let k = -2; k < 3; k++) for (let i = 0; i < 13; i++) { const u = i / 12 - 0.5; G.fx.glow.add(q.x + s * (f * u * 2.4 + k * 0.3), q.y - u * 2.2 + 0.1, q.z + c * (f * u * 2.4 + k * 0.3), 0, 0, 0, 0.09 * (1 - Math.abs(u)), 0, f > 0 ? 0.3 : 0.42, 2.4, 1.8, 1.2, 1); } G.popup('MJÁÁÁ', q, '#ffe27a');
+  claw() { const e = this.e, B = e === boss(), q = B ? (e.core?.clone() || e.pos.clone()) : V(e.pos.x, e.pos.y + (e.h || 1.6) * 0.6, e.pos.z), fx = Math.sin(this.yaw), fz = Math.cos(this.yaw); play('rip'); play('thwack'); play('slam', 0.5); G.fx.shake(0.5); G.stop = Math.max(G.stop, 0.08);
+    swipe(e, B, 0, 1); swipe(e, B, 1, 1); G.popup('MJÁÁÁ', q, '#ffe27a');
     if (B) { e.hit(PET.boss, 1); return; } if (this.gone()) return; const at = e.pos.clone(); this.hitOne(e, PET.claw, fx, fz, 13); for (const o of live()) if (o !== e && o.pos.distanceTo(at) < 4.5) { const l = o.pos.distanceTo(at) || 1; this.hitOne(o, PET.clawSplash, (o.pos.x - at.x) / l, (o.pos.z - at.z) / l, 9); } }
   /** The loudest thing in Hosetown. */
   bork() { const p = this.p, h = this.head().clone(), dx = Math.sin(this.yaw), dz = Math.cos(this.yaw); play('bork'); G.fx.shake(0.9); G.stop = Math.max(G.stop, 0.07); G.ui.cap('BORK', '', 1.1); G.fx.dust(p, 24, 8); G.fx.light(h.x + dx, h.y, h.z + dz, 14, 0xffe2a0, 3, 0.3); const g = Pal.G ||= new THREE.TorusGeometry(0.5, 0.045, 8, 40);
