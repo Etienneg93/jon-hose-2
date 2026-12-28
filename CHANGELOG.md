@@ -1,6 +1,7 @@
 # What's been done
 
 ## 28 December
+- **Bosses can be hurt during an ally call.** Players said bosses sometimes took no damage. The damage ceiling on ally calls counted Jon's own hits too, and once 10% was gone it cut them to 3% until the call wore off, with nothing on screen to say so. The ceiling now only holds back the allies.
 - **Bosses stay down.** A player beat Ass Man in the middle of his attack and he stood there in a T-pose with no health bar, for ever. Parrying his slam (Clap Back) could finish him inside his own attack, and the rest of that attack then woke him up again. Now a dead boss can only do one thing: die (`set` in every boss file). The Quakewalker's leap had the same fault. The Crackler no longer throws an error if he goes down as the lights come back on.
 
 ## 27 December
@@ -165,7 +166,7 @@
 
 - 300 simulated runs per path: if you always take your path's card, the capstone comes around wave 12 or 13 of 38 (early Act 3), with time for a second one. Picking at random never gets one.
 - Council cards unlock act by act, so on a first run Full House comes around wave 33. On later runs, around wave 10. Council cards have three ranks now, because with two it stopped at exactly ten.
-- Bosses: from the call until the borrowed powers wear off, a boss loses at most 10% of its health to one ally and 20% to a pair, Jon's own hits included (`tame` in `src/summon.js`). Measured on the Slayer with a bot that never misses: Ass Man 8%, Father Jon 5%, Ass Man and Father Jon 20%. Jon alone does about 9% in the same 22 seconds, so on a boss one ally is mostly a breather.
+- Bosses: from the call until the borrowed powers wear off, the allies themselves take at most 10% of a boss's health (20% for a pair) (`tame` in `src/summon.js`). Until 28 December Jon's own hits counted too and faded to 3%, so a boss looked immune for 10 to 15 seconds after a call. Now his own hits always land in full, except in stopped time (a quarter).
 
 ## What the numbers said (23 December)
 Measured with a fixed crowd of five for 20 seconds, everything maxed. Damage a second, before and after:
