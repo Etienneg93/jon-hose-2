@@ -1,6 +1,7 @@
 # What's been done
 
 ## 28 December
+- **Cloudline can be washed all the way.** The percentage counted the open sky between the platforms, so a spotless Ass Man stage stopped somewhere short of 75% and the bonus round there never opened. Only floor counts now (`count` in `src/world.js`). The other acts are the same as before.
 - **The Quakewalker's waves cost less.** Several in a row made the game lag, even on Low. The waves wear the street's own expensive material, and it was being worked out for parts nobody could see: waves behind waves, and the street underneath them. Now the depth goes in first, and only what's visible gets coloured. The picture is the same. On Low the waves are also made of about a quarter as many triangles (`src/ripple.js`). Ass Man's and the ally's waves are the same ones, so they get it too.
 - **Bosses can be hurt during an ally call.** Players said bosses sometimes took no damage. The damage ceiling on ally calls counted Jon's own hits too, and once 10% was gone it cut them to 3% until the call wore off, with nothing on screen to say so. The ceiling now only holds back the allies.
 - **Bosses stay down.** A player beat Ass Man in the middle of his attack and he stood there in a T-pose with no health bar, for ever. Parrying his slam (Clap Back) could finish him inside his own attack, and the rest of that attack then woke him up again. Now a dead boss can only do one thing: die (`set` in every boss file). The Quakewalker's leap had the same fault. The Crackler no longer throws an error if he goes down as the lights come back on.
