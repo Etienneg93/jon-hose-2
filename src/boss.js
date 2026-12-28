@@ -16,7 +16,7 @@ export class Cloud {
     else cloudFace(x, w, h, { mad: this.phase > 1 ? 1 : 0, look: clamp((G.player.pos.x - this.pos.x) / 9, -1, 1), lookY: clamp((this.pos.y - G.player.pos.y) / 9, -1, 1), open: this.flash > 0.1 ? 0.9 : ['roar', 'spawn', 'storm'].includes(this.state) ? 0.55 + Math.sin(G.t * 17) * 0.4 : 0.08 + Math.max(0, Math.sin(G.t * 1.3)) * 0.1, jit: this.flash > 0.1 ? rnd(-14, 14) : 0, t: G.t });
     x.fillStyle = 'rgba(0,0,0,.28)'; for (let y = (G.t * 40) % 6; y < h; y += 6) x.fillRect(0, y, w, 2); if (this.flash > 0.05) { x.fillStyle = 'rgba(120,230,255,.25)'; x.fillRect(0, rnd(h), w, rnd(8, 30)); } this.tx.needsUpdate = true;
   }
-  say(m, t = 1.6) { this.msg = m; this.msgT = t; } set(s) { this.state = s; this.t = this.k = this.fired = 0; }
+  say(m, t = 1.6) { this.msg = m; this.msgT = t; } set(s) { if (!this.alive && s !== 'dying') return; this.state = s; this.t = this.k = this.fired = 0; }
   /** Water test: 0 miss, 1 body, 2 core. */
   test(x, y, z) { if (!this.alive || this.state === 'enter') return 0; const l = t2.set(x, y, z).sub(this.pos).applyAxisAngle(UP, -this.yaw).divideScalar(S); if (l.x ** 2 + (l.y + 0.95) ** 2 + (l.z - 0.2) ** 2 < 0.36) return 2; return (l.x / 2.5) ** 2 + ((l.y - 0.15) / 1.15) ** 2 + ((l.z - 0.1) / 1.3) ** 2 < 1 ? 1 : 0; }
   hit(d, where) { if (!this.alive) return; const crit = where === 2; if (d < 5) this.wet = Math.min(1, (this.wet || 0) + 0.008); this.hp -= d * (crit ? 2.1 : 0.85) * (this.state === 'down' ? 1.35 : 1); this.flash = Math.max(this.flash, d > 20 ? 0.6 : crit ? 0.13 : 0.05); this.tilt.v += rnd(-0.3, 0.3); G.ui.hitmark(crit); play('hit'); G.addAlly(d * 0.014); if (this.hp <= 0) this.die(); }

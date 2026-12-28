@@ -1,5 +1,8 @@
 # What's been done
 
+## 28 December
+- **Bosses stay down.** A player beat Ass Man in the middle of his attack and he stood there in a T-pose with no health bar, for ever. Parrying his slam (Clap Back) could finish him inside his own attack, and the rest of that attack then woke him up again. Now a dead boss can only do one thing: die (`set` in every boss file). The Quakewalker's leap had the same fault. The Crackler no longer throws an error if he goes down as the lights come back on.
+
 ## 27 December
 - **Sparkplugs.** On their own current they circle you and do the little dash. When one plugs into the coil he charges the others, all of them speed up and they link: two flank you with a wire between them, three or more run round you, stop, warm the wires up and walk in, and whoever's in the middle at the end gets struck. Knock one out and it breaks. All of it in `CAGE` (`src/signature.js`) and `JUICE` (`src/volt.js`). The pegs and the wire they threw at you in the air are gone, and so is the dotted circle. Uncharged they run at 7 m/s instead of 8.8.
 - **Two benedictions in a row.** One earned by washing waits for the end of the wave: WAVE CLEARED, the level-up twice, then two picks, 1 of 2 and 2 of 2.
